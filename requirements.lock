@@ -1,0 +1,31 @@
+# The environment that produced everything in reference/.
+# Recorded verbatim from the interpreter that baked it; see reference/ENVIRONMENT.txt.
+#
+# python 3.12.13
+numpy==2.5.1
+scipy==1.18.0
+#
+# sympy is imported by four shipped scripts -- exp027_vakil_signature,
+# exp062_finite_quotient_nonequidim, exp073_product_Rcirc_discriminator and
+# exp074_vakil_primary_level.  An earlier version of this file asserted the opposite,
+# "verified by grepping the imports of scripts/*.py", and the grep contradicts it: a claim
+# that a command was run, where the command's output says otherwise.  Corrected after an
+# adversarial reader ran the grep.
+sympy>=1.12
+#
+# AUTHOR-ONLY, never needed to verify: matplotlib renders paper/generated/atlas_map.pdf,
+# which is committed.  The paper includes that PDF via graphicx, so a reader needs neither
+# matplotlib nor TikZ -- deliberately, because this machine's own TeX has no TikZ.
+# matplotlib==3.11.1  (author step: checks/render_figure.py)
+#
+# mpmath and gmpy2 are in the source environment and are NOT imported by anything here
+# (grep: `grep -rn "mpmath\|gmpy2" scripts/*.py` -> no matches).
+#
+# External binary, used only by the OPTIONAL provenance check
+# (checks/check_citations_online.py) and by checks/build_citations.py:
+#   poppler-utils / pdftotext 26.01.0
+#
+# ./verify.sh needs numpy, scipy and sympy.  Any recent versions should work; check C1
+# prints the difference between your numpy/scipy and these rather than hiding it, and check
+# C12 re-executes the sympy-using scripts, so a missing sympy fails loudly rather than
+# being skipped.

@@ -1,0 +1,92 @@
+============================================================================================
+EXP-012 -- obstruction order from invariant degrees alone (Kostant 1963)
+============================================================================================
+
+  CONTROLS on the degree tables (must ALL pass before any answer is read)
+    31 simple algebras checked, 0 failures   ALL PASS
+
+  dim Hom_G(Sym^d g, g)  for d = 2..7,  and the FIRST allowed obstruction
+  g        degrees                        d=2 d=3 d=4 d=5 d=6 d=7   first
+  A_2      [2, 3]                           1   1   2   2   2   3   2
+  B_2      [2, 4]                           0   2   0   3   0   4   3
+  C_2      [2, 4]                           0   2   0   3   0   4   3
+  A_3      [2, 3, 4]                        1   2   2   4   4   6   2
+  B_3      [2, 4, 6]                        0   2   0   4   0   6   3
+  C_3      [2, 4, 6]                        0   2   0   4   0   6   3
+  A_4      [2, 3, 4, 5]                     1   2   3   4   6   8   2
+  B_4      [2, 4, 6, 8]                     0   2   0   4   0   7   3
+  C_4      [2, 4, 6, 8]                     0   2   0   4   0   7   3
+  D_4      [2, 4, 4, 6]                     0   3   0   6   0  11   3
+  A_5      [2, 3, 4, 5, 6]                  1   2   3   5   6  10   2
+  B_5      [2, 4, 6, 8, 10]                 0   2   0   4   0   7   3
+  C_5      [2, 4, 6, 8, 10]                 0   2   0   4   0   7   3
+  D_5      [2, 4, 5, 6, 8]                  0   2   1   4   2   7   3
+  A_6      [2, 3, 4, 5, 6, 7]               1   2   3   5   7  10   2
+  B_6      [2, 4, 6, 8, 10, 12]             0   2   0   4   0   7   3
+  C_6      [2, 4, 6, 8, 10, 12]             0   2   0   4   0   7   3
+  D_6      [2, 4, 6, 6, 8, 10]              0   2   0   5   0   9   3
+  A_7      [2, 3, 4, 5, 6, 7, 8]            1   2   3   5   7  11   2
+  B_7      [2, 4, 6, 8, 10, 12, 14]         0   2   0   4   0   7   3
+  C_7      [2, 4, 6, 8, 10, 12, 14]         0   2   0   4   0   7   3
+  D_7      [2, 4, 6, 7, 8, 10, 12]          0   2   0   4   1   7   3
+  A_8      [2, 3, 4, 5, 6, 7, 8, 9]         1   2   3   5   7  11   2
+  B_8      [2, 4, 6, 8, 10, 12, 14, 16]     0   2   0   4   0   7   3
+  C_8      [2, 4, 6, 8, 10, 12, 14, 16]     0   2   0   4   0   7   3
+  D_8      [2, 4, 6, 8, 8, 10, 12, 14]      0   2   0   4   0   8   3
+  G_2      [2, 6]                           0   1   0   2   0   3   3
+  F_4      [2, 6, 8, 12]                    0   1   0   2   0   4   3
+  E_6      [2, 5, 6, 8, 9, 12]              0   1   1   2   2   4   3
+  E_7      [2, 6, 8, 10, 12, 14, 18]        0   1   0   2   0   4   3
+  E_8      [2, 8, 12, 14, 18, 20, 24, 30]   0   1   0   1   0   2   3
+
+--------------------------------------------------------------------------------------------
+  THE TESTBEDS
+--------------------------------------------------------------------------------------------
+
+  A_2   SU(3)/SO(3)  and  SU(3)/T^2   [both have eps(g)=su(3)]
+    kappa_2  dim 1   basis: grad p3
+    kappa_3  dim 1   basis: p2*grad p2
+    kappa_4  dim 2   basis: p3*grad p2, p2*grad p3
+
+  A_3   SU(4)/SO(4),  SU(4)/Sp(2)
+    kappa_2  dim 1   basis: grad p3
+    kappa_3  dim 2   basis: grad p4, p2*grad p2
+    kappa_4  dim 2   basis: p3*grad p2, p2*grad p3
+
+  A_4   SU(5)/SO(5)
+    kappa_2  dim 1   basis: grad p3
+    kappa_3  dim 2   basis: grad p4, p2*grad p2
+    kappa_4  dim 3   basis: grad p5, p3*grad p2, p2*grad p3
+
+  E_6   E_6/F_4
+    kappa_2  dim 0   IDENTICALLY ZERO
+    kappa_3  dim 1   basis: p2*grad p2
+    kappa_4  dim 1   basis: grad p5
+
+============================================================================================
+  CONSEQUENCE FOR E_6/F_4  (uses equivariance ONLY, not the gradient claim)
+============================================================================================
+
+    kappa_2 : the space of allowed quadratic equivariants is 0-DIMENSIONAL.
+              => kappa_2 = 0 identically.  Not "computed to be small" -- FORCED.
+              Reason: E_6 has no invariant of degree 3 (degrees are 2,5,6,8,9,12).
+
+    kappa_3 : the space is 1-DIMENSIONAL, spanned by p2 * grad p2.
+              With p2 = the (negative-definite) Killing form and grad p2(X) ∝ X,
+              => kappa_3(X) = c * ||X||^2 * X   for a single unknown scalar c.
+              The FORM is forced; only the scalar is geometry.
+
+    On a COMPACT real form ||X||^2 > 0 for every X != 0.  Hence
+
+        c != 0  =>  kappa_3(X) = 0  <=>  X = 0
+                =>  the Kuranishi zero set is {0} near the origin
+                =>  E_6/F_4 is RIGID, germ = a point, trivially an orbifold.
+
+        c == 0  =>  kappa_4 = 0 too (dim 0 at d=4 is FALSE -- see table: dim 1,
+                    spanned by grad p5), so the next obstruction is grad p5.
+
+    STATUS OF c: not yet computed.  It is a single real number and it decides
+    the case.  This replaces "compute the whole third-order Kuranishi map on a
+    78-dimensional space" with "compute one scalar" -- the equivariance has
+    already done all the work that representation theory can do.
+

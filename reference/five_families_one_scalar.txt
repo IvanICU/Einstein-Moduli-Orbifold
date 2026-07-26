@@ -1,0 +1,60 @@
+====================================================================================
+EXP-013 -- four scalars and one pair (title corrected; see docstring)
+====================================================================================
+
+  K1/K2/K3: on Q, does traceless(X^3) collapse onto X ?
+    m      |Q|       ratio X^3->X      tr(X^2)/m   agree   sign
+    3    EMPTY   m odd: eigenvalues +-ia cannot balance a traceless X  ->  Q = 0, RIGID already at 2nd order
+    4  nonzero      -4.3695833301  -4.3695833301     YES    neg
+    5    EMPTY   m odd: eigenvalues +-ia cannot balance a traceless X  ->  Q = 0, RIGID already at 2nd order
+    6  nonzero      -2.3402124899  -2.3402124899     YES    neg
+    8  nonzero      -1.0594902551  -1.0594902551     YES    neg
+
+  K4: OFF Q the two generators grad p4 ~ traceless(X^3) and
+      p2*grad p2 ~ tr(X^2)*X must be INDEPENDENT (else the collapse is a bug)
+      su(4): max |cos angle| over 50 generic X = 0.993955   INDEPENDENT (ok)
+      su(6): max |cos angle| over 50 generic X = 0.961098   INDEPENDENT (ok)
+
+  K5: second-order degree count must reproduce the survey's own statement
+      su(3)  dim Hom(Sym^2 g,g) = 1   dim Hom(Sym^3 g,g) = 1   survey says: unique invariant cubic ok
+      su(4)  dim Hom(Sym^2 g,g) = 1   dim Hom(Sym^3 g,g) = 2   survey says: unique invariant cubic ok
+      su(6)  dim Hom(Sym^2 g,g) = 1   dim Hom(Sym^3 g,g) = 2   survey says: unique invariant cubic ok
+      e6     dim Hom(Sym^2 g,g) = 0   dim Hom(Sym^3 g,g) = 1   survey says: NO invariant cubic     ok
+
+====================================================================================
+  CONCLUSION
+
+    On Q, in the cases with g SIMPLE -- (1),(3),(4),(5) -- the space of allowed cubic
+    equivariants is ONE-dimensional and spanned by ||X||^2 * X.  (Case (2) is NOT:
+    there Q = V x V and kappa_3 carries a PAIR (a,b); see exp020.)  Therefore
+
+        kappa_3|_Q (X) = c * ||X||^2 * X,     c in R,
+
+    and because ||X||^2 > 0 for X != 0 on a compact real form,
+
+        c != 0  =>  Q_3 = {0}  =>  RIGID, germ = a point, trivially an orbifold
+        c = 0   =>  the first obstruction moves to 4th order, where for e6 the
+                    allowed space is spanned by grad p5 -- whose zero locus in e6
+                    is a genuinely nontrivial cone, so the germ could be singular.
+
+    The survey's "integrability to third order on all of the spaces (1)-(5) is
+    currently unclear" is therefore exactly the question: are these five numbers
+    nonzero?  Not five varieties.  Five scalars.
+
+    STATUS OF THE FIVE SCALARS
+      case (1) SU(m)/SO(m), m even        c_1 : NOT COMPUTED
+      case (2) SU(n)                      c_2 : NOT COMPUTED
+      case (3) SU(2n)/Sp(n)               c_3 : NOT COMPUTED
+      case (4) E6/F4                      c_4 : NOT COMPUTED  (here Q = ALL of e6,
+                                                so c_4 alone decides the whole germ)
+      case (5) Gr_2(C^n)                  c_5 : NOT COMPUTED
+    STATUS OF EXP-001'S NUMBER: RETRACTED.  It reported kappa_3/||h||^2 = -3.895e-02
+    for an SU(4) case.  Its H_2 misses the complement equation by 19% and, more
+    importantly, it uses the path coefficient c = 1 where the correct value is 1/2 --
+    about 97% of its error is that factor of two.  Corrected value -1/48, confirmed to
+    12 digits by a Cauchy integral and by a Newton solve sharing no code path.
+    But see RETRACTION_su_n.md: -1/48 is NOT an invariant (the invariant is
+    a/lambda = -2/9), the whole computation lives in the LEFT-INVARIANT sector which
+    is Derdzinski-Gal 2014, and it measures only 'a' on ONE EDGE of Q = V x V.  It
+    settles nothing on its own.
+

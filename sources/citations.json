@@ -1,0 +1,274 @@
+{
+  "generated_by": "checks/build_citations.py",
+  "poppler": "pdftotext version 26.01.0",
+  "note": "Line numbers are OUTPUTS of this script, not inputs. The quote is the citation; the line numbers are conveniences that differ between the two extraction commands, which is exactly the defect this file replaces.",
+  "sources": {
+    "survey": {
+      "identifier": "arXiv:2507.18463v3",
+      "citation": "P. Schwahn, U. Semmelmann, 'Einstein metrics, their moduli spaces and stability', arXiv:2507.18463v3 [math.DG], 15 Jun 2026",
+      "pdf_filename": "survey.pdf",
+      "pdf_sha256": "3a30eee4273729ca0de47e18851fe98433de7a6046580c923300dda8ddae6d57",
+      "pdf_bytes": 683352,
+      "extraction_plain": "pdftotext survey.pdf -",
+      "extraction_layout": "pdftotext -layout survey.pdf -",
+      "wc_l_plain": 2578,
+      "wc_l_layout": 2819,
+      "title_probe": "Einstein metrics, their moduli",
+      "title_probe_line": 1
+    },
+    "vakil": {
+      "identifier": "arXiv:math/0411469v1",
+      "citation": "R. Vakil, 'Murphy's law in algebraic geometry: badly-behaved deformation spaces', arXiv:math/0411469v1 [math.AG], 22 Nov 2004; Invent. Math. 164 (2006)",
+      "pdf_filename": "vakil_murphy.pdf",
+      "pdf_sha256": "80e61142787ecfe9042f25bcd05ecd487d929b6001bed77e8cb6d25dd118efdb",
+      "pdf_bytes": 277363,
+      "extraction_plain": "pdftotext vakil_murphy.pdf -",
+      "extraction_layout": "pdftotext -layout vakil_murphy.pdf -",
+      "wc_l_plain": 1264,
+      "wc_l_layout": 1145,
+      "title_probe": "MURPHY",
+      "title_probe_line": 3
+    },
+    "nagy": {
+      "identifier": "arXiv:2606.04501v1",
+      "citation": "P.-A. Nagy, 'Third order Einstein deformations for Kahler-Einstein metrics', arXiv:2606.04501v1 [math.DG], 3 Jun 2026",
+      "pdf_filename": "nagy_2606.04501.pdf",
+      "pdf_sha256": "8c58916a6be881f5ba573f8b299664626d591963de78b28261a1c6835f94775e",
+      "pdf_bytes": 783394,
+      "extraction_plain": "pdftotext nagy_2606.04501.pdf -",
+      "extraction_layout": "pdftotext -layout nagy_2606.04501.pdf -",
+      "wc_l_plain": 4419,
+      "wc_l_layout": 3319,
+      "title_probe": "THIRD ORDER EINSTEIN DEFORMATIONS",
+      "title_probe_line": 1
+    },
+    "hss": {
+      "identifier": "arXiv:2412.08770v2",
+      "citation": "S. J. Hall, P. Schwahn, U. Semmelmann, 'Sandwich operators and Einstein deformations of compact symmetric spaces related to Jordan algebras', arXiv:2412.08770v2 [math.DG], 16 Jan 2025",
+      "pdf_filename": "2412.08770.pdf",
+      "pdf_sha256": "0f1872065a0ef0904b5f73a2d4c779b0575d88dd6da73fb987497c9a014d6b61",
+      "pdf_bytes": 363902,
+      "extraction_plain": "pdftotext 2412.08770.pdf -",
+      "extraction_layout": "pdftotext -layout 2412.08770.pdf -",
+      "wc_l_plain": 2231,
+      "wc_l_layout": 1748,
+      "title_probe": "Sandwich operators and Einstein",
+      "title_probe_line": 3
+    },
+    "bhmw": {
+      "identifier": "arXiv:2102.07168v2",
+      "citation": "W. Batat, S. J. Hall, T. Murphy, J. Waldron, 'Rigidity of SU_n-type symmetric spaces', arXiv:2102.07168v2 [math.DG], 20 Nov 2021",
+      "pdf_filename": "2102.07168.pdf",
+      "pdf_sha256": "2216a9bfe66e35e4df3b6bcc2c53eae8e48b7136fa212ecc906f03b2af3ba477",
+      "pdf_bytes": 309175,
+      "extraction_plain": "pdftotext 2102.07168.pdf -",
+      "extraction_layout": "pdftotext -layout 2102.07168.pdf -",
+      "wc_l_plain": 1667,
+      "wc_l_layout": 1333,
+      "title_probe": "RIGIDITY OF SU",
+      "title_probe_line": 3
+    }
+  },
+  "citations": [
+    {
+      "id": "Q.OPEN",
+      "source": "survey",
+      "quote": "Is the Einstein moduli space always (locally) an orbifold?",
+      "used_for": "the question this atlas is about; stated open by the survey",
+      "line_plain": 788,
+      "hits_plain": 1,
+      "line_layout": 829,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.NOEXAMPLE",
+      "source": "survey",
+      "quote": "currently no example is known where the moduli space has a",
+      "used_for": "novelty of the dimension-four candidate: the survey certifies the absence",
+      "line_plain": 781,
+      "hits_plain": 1,
+      "line_layout": 825,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.WORSE",
+      "source": "survey",
+      "quote": "worse than orbifold singularity.",
+      "used_for": "the survey's own phrase for the target of Part II",
+      "line_plain": 782,
+      "hits_plain": 1,
+      "line_layout": 826,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.THM613",
+      "source": "survey",
+      "quote": "6.13 Theorem. If dim M = 4, any K",
+      "used_for": "Lemma EXH is the survey's Theorem 6.13, not a new hypothesis",
+      "line_plain": 1400,
+      "hits_plain": 1,
+      "line_layout": 1479,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.613APPLIED",
+      "source": "survey",
+      "quote": "consequence of Theorem 6.13, the corresponding IED are also",
+      "used_for": "the obstructed-complex-implies-obstructed-Einstein mechanism is the survey's",
+      "line_plain": 1421,
+      "hits_plain": 1,
+      "line_layout": 1500,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.HOLRIGID",
+      "source": "survey",
+      "quote": "This is true in dimension four, but in contrast",
+      "used_for": "holonomy rigidity holds in dim 4 and is open in general",
+      "line_plain": 1395,
+      "hits_plain": 1,
+      "line_layout": 1472,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.ORBDEF",
+      "source": "survey",
+      "quote": "a manifold, the moduli space will be an orbifold with local group Isom(g)",
+      "used_for": "the definition of 'orbifold' this atlas certifies against",
+      "line_plain": 763,
+      "hits_plain": 1,
+      "line_layout": 807,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.FIVEFAM",
+      "source": "survey",
+      "quote": "9.8 Theorem. The simply connected, irreducible symmetric spaces of compact type fall",
+      "used_for": "the five families with infinitesimal Einstein deformations",
+      "line_plain": 1925,
+      "hits_plain": 1,
+      "line_layout": 2019,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.DWW",
+      "source": "survey",
+      "quote": "admitting nonintegrable ICD or IED?",
+      "used_for": "the Dai-Wang-Wei open question that shares the hypothesis H",
+      "line_plain": 1430,
+      "hits_plain": 1,
+      "line_layout": 1507,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.COR222",
+      "source": "survey",
+      "quote": "2.22 Corollary. Let (M, g) be Einstein with Einstein constant E, and not isometric to",
+      "used_for": "the exact sequence the instrument's multiplicity formula is read off, and the source of the standard-sphere hypothesis. It is Corollary 2.22, NOT 2.21: 2.21 is a Theorem carrying a different sequence and no sphere hypothesis, and this artifact cited 2.21 in six places until an adversarial reader checked the number",
+      "line_plain": 621,
+      "hits_plain": 1,
+      "line_layout": 641,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.EPSISG",
+      "source": "survey",
+      "quote": "= g as a G-module",
+      "used_for": "the published dim K_g values follow from this, not from Thm 9.8, which lists the five families and states no dimension at all",
+      "line_plain": 1981,
+      "hits_plain": 1,
+      "line_layout": 2083,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.SWEETSPOT",
+      "source": "survey",
+      "quote": "seems to be a sweet spot between the stronger",
+      "used_for": "why the Einstein condition rather than a stronger or weaker curvature condition",
+      "line_plain": 162,
+      "hits_plain": 1,
+      "line_layout": 146,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.NOTUNDERSTOOD",
+      "source": "survey",
+      "quote": "The solution space of the Einstein equation is generally not well understood",
+      "used_for": "why only the LOCAL question is tractable",
+      "line_plain": 175,
+      "hits_plain": 1,
+      "line_layout": 159,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.QKSTABLE",
+      "source": "survey",
+      "quote": "scalar curvature is strictly stable.",
+      "used_for": "quaternion-Kahler with E<0 has no infinitesimal Einstein deformations at all",
+      "line_plain": 1447,
+      "hits_plain": 1,
+      "line_layout": 1527,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.SPECIALHOL",
+      "source": "survey",
+      "quote": "It follows that the connected component of g in E is an",
+      "used_for": "special holonomy: the moduli component is an orbifold (Goto, Nordstrom)",
+      "line_plain": 1153,
+      "hits_plain": 1,
+      "line_layout": 1204,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.THIRDVAR",
+      "source": "survey",
+      "quote": "3.14 Theorem. Let g be Einstein, with Einstein constant E",
+      "used_for": "the third variation of the Einstein-Hilbert functional",
+      "line_plain": 959,
+      "hits_plain": 1,
+      "line_layout": 1009,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.M2A",
+      "source": "vakil",
+      "quote": "M2a. the versal deformation spaces of smooth surfaces (with very ample canonical bundle)",
+      "used_for": "very ample K on Vakil's surface, hence Aubin-Yau negative Kahler-Einstein",
+      "line_plain": 77,
+      "hits_plain": 1,
+      "line_layout": 77,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.M3",
+      "source": "vakil",
+      "quote": "We use S",
+      "used_for": "M3 extends the construction to every complex dimension d > 2",
+      "line_plain": 544,
+      "hits_plain": 1,
+      "line_layout": 590,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.NAGY12",
+      "source": "nagy",
+      "quote": "Theorem 1.2. Let",
+      "used_for": "the third-order Einstein obstruction equals the second-order complex one",
+      "line_plain": 231,
+      "hits_plain": 1,
+      "line_layout": 152,
+      "hits_layout": 1
+    },
+    {
+      "id": "Q.NAGYCONJ",
+      "source": "nagy",
+      "quote": "Conjecture 1.1",
+      "used_for": "the hypothesis H of Theorem B is Nagy's Conjecture 1.1",
+      "line_plain": 380,
+      "hits_plain": 5,
+      "line_layout": 277,
+      "hits_layout": 5
+    }
+  ]
+}

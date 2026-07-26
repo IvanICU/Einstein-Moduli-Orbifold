@@ -1,0 +1,232 @@
+{
+  "artifact": "An obstruction atlas for Einstein moduli germs",
+  "sealed_utc": "2026-07-26T10:40:16Z",
+  "source": {
+    "path": "research.riemannian.einstein-moduli.local-classicality.program.xl.academic.editable",
+    "commit": "7789ffe7dfe0f720b7925b2dd03aabe5fc38e3f4",
+    "commit_short": "7789ffe",
+    "note": "The source repository is the lab notebook and is NEVER cleaned in place. Its 96 markdown files of self-correction are the record; its mess is organised around how the work was built, which is exactly what this artifact reorganises. Five corrections found while sealing were committed back into it; the artifact is AHEAD of the cut commit on those five points, and the commit hashes are listed here so the next reader can see which.",
+    "path_note": "directory name only; the absolute path is local to the author's machine",
+    "tracked_markdown_files": 96,
+    "tracked_python_lines": 13050,
+    "experiments_py_at_commit": 75,
+    "experiments_py_shipped": 15,
+    "experiments_py_swept_when_auditing": 72,
+    "experiments_py_swept_note": "72, not 75: the four scripts that write caches (e6_algebra, e6_compact, jordan_e6, exp022_e6_from_jordan) were excluded from the bulk sweep to avoid side effects, and run individually instead",
+    "cut_from_commit": "7789ffe7dfe0f720b7925b2dd03aabe5fc38e3f4",
+    "corrections_pushed_back_commits": [
+      "f1ff3c6 the E6/F4 entry control had silently stopped running (dead /tmp path)",
+      "73cfb42 exp003 died on a print statement after computing correctly",
+      "112bde2 banner on the runner whose 5/5 control set does not span the failure axis",
+      "34d35f1 every line-number citation points into an extraction the repo does not ship",
+      "390d9e2 the germ is Z, not Z/pm -- and Lemma REV had been contradicting the claim for five days"
+    ]
+  },
+  "counts": {
+    "scripts": 17,
+    "quote_line_pairs": 40,
+    "citations": 20,
+    "sources": 5,
+    "checks": 15,
+    "limits_section_1_defects": 7,
+    "falsification_mutations": 19,
+    "reference_outputs": 11,
+    "paper_pages": 32
+  },
+  "built_from_empty": true,
+  "included": {
+    "paper/": "atlas.tex plus generated/ (every table and macro rendered by checks/render_paper_data.py) and the built atlas.pdf",
+    "scripts/": [
+      "artifact_paths.py",
+      "e6_algebra.py",
+      "e6_compact.py",
+      "exp008_e6_multiplicity.py",
+      "exp009_e6f4_entry_control.py",
+      "exp012_kostant_obstruction_order.py",
+      "exp013_five_spaces_one_scalar.py",
+      "exp014_leading_cone.py",
+      "exp027_vakil_signature.py",
+      "exp062_finite_quotient_nonequidim.py",
+      "exp073_product_Rcirc_discriminator.py",
+      "exp074_vakil_primary_level.py",
+      "hom_fast.py",
+      "ied_casimir.py",
+      "run_ied_full.py",
+      "symspace.py"
+    ],
+    "reference/": "frozen outputs of the 10 baked scripts, plus ENVIRONMENT.txt and TIMINGS.json",
+    "ledger/": "full pg_dump plus one CSV per table, 17 files -- so the ledger travels without PostgreSQL",
+    "sources/citations.json": "14 quotations, 5 sources, sha256 + line under both pdftotext modes",
+    "checks/": "the handle (check_all.py), its falsifier (falsify.py), the null test, the two generators, the reference baker"
+  },
+  "excluded": [
+    {
+      "what": "env/ (~400 MB virtualenv)",
+      "why": "machine-specific and unshippable; replaced by requirements.lock and the versions recorded in reference/ENVIRONMENT.txt"
+    },
+    {
+      "what": "literature/ (30 PDFs + extracted text)",
+      "why": "licence: arXiv's non-exclusive licence does not grant third-party redistribution, and several sources are journal copyright. Replaced by sha256 + short quotes + sources/fetch_sources.sh. See THIRD_PARTY.md"
+    },
+    {
+      "what": "literature/nagy_2606.04501.pdf specifically",
+      "why": "same licence reason, and the file is mode 600 in the source -- it was never shareable"
+    },
+    {
+      "what": "run_ied_controlled.py",
+      "why": "its control set omits type AIII, the one axis on which the instrument can fail, while its output prints 'Controls passed: 5/5 => predictions are admissible'. Superseded by run_ied_full.py. A warning banner was pushed back into the source file"
+    },
+    {
+      "what": "60 of the 75 Python files in the source's experiments/ (at commit 7789ffe)",
+      "why": "build-process residue (exp015_audit_exp001, exp044b, exp046b/c/d, ...). 15 of the 75 are shipped in scripts/, plus one new module (artifact_paths.py) = 16 files. Nothing in the paper cites the other 60. An earlier version of this entry said '66 of 82', mixing the count of all tracked .py in the repo with the count in experiments/; both numbers were wrong for the sentence they were in."
+    },
+    {
+      "what": "exp046_second_order.py",
+      "why": "unbounded memory growth: 11.97 GB RSS, killed at 619 s under a 12 GB limit. Its output is unknown to me, so no claim rests on it. Disclosed in LIMITS.md section 5"
+    },
+    {
+      "what": "check1_koiso_psi.py (744 s) and exp017_kappa3_corrected.py (234 s)",
+      "why": "they complete, but nothing in the paper depends on them and they cannot sit inside a two-minute handle"
+    },
+    {
+      "what": "exp003_su3so3_ied.py",
+      "why": "crashes on a print statement (NameError at line 390); fixed upstream, but not part of this artifact's argument"
+    },
+    {
+      "what": "78 of the 96 markdown files",
+      "why": "written to the author for the author -- A11_RESOLVED, A14_DISSOLVED, A16_FRAME_RETRACTED, META_GATE_2_*, gate-by-gate adjudications. A reader who finds them learns how the sausage was made, not whether it is true. The load-bearing content is folded into LIMITS.md and the shipped ledger"
+    },
+    {
+      "what": "ROOT.md's headline 'L1 is FALSE' and 'THE MAP IS NOW CLOSED'",
+      "why": "the name overpromises: it describes the programme planned, not the part proved. Restated throughout this artifact as one candidate, pending review"
+    },
+    {
+      "what": "the database view named public.obstruction_atlas",
+      "why": "3 rows, with kuranishi_germ / stability / lichnerowicz_spectrum at 0 rows. The same overpromise in schema form. This artifact's atlas is generated and states its own row count"
+    },
+    {
+      "what": "every hard-coded per-session /tmp path, and the psql -U <name> / DB_USER literals",
+      "why": "leaks a local username and a dead session identifier, and points at nothing. All paths now resolve through scripts/artifact_paths.py; the database is reached through PGUSER or the default, never a baked-in name."
+    },
+    {
+      "what": "the private D0-D9 shorthand, and references to 'door', 'law 71', 'P8 rigour', named verifier ids",
+      "why": "notation from a private working constitution the reader cannot read. Rewritten as computed / cited / sketched / conjectural"
+    },
+    {
+      "what": "__pycache__, *.pyc, jordan_cache.npz",
+      "why": "build residue"
+    }
+  ],
+  "modifications_to_source_files": [
+    {
+      "file": "scripts/e6_algebra.py",
+      "change": "np.savez to a dead /tmp session path -> ap.cache('e6.npz'); added 'import artifact_paths as ap'"
+    },
+    {
+      "file": "scripts/e6_compact.py",
+      "change": "same substitution for e6_compact.npz"
+    },
+    {
+      "file": "scripts/exp009_e6f4_entry_control.py",
+      "change": "PATH constant pointing at the dead /tmp session path -> ap.cache('e6_compact.npz')"
+    },
+    {
+      "file": "everything else in scripts/",
+      "change": "copied byte-for-byte from the source commit; verify with git show"
+    }
+  ],
+  "new_in_this_artifact": [
+    "paper/atlas.tex -- the paper; every number in it is \\input from paper/generated/",
+    "checks/regimes.py -- the atlas proper, one row per settled regime, rendered into BOTH the PDF and ATLAS.md from one place",
+    "checks/render_paper_data.py -- renders every table, macro and bibliography entry from the ledger, the reference outputs and the citation fixture",
+    "checks/check_all.py -- the 11-check handle",
+    "checks/falsify.py -- 15 planted violations, at least one per check, each required to fire",
+    "checks/null_test.py -- the null-response test, whose own written prediction it refuted",
+    "checks/build_citations.py + checks/check_citations_online.py -- quote-based citation provenance, with the bibliography asserted against each paper's own title line",
+    "checks/bake_reference.py -- the frozen reference outputs, each with wall time, CPU time and machine load",
+    "scripts/artifact_paths.py -- one place where every writable path resolves, and the code that keeps reference/ frozen",
+    "COMPUTING_C.md + checks/check_c_protocol.py -- the operational definition of c, the eight acceptance conditions, the published second-order targets recomputed from their closed forms, and the convention traps. Folded into the paper as well",
+    "checks/render_figure.py -- the atlas figure, generated from checks/regimes.py; committed as a PDF so the paper needs only graphicx",
+    "REPORT.md + the paper's section 1 -- the chain of reasoning from 'which metric is the best one?' to the choice of route, reconstructed from the project's recorded decision tree rather than written backwards from the results",
+    "the paper's section 8 -- all seven lemmas of the dimension-four construction, each carrying its status; four are marked as sketches, a count generated from the ledger",
+    "the paper is now a standard mathematical paper (amsart): abstract, lettered main theorems stated in the introduction, a Status subsection, numbered environments throughout, a table of contents, and the verification apparatus demoted to appendices",
+    "the paper's programme section -- every remaining statement from here to the end of the problem, in five stages, each labelled finite task / project / open problem, with what would falsify each"
+  ],
+  "corrections_pushed_back_into_the_source": [
+    "the three dead /tmp scratchpad paths (commit in the source repository)",
+    "the NameError in exp003_su3so3_ied.py",
+    "a warning banner at the top of run_ied_controlled.py naming its control set as the one already proven false",
+    "a note recording that the committed literature/*.txt are  (plain) extractions while many cited line numbers belong to "
+  ],
+  "known_defects": "LIMITS.md -- 7 reproduction defects found by running it first, 6 mathematical limits, 4 bookkeeping defects, 4 closure actions and what each shrank, 5 things pinned rather than fixed",
+  "cold_read": {
+    "readers": 2,
+    "protocol": "two independent readers with no context: one told to reach a number they could check themselves, one told to assume the author was making weak work look strong",
+    "reader_a_findings_fixed": [
+      "README promised four things you do not need and never said NumPy -- the first place a stranger fell off",
+      "a falsifier arm was dead and blamed the working check it failed to mutate (a false conviction inside the file meant to prevent them)",
+      "four numbers in the prose ABOUT the checks had drifted; check C11 now asserts fifteen of them",
+      "the control tally read as a partition and summed to 281 of 322; it is now a generated seven-cell table"
+    ],
+    "reader_a_independent_confirmations": [
+      "the E6 plethysm re-derived by a different root-system construction and a different algorithm, closing with a sum rule 82160 = C(80,3) that the shipped method cannot produce",
+      "all twelve atlas rows hand-checked; row 1 fully re-derived from S^2(V_2) = V_4 + V_2 + V_0",
+      "every ledger count recounted from the raw CSVs",
+      "reference/ byte-identical after two full runs and a direct script invocation"
+    ],
+    "reader_a_rating": "8/10",
+    "reader_b_findings_fixed": [
+      "the only claimed positive result (the leading-cone closure) was checked by NOTHING: four of ten baked outputs were neither re-run nor grepped nor parsed, and overwriting leading_cone.txt with 'THE CLOSURE IS FALSE' left the handle green. C4 now covers all ten; new check C12 re-EXECUTES every fast script",
+      "that unchecked solver was a false-null machine: random multistart least-squares returning 69 rays where C(8,4)=70, 79 where 2^3*C(5,3)=80, 30 where 2^5=32, printing ok on all three because the flag never read the ray count. Every count is now asserted against its closed form and the script exits non-zero on a miss",
+      "the D_4 escape hatch had FIRED and the counter could not see it: counted with the W(B_4) invariant sorted|x| while the Pfaffian is only W(D_4)-invariant. Correctly counted it gives TWO orbits, not one. This changed the result, not the wording: the headline no longer says equivariance forces tameness",
+      "'Cor. 2.21' does not exist: the instrument's exact sequence is Corollary 2.22, which is also where the standard-sphere hypothesis lives. Wrong in six places including the argument that is ABOUT that hypothesis",
+      "'12/12' is twelve one-bit agreements (dim K_g = dim g x mult, mult in {0,1}); and the published values were credited to Thm 9.8, which states no dimension at all",
+      "Theorem B's hypothesis H was said to be EQUIVALENT to Nagy's Conjecture 1.1; only Conjecture 1.1 => H is established, so the 'three open questions are one' unification is weaker than stated",
+      "C7 matched citation identifiers, not quotation text: a verified id with an invented sentence under it passed. It now compares the displayed sentence to the fixture",
+      "requirements.lock asserted a grep result the grep contradicts (four shipped scripts import sympy)",
+      "the 404 s wall-clock anecdote was attached to the wrong script, in the paragraph arguing that wall-clock without load is not a measurement; and ru_maxrss is a high-water mark, so nine of ten per-job RSS figures were the same number ten times",
+      "exp013's independence control is monotone in n and flips at n=5000 -- disclosed, not repaired"
+    ],
+    "reader_b_central_observation": "quality tracked the checked perimeter exactly: everything a check could see was correct, everything it could not see had defects -- what a suite optimised as a display rather than an instrument produces",
+    "reader_b_survived": [
+      "all five PDF hashes matched byte-for-byte; every quote/line pair located exactly",
+      "every displayed quotation verbatim correct, including the parts past the fixture string that nothing verifies",
+      "the ledger's arithmetic exact in every table; no fabricated number",
+      "C6 freezing retracted_without_record = 10 is a real commitment device",
+      "the reference/ freeze works; the instrument's correction history is verifiable in the shipped code"
+    ],
+    "author_found_after_readers": "the paper said 'two links are sketches' while the ledger recorded FOUR claims at the lower confidence level. Found by reading the ledger while folding the analytic lemmas in; the pillar table in section 7 is now generated from the ledger so the count cannot drift again."
+  },
+  "referee_report": {
+    "verdict_received": "reject in present form",
+    "accepted": 9,
+    "rejected": 1,
+    "declined": 1,
+    "changed_theorems": [
+      "Theorem A restated as a leading-cone statement, not an orbifold verdict",
+      "Theorem B retitled: the one-orbit phenomenon is not forced (two orbits is still a line)",
+      "Theorem C: the Z/pm quotient removed; the germ is Z and local injectivity is immediate",
+      "Lemma FC reclassified from written-out to GAP: the ambient operator is not constructed",
+      "Stage II: order-four does not give H (Nagy says order 5, and finite jets do not determine the germ)",
+      "Stage III: not a corollary -- reduced-vs-scheme mismatch, and Vakil's high-dim construction is a product with reducible holonomy"
+    ],
+    "rejected_item": "the K-compactness objection: the lemma uses the closed ball and H^1(Theta) is finite-dimensional",
+    "declined_item": "splitting into two papers -- the elimination argument only exists if both halves share a document",
+    "note": "all nine accepted findings were re-verified by the author against the primary PDFs before being applied"
+  },
+  "handoff": "SEAL.md -- read before publishing; the artifact must not be presented as containing a theorem",
+  "reading_audit": {
+    "run": "coldread, one continuous pass, reader = a geometer with no knowledge of the project",
+    "first_break": "the ABSTRACT -- it still carried three claims the body had already corrected, and never mentioned the gap. The highest-traffic text in the paper was the last thing to be updated.",
+    "fixed": [
+      "abstract rewritten to match the corrected theorems; the gap now named in it",
+      "section 1.3 item 1 listed two steps that no longer exist and omitted the gap",
+      "the organisation paragraph and section 6's title still said 'closes' and 'four sketches'",
+      "Teichmuller: the quotient by isotopy-trivial diffeomorphisms had been elided",
+      "Bogomolov-Tian-Todorov is about COMPLEX structure deformations; using it as a precedent for EINSTEIN moduli conflated two theorems",
+      "two quotations carried no fixture id, against the paper's own citation discipline; both are now verified entries",
+      "the bracketed Q. tags were undefined notation on page 2",
+      "'first non-vanishing order' and 'first admissible order' were used interchangeably for two different indices; now a numbered definition, and every site says which it means"
+    ]
+  }
+}

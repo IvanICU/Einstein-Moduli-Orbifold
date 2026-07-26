@@ -1,0 +1,4 @@
+id,ied_id,min_obstruction_order,max_order_checked,final_status,is_integrable,family_name,notes,updated_at
+1,1,2,2,nonzero,,,,2026-07-20 10:07:47.805062-07
+2,2,,2,vanishes,,,,2026-07-20 10:07:47.805062-07
+3,3,,2,vanishes,,,,2026-07-20 10:07:47.805062-07

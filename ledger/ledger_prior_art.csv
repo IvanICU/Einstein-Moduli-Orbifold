@@ -1,0 +1,54 @@
+id,claim_id,citation,verdict,on_disk
+1,D.EDGE,"Derdzinski-Gal, Indiana Univ. Math. J. 63 (2014) 165-212",anticipated_fully,t
+2,D.EDGE,"Batat-Hall-Murphy-Waldron arXiv:2102.07168 (Thm A, Lemma 3.2, Lemma 3.3)",anticipated_partially,t
+3,B.CONE,"Kostant 1963, freeness of Mor_G(g,g)",anticipated_fully,t
+4,B.CONE,"Broer 1995 / BHMW section 3, Hom_G(S g, g) = Hom_W(S t, t)",anticipated_fully,t
+5,E.SURVEY2,BHMW Lemma 3.3 (agrees with this correction),independent,t
+6,C.E6SIGN,"Koiso, kappa_2 = 0 on E6/F4 (no invariant cubic on e6)",anticipated_fully,t
+7,A.CHAIN,Vakil math/0411469 Main Thm M2a,independent,t
+8,A.CHAIN,Catanese arXiv:1106.1368 Thm 34 (moduli-to-Kuranishi passage),anticipated_partially,f
+9,A.NOCLASSICAL,Horikawa Invent. Math. 47 (1978) + Bauer-Catanese-Pignatelli Math. Ann. 336 (2006),independent,f
+22,A.UC,"Chow & Hale, Methods of Bifurcation Theory, section 2.2 (uniform contraction with parameters); Irwin, Smooth Dynamical Systems, Appendix C",anticipated_fully,f
+23,A.A2CLOSED,"Newman, A theorem on periodic transformations of spaces, Quart. J. Math. os-2 (1931) 1-9; Engelking, Dimension Theory (1978) Thm 1.12.4 and section 1.8; Bochner, Ann. Math. 46 (1945)",anticipated_fully,f
+24,C.KAPPA2ZERO,Chevalley restriction theorem (1955); Koiso's observation that e6 has no invariant cubic,anticipated_fully,f
+25,A.HOL,"Berger holonomy classification; Besse, Einstein Manifolds",anticipated_fully,f
+32,A.HOLTOP,"Hirzebruch proportionality; Barth-Hulek-Peters-Van de Ven, Compact Complex Surfaces",anticipated_fully,f
+33,A.VAKILSIG,"Vakil, Invent. Math. 164 (2006), Examples 4.2/4.3, Thms 4.4/4.5; Pardini, abelian covers",independent,t
+34,A.L4,"Schwahn-Semmelmann arXiv 2507.18463v3 Thm 6.13, 6.3, 3.6(2); LeBrun refs [88],[89]",anticipated_fully,t
+35,A.INFL6,"Koiso, Einstein metrics and complex structures, Invent. Math. 73 (1983); survey Cor 6.11",anticipated_fully,t
+36,A.ORDERGAP,Horikawa [59 sec 6]; Nagy-Semmelmann [104] = survey Thm 6.14,anticipated_fully,t
+37,A.CAYLEY,"Nagy, Third order Einstein deformations for Kaehler-Einstein metrics, arXiv 2606.04501v1 (2026), sec 1.1 and Conjecture 1.1",anticipated_fully,t
+38,A.NAGYDIM4,"Nagy op. cit. Remark 1.8; LeBrun refs [14,15] therein",anticipated_fully,t
+40,A.NOMATCH,"Nagy-Semmelmann, Second order Einstein deformations, J. Math. Soc. Japan (survey ref [104]); Horikawa, Algebraic surfaces of general type with small c_1^2 I, Ann. Math. 104 (1976) (survey ref [59])",anticipated_fully,t
+41,A.A6REAL,the standard x^2y/(x^4+y^2) counterexample; any multivariable analysis text,anticipated_fully,f
+42,A.A6SEQ,first-countable => sequential continuity equals continuity; standard point-set topology,anticipated_fully,f
+43,A.A6CONE,homogeneous ideals define cones; local conic structure of analytic sets (Lojasiewicz triangulation) NOT YET VERIFIED for the Def(S) transfer,anticipated_partially,f
+44,C.ONESCALAR,"Kostant 1963 freeness of Mor_G(g,g); Solomon on W-covariants; Broer 1995 / BHMW Hom_G(Sg,g) =~ Hom_W(St,t)",anticipated_fully,f
+45,C.NOFORMULA,Schwahn-Semmelmann survey Thm 3.14/3.15 and line 2022; Li-Zhang Calc. Var. 62:171 (2023); Nagy arXiv 2606.04501,not_found_searched,t
+46,A.A6CONE,"Lojasiewicz, Triangulation of semi-analytic sets, Ann. SNS Pisa (3) 18 (1964) 449-474; Milnor, Singular Points of Complex Hypersurfaces, Ann. Math. Studies 61 (1968) sec 2.  Burghelea-Verona 1972 FLAGGED -- could not confirm it states conic structure.",anticipated_fully,f
+47,A.ORIENT3,"Schur commutant / holonomy principle; Besse, Einstein Manifolds, holonomy sec 10",anticipated_fully,f
+48,A.TYPE,"Horikawa, Ann. Math. 104 (1976) sec 6; Koiso, Osaka J. Math. 17 (1980) via survey line 821",not_searched,f
+49,A.ORIENT4,"C. LeBrun, Einstein Metrics and Mostow Rigidity, arXiv dg-ga/9411005 = Math. Res. Lett. 2 (1995) 1-8, Thm 4 and Definition 1",anticipated_fully,t
+50,A.NORMMATCH,Schwahn-Semmelmann arXiv 2507.18463v3 Thm 2.2(iii) and Def 2.8; LeBrun arXiv dg-ga/9411005 Thm 4,anticipated_fully,t
+51,A.COMPACT,standard: coherent cohomology finite-dimensional on compact complex manifolds; analytic sets are closed,anticipated_fully,f
+52,A.KURUNIV,Catanese arXiv 1106.1368 Thm 8; Kuranishi 1962/1965; Wavrik 1969; Schlessinger 1968 prop 3.10,anticipated_fully,t
+53,A.NONRED,"Catanese arXiv 1106.1368 Cor 29 [Cat89]; Horikawa, On deformations of quintic surfaces, Invent. Math. 31 (1975); Miranda",anticipated_fully,t
+54,A.HZERO,Catanese arXiv 1106.1368 Thm 8(IV) and the F_n discussion,anticipated_fully,t
+55,A.THM45,Catanese arXiv 1106.1368 Thm 45 and line 1742,anticipated_fully,t
+56,A.NONRED2,Catanese arXiv 1106.1368 Thm 34; Vakil arXiv math/0411469 Thm 4.4,anticipated_fully,t
+57,A.VERYAMPLE,Vakil arXiv math/0411469 sec 2.3 lines 208-216; Catanese [Ca3] p.294 conjecture; Manetti thesis Cor 3.4,anticipated_fully,t
+58,A.PROP15,Catanese arXiv 1106.1368 Prop 15(1); Vakil arXiv math/0411469 Thm 4.5(d) and lines 480-482,anticipated_fully,t
+59,A.CHERNRICCI,"Koiso, Einstein metrics and complex structures, Invent. Math. 73 (1983) 71-106 -- bibliographic data verified, CONTENT NOT READ, D6",anticipated_partially,f
+60,A.SCHUMACHER,"G. Schumacher, Positivity of relative canonical bundles for families of canonically polarized manifolds, arXiv 0808.3259v4",anticipated_partially,t
+61,A.SCHUREG,"Schumacher arXiv 0808.3259v4 lines 155, 349; DeTurck-Kazdan Ann. Sci. ENS 14 (1981) 249-260",anticipated_fully,t
+62,A.HARMFRAME,"DeTurck-Kazdan, Some regularity theorems in Riemannian geometry, Ann. Sci. ENS 14 (1981) 249-260, numdam ASENS_1981_4_14_3_249_0",anticipated_partially,t
+63,A.P5,"Tosatti, Weinkove, On the evolution of a Hermitian metric by its Chern-Ricci form, arXiv 1201.0312",anticipated_fully,t
+66,A.SUBANALYTICINSUFFICIENT,"van den Dries, Tame Topology and O-minimal Structures (LMS LNS 248, 1998) Ch.4: (dim,E) complete for definable bijection; the invariance-failure is a corollary, the L1/Einstein application is new",anticipated_partially,f
+67,A.FORWARDPROPERSUFFICES,"general topology: continuous bijection compact->Hausdorff is a homeomorphism (e.g. Munkres, Topology, Thm 26.6); the L6 reverse-continuity-is-free reduction is not in the literature",anticipated_partially,f
+68,A.STILDEIRREDUCIBLE,"de Rham decomposition + Hirzebruch proportionality (reducible E<0 KE surface = bidisk quotient, sigma=0); signature via sigma=K^2-8chi is standard. The application to Vakil S-tilde is new.",anticipated_partially,f
+69,A.PRECONDS23,"LeBrun, Einstein metrics and Mostow rigidity [88] + Einstein metrics and the Yamabe problem [89] (Seiberg-Witten: E<0 dim-4 KE is supreme). Survey Thm 6.3/3.6 quote them. The exhaustion application to Vakil S-tilde is new.",anticipated_partially,f
+70,A.FORWARDVIABANACHIFT,Analytic IFT for complex Monge-Ampere (Aubin-Yau) + Kuranishi ambient analyticity + DeTurck-Kazdan regularity + Ebin-Palais/DeTurck slice. All standard; the assembly over the singular Kuranishi base is the new packaging.,anticipated_partially,f
+71,A.SURVEYTARGET,Survey (arXiv 2507.18463) Thm 3.5 + open question 786; the orbifold notion is the survey own. The REFUTATION is new.,anticipated_partially,t
+72,A.CONDITIONALTHM,"Koiso 1983 infinitesimal iso eps(g)~H^1(Theta) (all dims, Besse 12.98); Aubin-Yau uniqueness c_1<0 (all n); Hodge + Berger holonomy. The dimension-independence packaging is the new synthesis.",anticipated_partially,f
+73,A.HFINITEORDER,Koiso 1983 (rigidity/infinitesimal deformability of Einstein metrics); Besse Einstein Manifolds 12.J; survey 2507.18463 Cor 6.11; clean-context adjudication agent a2a826b,anticipated_partially,f
+74,A.HFINITEORDER,"Nagy arXiv:2606.04501 (Jun 2026) Thm 1.2/1.7: 3rd-order Einstein obstruction = 2nd-order quadratic Kodaira-Spencer; order-shift proven ONLY to order 3; all-order telescoping = Nagy Conj 1.1 = H, OPEN for dim!=4, true dim 4 via SW. D7-as-reported by agent that read full PDF.",anticipated_partially,f

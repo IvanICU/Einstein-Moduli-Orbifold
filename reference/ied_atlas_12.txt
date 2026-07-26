@@ -1,0 +1,172 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║  FULL IED ATLAS — with the TT correction and type AIII restored           ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  SU(3)/SO(3)
+    dim 𝔥=3  dim 𝔭=5  dim S²₀(𝔭)=14  dim 𝔤=8
+    ad(𝔥) skew on 𝔭: 1.1e-16   on S²₀: 2.8e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=1, Hom_H(𝔥,·)=0)
+    m_adj(Ω¹)   = 1   (End_H(𝔭)=1, Hom_H(𝔥,𝔭)=0)   → 𝔭 is real type
+    ⇒ mult(ε) = 1 - 1 + 1 = 1   dim K_g = 8×1 = 8
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 8   computed = 8   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  SU(4)/SO(4)
+    dim 𝔥=6  dim 𝔭=9  dim S²₀(𝔭)=44  dim 𝔤=15
+    ad(𝔥) skew on 𝔭: 1.1e-16   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=1, Hom_H(𝔥,·)=0)
+    m_adj(Ω¹)   = 1   (End_H(𝔭)=1, Hom_H(𝔥,𝔭)=0)   → 𝔭 is real type
+    ⇒ mult(ε) = 1 - 1 + 1 = 1   dim K_g = 15×1 = 15
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 15   computed = 15   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  SU(5)/SO(5)
+    dim 𝔥=10  dim 𝔭=14  dim S²₀(𝔭)=104  dim 𝔤=24
+    ad(𝔥) skew on 𝔭: 5.6e-17   on S²₀: 1.7e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=1, Hom_H(𝔥,·)=0)
+    m_adj(Ω¹)   = 1   (End_H(𝔭)=1, Hom_H(𝔥,𝔭)=0)   → 𝔭 is real type
+    ⇒ mult(ε) = 1 - 1 + 1 = 1   dim K_g = 24×1 = 24
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 24   computed = 24   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=2.2e-16
+
+  SU(4)/Sp(2) ≅ S⁵
+    dim 𝔥=10  dim 𝔭=5  dim S²₀(𝔭)=14  dim 𝔤=15
+    ad(𝔥) skew on 𝔭: 5.6e-17   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 0   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=0)
+    m_adj(Ω¹)   = 1   (End_H(𝔭)=1, Hom_H(𝔥,𝔭)=0)   → 𝔭 is real type
+    ⇒ mult(ε) = 0 - 1 + 1 = 0   dim K_g = 15×0 = 0
+    ⇒ RIGID (K_g = 0)  ✓ matches control
+    published dim K_g = 0   computed = 0   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  SU(6)/Sp(3)
+    dim 𝔥=21  dim 𝔭=14  dim S²₀(𝔭)=104  dim 𝔤=35
+    ad(𝔥) skew on 𝔭: 5.6e-17   on S²₀: 1.1e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=1, Hom_H(𝔥,·)=0)
+    m_adj(Ω¹)   = 1   (End_H(𝔭)=1, Hom_H(𝔥,𝔭)=0)   → 𝔭 is real type
+    ⇒ mult(ε) = 1 - 1 + 1 = 1   dim K_g = 35×1 = 35
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 35   computed = 35   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=0.0e+00
+
+  CP² = Gr₁(C³)
+    dim 𝔥=4  dim 𝔭=4  dim S²₀(𝔭)=9  dim 𝔤=8
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=1)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 1 - 2 + 1 = 0   dim K_g = 8×0 = 0
+    ⇒ RIGID (K_g = 0)  ✓ matches control
+    published dim K_g = 0   computed = 0   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=0.0e+00
+
+  CP³ = Gr₁(C⁴)
+    dim 𝔥=9  dim 𝔭=6  dim S²₀(𝔭)=20  dim 𝔤=15
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=1)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 1 - 2 + 1 = 0   dim K_g = 15×0 = 0
+    ⇒ RIGID (K_g = 0)  ✓ matches control
+    published dim K_g = 0   computed = 0   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  CP⁴ = Gr₁(C⁵)
+    dim 𝔥=16  dim 𝔭=8  dim S²₀(𝔭)=35  dim 𝔤=24
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=1)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 1 - 2 + 1 = 0   dim K_g = 24×0 = 0
+    ⇒ RIGID (K_g = 0)  ✓ matches control
+    published dim K_g = 0   computed = 0   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=0.0e+00
+
+  Gr₂(C⁴)
+    dim 𝔥=7  dim 𝔭=8  dim S²₀(𝔭)=35  dim 𝔤=15
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 1.1e-16
+    m_adj(S²₀𝔭) = 2   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=2)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 2 - 2 + 1 = 1   dim K_g = 15×1 = 15
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 15   computed = 15   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=5.6e-17
+
+  Gr₂(C⁵)
+    dim 𝔥=12  dim 𝔭=12  dim S²₀(𝔭)=77  dim 𝔤=24
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 2.2e-16
+    m_adj(S²₀𝔭) = 2   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=2)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 2 - 2 + 1 = 1   dim K_g = 24×1 = 24
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 24   computed = 24   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  Gr₂(C⁶)
+    dim 𝔥=19  dim 𝔭=16  dim S²₀(𝔭)=135  dim 𝔤=35
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 1.7e-16
+    m_adj(S²₀𝔭) = 2   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=2)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 2 - 2 + 1 = 1   dim K_g = 35×1 = 35
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 35   computed = 35   ✓ AGREE
+
+──────────────────────────────────────────────────────────────────────────
+    Einstein λ = +0.500000000  dev=1.1e-16
+
+  Gr₃(C⁶)
+    dim 𝔥=17  dim 𝔭=18  dim S²₀(𝔭)=170  dim 𝔤=35
+    ad(𝔥) skew on 𝔭: 0.0e+00   on S²₀: 1.7e-16
+    m_adj(S²₀𝔭) = 2   (Hom_H(𝔭,·)=0, Hom_H(𝔥,·)=2)
+    m_adj(Ω¹)   = 2   (End_H(𝔭)=2, Hom_H(𝔥,𝔭)=0)   → 𝔭 is COMPLEX type ⇒ HERMITIAN
+    ⇒ mult(ε) = 2 - 2 + 1 = 1   dim K_g = 35×1 = 35
+    ⇒ FLEXIBLE (K_g ≠ 0)  ✓ matches control
+    published dim K_g = 35   computed = 35   ✓ AGREE
+
+
+══════════════════════════════════════════════════════════════════════════════
+  VERDICT TABLE
+══════════════════════════════════════════════════════════════════════════════
+  space                   herm  m(S²₀)  m(Ω¹)  mult  computed  published  ok
+  SU(3)/SO(3)               no       1      1     1         8          8  ✓
+  SU(4)/SO(4)               no       1      1     1        15         15  ✓
+  SU(5)/SO(5)               no       1      1     1        24         24  ✓
+  SU(4)/Sp(2) ≅ S⁵          no       0      1     0         0          0  ✓
+  SU(6)/Sp(3)               no       1      1     1        35         35  ✓
+  CP² = Gr₁(C³)            yes       1      2     0         0          0  ✓
+  CP³ = Gr₁(C⁴)            yes       1      2     0         0          0  ✓
+  CP⁴ = Gr₁(C⁵)            yes       1      2     0         0          0  ✓
+  Gr₂(C⁴)                  yes       2      2     1        15         15  ✓
+  Gr₂(C⁵)                  yes       2      2     1        24         24  ✓
+  Gr₂(C⁶)                  yes       2      2     1        35         35  ✓
+  Gr₃(C⁶)                  yes       2      2     1        35         35  ✓
+
+  AGREEMENT WITH PUBLISHED VALUES: 12/12
+  ⇒ corrected instrument reproduces the literature on ALL types,
+    including the Hermitian class that falsified the previous one.
+
+  Hermitian cases (7): m(Ω¹) values = [2]  (expect 2 — 𝔭 complex type)
+  Real-type cases (5): m(Ω¹) values = [1]  (expect 1)

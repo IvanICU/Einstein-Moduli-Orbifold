@@ -1,0 +1,67 @@
+==========================================================================
+EXP-008: exact dim Hom_G(S^r 𝔤, 𝔤) via Brauer's formula
+==========================================================================
+
+─── CONTROLS: reproduce EXP-007 (independent method) on type A ───
+
+  A₂ = su(3):  rank 2   #roots 6   dim 𝔤 = 8   |W| = 6
+    highest root (Dynkin labels) = (np.int64(1), np.int64(1))
+    mult( adj in Λ²adj ) = 1
+    mult( adj in S²adj ) = 1
+    mult( adj in S³adj ) = 1   ← κ₃ lives here
+    mult( adj in S⁴adj ) = 2
+
+  A₃ = su(4):  rank 3   #roots 12   dim 𝔤 = 15   |W| = 24
+    highest root (Dynkin labels) = (np.int64(1), np.int64(0), np.int64(1))
+    mult( adj in Λ²adj ) = 1
+    mult( adj in S²adj ) = 1
+    mult( adj in S³adj ) = 2   ← κ₃ lives here
+    mult( adj in S⁴adj ) = 2
+
+  A₄ = su(5):  rank 4   #roots 20   dim 𝔤 = 24   |W| = 120
+    highest root (Dynkin labels) = (np.int64(1), np.int64(0), np.int64(0), np.int64(1))
+    mult( adj in Λ²adj ) = 1
+    mult( adj in S²adj ) = 1
+    mult( adj in S³adj ) = 2   ← κ₃ lives here
+
+    type-A controls vs EXP-007 (su(3): 1,1,1 / su(4): 1,1,2): ✓ PASS
+
+─── E₆ ───
+
+  E₆:  rank 6   #roots 72   dim 𝔤 = 78   |W| = 51840
+    highest root (Dynkin labels) = (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0))
+    mult( adj in Λ²adj ) = 1
+    mult( adj in S²adj ) = 0
+    mult( adj in S³adj ) = 1   ← κ₃ lives here
+
+    E₆ structural controls: 72 roots ✓, dim 78 ✓, |W|=51840 ✓
+    E₆ representation controls: Λ²→1 (want 1) ✓,  S²→0 (want 0 — no invariant cubic form, why κ₂≡0) ✓
+
+==========================================================================
+  ALL CONTROLS PASSED — the E₆ S³ number is admissible.
+
+  RESULT:  dim Hom_{E₆}(S³𝔢₆, 𝔢₆) = 1
+
+  ⇒ κ₃ CAN be nonzero on E₆/F₄; the space of candidate cubics is 1-dimensional.
+    Compare with the number of degree-4 invariants of 𝔢₆: the invariant degrees
+    are 2,5,6,8,9,12, so the only degree-4 invariant is p₂² — exactly ONE.
+    If 1 == 1 then κ₃ is FORCED to be c·p₂(X)·X, and since p₂(X) = -‖X‖² < 0
+    for every X ≠ 0 on the compact real form, κ₃(X) ≠ 0 in EVERY direction
+    whenever c ≠ 0. That would make E₆/F₄ RIGID at third order, and the only
+    remaining question is whether the single coefficient c vanishes.
+==========================================================================
+
+  WEYL DIMENSION FORMULA -- positive controls first
+    dim V(0, 1, 0, 0, 0, 0) =    78.000   want    78  ok  (adjoint)
+    dim V(1, 0, 0, 0, 0, 0) =    27.000   want    27  ok  (fundamental 27)
+    dim V(0, 0, 0, 0, 0, 0) =     1.000   want     1  ok  (trivial)
+
+  S^2(e6) DECOMPOSITION
+    V(0, 0, 0, 0, 0, 0) :     1
+    V(1, 0, 0, 0, 0, 1) :   650
+    V(0, 2, 0, 0, 0, 0) :  2430
+    total 3081 vs dim Sym^2(78) = 3081   ok
+    the ADJOINT (0,1,0,0,0,0) does NOT appear: multiplicity 0, as the
+    plethysm above reports independently.  That is why (Delta_L - 2E) is
+    invertible on everything P^2(h,h) can reach, and the H_2 solve is a
+    division by the Casimir values on 1, 650 and 2430 -- never by zero.

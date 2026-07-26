@@ -1,0 +1,48 @@
+==============================================================================
+EXP-027 -- signature of Vakil's Murphy's-law surfaces
+==============================================================================
+
+[E] ENTRY CONTROL -- the identity sigma = K^2 - 8 chi(O)
+      P^2                    K^2=9    chi=1   sigma=1     expect 1     ok
+      P^1 x P^1              K^2=8    chi=1   sigma=0     expect 0     ok
+      K3                     K^2=0    chi=2   sigma=-16   expect -16   ok
+      Sigma_2 x Sigma_2      K^2=32   chi=4   sigma=0     expect 0     ok
+      blow-up of P^2, 1pt    K^2=8    chi=1   sigma=0     expect 0     ok
+      note P^1xP^1 and Sigma_2 x Sigma_2 both give 0 -- the bidisk locus.
+
+[R] sigma(S~) for Example 4.2, G = (Z/2)^k, A scaled by m
+
+      k = 2  (n = 4)
+        sigma = -30*A2*m**2 - 8*AC*m - 12*AK*m - C2 + 4*K2 - 32
+        leading (m^2) coefficient = -30*A2
+
+      k = 3  (n = 8)
+        sigma = -2*(6*A2*m**2 + C2 - 4*K2 + 32)
+        leading (m^2) coefficient = -12*A2
+
+      k = 4  (n = 16)
+        sigma = 4*(150*A2*m**2 + 16*AC*m + 30*AK*m - C2 + 4*K2 - 32)
+        leading (m^2) coefficient = 600*A2
+
+      k = 5  (n = 32)
+        sigma = 8*(852*A2*m**2 + 48*AC*m + 93*AK*m - C2 + 4*K2 - 32)
+        leading (m^2) coefficient = 6816*A2
+
+  READING IT
+    The m^2 coefficient is a nonzero multiple of A^2, and A is AMPLE, so A^2 > 0.
+    Therefore sigma(S~) -> -/+ infinity as A is made more ample: sigma is NOT
+    identically zero, and for A sufficiently ample sigma(S~) != 0.
+
+    "A sufficiently ample" is EXACTLY the hypothesis Vakil's Theorems 4.4 and 4.5
+    already require.  So the new hypothesis costs nothing: the surfaces that carry
+    Murphy's law are the same ones that have nonzero signature.
+
+  WHAT THIS DOES NOT SHOW
+    - It does not verify Pardini's formulae; those are quoted.  A sign error in
+      K_{S~} = pi^*(K_S + (1-1/p) sum D_sigma) would change the polynomial.  The
+      entry control tests the sigma = K^2 - 8 chi identity, NOT the cover formulae.
+    - It treats A^2, A.C, A.K, C^2, C.K, K^2 as independent symbols.  They are not
+      fully independent on an actual blow-up of P^2, but the leading m^2 coefficient
+      involves only A^2, which is positive for ample A -- so the conclusion survives
+      any relation among the others.
+    - It covers Example 4.2 (p = 2) only.  Example 4.3 (p = 3) is untouched.

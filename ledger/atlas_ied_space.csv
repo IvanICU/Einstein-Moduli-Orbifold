@@ -1,0 +1,3 @@
+id,metric_id,dim_kg,irrep_decomp,num_irreps,source,d_level,created_at
+1,1,30,su(4) + su(4) = adjoint of g with multiplicity 2 (left+right); K_g is isomorphic to g^2 for a GROUP with bi-invariant metric,,arXiv:2102.07168,D8,2026-07-20 10:07:47.805062-07
+2,3,78,"adjoint of e_6, multiplicity 1 (K_g is isomorphic to g itself as a G-rep)",,"CORRECTED 2026-07-20: dim_kg=78 is CORRECT for the symmetric space E_6/F_4, but the earlier justification was wrong. Mechanism: p=V_26 of F_4; S^2(V_26)=V_1+V_26+V_324 so S^2_0(p)=V_26+V_324; adj(E_6)|_{F_4}=V_52+V_26; V_26 appears once => Hom_{F_4}=1 => K_g = adjoint of E_6, dim 78. The 78 is dim(e_6) as a G-REPRESENTATION, not a coincidence with the group case.",D6,2026-07-20 10:07:47.805062-07

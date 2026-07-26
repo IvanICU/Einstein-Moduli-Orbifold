@@ -1,0 +1,4 @@
+id,metric_id,label,irrep_label,irrep_dim,eigenvalue,is_tt,notes,created_at
+1,1,generic_direction,su(4)⊕su(4) generic,,,t,Obstructed at κ_2 by BHMW Theorem A. Generic X in su(n) with n even: I(h_X) ≠ 0 unless X is in the residual orbit.,2026-07-20 10:07:47.805062-07
+2,1,"residual_diag(i,-i,i,-i)",residual orbit,,,t,"SURVIVES κ_2. X = diag(i,-i,i,-i) ∈ su(4). BHMW suspect higher-order obstruction. THIS IS THE TARGET.",2026-07-20 10:07:47.805062-07
+3,3,all_directions,e_6,,,t,"κ_2 = 0 IDENTICALLY because Hom_{E_6}(S²(e_6), e_6) = 0 (Koiso). No second-order information.",2026-07-20 10:07:47.805062-07

@@ -1,0 +1,101 @@
+{
+  "ied_atlas_12.txt": {
+    "script": "run_ied_full.py",
+    "establishes": "the IED instrument on 12 symmetric spaces, both real and Hermitian type, vs published dim K_g",
+    "exit": 0,
+    "wall_s": 99.05,
+    "cpu_s": 1673.01,
+    "loadavg_1min_at_start": 3.33,
+    "stdout_lines": 172
+  },
+  "e6f4_entry_control.txt": {
+    "script": "exp009_e6f4_entry_control.py",
+    "establishes": "entry control on compact e6: dim K_g(E6/F4) = 78, Einstein constant +1/2",
+    "exit": 0,
+    "wall_s": 398.67,
+    "cpu_s": 1653.25,
+    "loadavg_1min_at_start": 21.53,
+    "stdout_lines": 18
+  },
+  "kostant_orders_31.txt": {
+    "script": "exp012_kostant_obstruction_order.py",
+    "establishes": "Kostant basis dimensions and the first admissible obstruction order, 31 simple algebras",
+    "exit": 0,
+    "wall_s": 0.01,
+    "cpu_s": 0.01,
+    "loadavg_1min_at_start": 21.79,
+    "stdout_lines": 92
+  },
+  "leading_cone.txt": {
+    "script": "exp014_leading_cone.py",
+    "establishes": "the leading obstruction cone: {0} or a single Weyl orbit of rays",
+    "exit": 0,
+    "wall_s": 71.78,
+    "cpu_s": 72.93,
+    "loadavg_1min_at_start": 21.79,
+    "stdout_lines": 76
+  },
+  "e6_multiplicities.txt": {
+    "script": "exp008_e6_multiplicity.py",
+    "establishes": "exact e6 plethysm multiplicities by Brauer's formula (integer arithmetic)",
+    "exit": 0,
+    "wall_s": 2.16,
+    "cpu_s": 3.36,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 67
+  },
+  "case2_pair_not_scalar.txt": {
+    "script": "exp020_survey_error_case2.py",
+    "establishes": "case (2) of the five families: Q = V x V, a PAIR, disagreeing with the survey's Thm 9.11(i) and agreeing with BHMW Lemma 3.3",
+    "exit": 0,
+    "wall_s": 0.1,
+    "cpu_s": 1.3,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 52
+  },
+  "five_families_one_scalar.txt": {
+    "script": "exp013_five_spaces_one_scalar.py",
+    "establishes": "the five IED families and the scalar each germ reduces to",
+    "exit": 0,
+    "wall_s": 0.1,
+    "cpu_s": 1.3,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 60
+  },
+  "vakil_signature.txt": {
+    "script": "exp027_vakil_signature.py",
+    "establishes": "signature of Vakil's surface is nonzero for ample A, hence irreducible U(2) holonomy",
+    "exit": 0,
+    "wall_s": 0.2,
+    "cpu_s": 0.2,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 48
+  },
+  "finite_quotient_nonequidim.txt": {
+    "script": "exp062_finite_quotient_nonequidim.py",
+    "establishes": "a finite quotient preserves non-equidimensionality",
+    "exit": 0,
+    "wall_s": 0.19,
+    "cpu_s": 0.19,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 31
+  },
+  "product_Rcirc_discriminator.txt": {
+    "script": "exp073_product_Rcirc_discriminator.py",
+    "establishes": "holomorphic Sym^2 Omega^1 sections are NOT Einstein deformations (self-correction)",
+    "exit": 0,
+    "wall_s": 0.35,
+    "cpu_s": 0.35,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 23
+  },
+  "vakil_primary_level.txt": {
+    "script": "exp074_vakil_primary_level.py",
+    "establishes": "Vakil's germ {xz=yz=0} is primary-level: its complex obstruction terminates at order 2",
+    "exit": 0,
+    "wall_s": 0.19,
+    "cpu_s": 0.19,
+    "loadavg_1min_at_start": 10.42,
+    "stdout_lines": 17
+  }
+}

@@ -1,0 +1,352 @@
+src,dst,kind,note
+A.A19REPAIR1,A.A19TYPE,motivates,the remaining repair carries a Nash-Moser-shaped cost I had not priced
+A.A19TYPE,A.SLICEPROJ,restricts_scope,the projection is continuous in ILH; my forward map does not land in that topology
+A.A2CLOSED,A.L8,depends_on,A.L8 is the certificate; A.A2CLOSED is its stability under the operations the chain performs
+A.A5LOCALIZED,A.SIGMATHIRDJOB,depends_on,step 4 consumes the signature hypothesis
+A.A6CONE,A.NAGYDIM4,discharges,lets the homotopy step transfer from a curve to the germ
+A.A6MOSER,A.NAGYDIM4,restricts_scope,the one step of Remark 1.8 with no germ version
+A.A6SEQ,A.A6REAL,restricts_scope,repairs the continuity half of the distinction A.A6REAL establishes
+A.ACROSSBRANCHINJ,A.STILDEIRREDUCIBLE,depends_on,
+A.AMPLECOMPAT,A.LOCSIMPLE,motivates,"the other newly-owed L1 hypothesis, closed in the same round"
+A.AMPLECOMPAT,A.CALIBRATION,depends_on,ninth instance of the pessimistic-about-past-work direction
+A.ANTIOVERREACH2,A.ROW2THRICE,motivates,the defect was on file before the first re-routing
+A.ANTIOVERREACH2,A.ANTIOVERREACHWORKS,depends_on,second instance of the same lesson
+A.ANTIOVERREACHWORKS,A.HUREWICZ1935,motivates,the item that named the action
+A.ARTINDEBT,A.L2ZIG,restricts_scope,"the zigzag is formal until Artin approximation makes it analytic, hence topological"
+A.ARTINDEF,A.ARTINNOTNEEDED,motivates,the definitional finding is what removes the formal step
+A.ARTINNOTNEEDED,A.EPRIMEFIX,restricts_scope,every row of the E-prime application table routed through the misdiagnosed gate
+A.ASSEMBLYVALID,A.EXHAUSTVIACONNECTED,depends_on,
+A.ATTENTIONBIAS,A.CALIBRATION,motivates,"a third axis of miscalibration: where verification effort is aimed, not just which direction its verdicts err"
+A.AYIDENT,A.L6BCLOSED,discharges,"step 6, the bridge from an existence theorem to a statement about the canonical map"
+A.BANNEROUTLIVED,A.THMSTMTSTALE,supersedes,"the same file, one surface deeper"
+A.BASISONLYSAMPLE,A.ORDERBOUNDDIES,motivates,the witness existed only outside the basis
+A.BOCHNERHYP,A.ROW2CITE,discharges,"the replacement route for the a = 0-only citation, conditionally"
+A.BOCHNERNAME,A.CHAINXLINK,depends_on,third declared name collision in this chain
+A.BOCHNERTHRICE,A.SCRIPTA,depends_on,one of the three consequences
+A.BOOTSTRAPCSCK,A.A19TYPE,discharges,"the ILH regularity gap, by bootstrap on a fixed neighbourhood"
+A.BREDONEX,A.L8,motivates,"the upper-bound half is citable to an exercise, which moves A2 from unopened to opened-but-unproved"
+A.BREDONPARA,A.A2CLOSED,restricts_scope,the general half of Lemma A now has no located source
+A.C2PREDICTED,A.HESSVANISH,depends_on,order four follows from the vanishing Hessian
+A.CALABIROUTE,A.UNIQUEHOMEO,supersedes,the mutual-inverse framing replaces the symmetric uniqueness one
+A.CALABIROUTE,A.CONJUGATE,depends_on,Def/Aut well-posedness is the open piece
+A.CALIBRATION,A.MECHWRONG,depends_on,the optimistic half of the two-directional miscalibration
+A.CATANESEONDISK,A.STALEANTIOVER,depends_on,same shape: a sourcing claim stale in the safe direction
+A.CAYLEY,A.L6,motivates,supplies the inverse map's continuity mechanism algebraically
+A.CAYLEYDERIV,A.A5LOCALIZED,restricts_scope,"closes the derivative piece, leaves the continuous choice"
+A.CAYLEYDERIV,A.CAYLEYLOCALIZED,depends_on,the finite gap is where the constraint must enter
+A.CAYLEYLOCALIZED,A.CAYLEYTRIVIAL,depends_on,the localisation follows from the triviality
+A.CAYLEYNOTDOMINATED,A.L6NOTCLOSED,depends_on,the landing gap is what both routes must close
+A.CAYLEYNOTDOMINATED,A.KAHLER3RD,restricts_scope,"the order tower was on the real gap, formal and incomplete"
+A.CAYLEYTRIVIAL,A.A5LOCALIZED,restricts_scope,the continuous choice cannot come from the algebra
+A.CHAIN,A.L8,depends_on,the certificate
+A.CHAIN,A.L2ZIG,depends_on,Vakil input is only up to smooth equivalence
+A.CHAIN,A.L6,depends_on,the only unproven link
+A.CHAINDOC,A.FRAGMENT,discharges,the interface the fragmentation finding called for
+A.CHAINXLINK,A.FALSEACQUIT,depends_on,"the same false acquittal, reinstated in the document meant to prevent it"
+A.CHAINXLINK,A.CHAINDOC,restricts_scope,the first version contained seven real cross-link contradictions
+A.CHERNAUDIT,A.P6,discharges,partially discharges the VERIFIER-unchecked tag on step 6: frame and first derivative order checked by me
+A.CHERNEND,A.P6,discharges,the VERIFIER-unchecked tag on step 6 is now discharged for the derivative count
+A.CHERNEND,A.CHERNAUDIT,supersedes,replaces the structural derivative argument with an end-to-end construction
+A.CHERNRICCI,A.UC.APPLY,discharges,"supplies the reference form with no relative embedding, no Fubini-Study, no trivialisation"
+A.CHIBPLUS,A.AMPLECOMPAT,discharges,the b-plus residue that A.AMPLECOMPAT left open
+A.CHIBPLUS,A.PARDINITEST,depends_on,the cover formula it extracts chi from
+A.CHOICEBYUNIQUE,A.CHRISTOFFELFREE,depends_on,the free C-k bound is a node of the graph
+A.CHOICEBYUNIQUE,A.CAYLEYDERIV,depends_on,the derivative piece
+A.CHOICEBYUNIQUE,A.KAHLER3RD,supersedes,the conjecture-free route dominates the order tower for this piece
+A.CHOICEBYUNIQUE,A.SIGMATHIRDJOB,depends_on,sigma topological settles the whole family
+A.CHRISTOFFELFREE,A.A5LOCALIZED,discharges,step 2 of the five
+A.CINFDEFINED,A.CINFSINGULAR,supersedes,the adjective is defined; the residue is a standard uncited fact plus the off-B integrability question
+A.CINFSINGULAR,A.L6BPUB,restricts_scope,the principal adjective of the cited theorem is uninterpreted for singular bases
+A.CLAIMLESS,A.L6BCLOSED,restricts_scope,"the headline conclusion is weakened to continuity, which is all L6 uses"
+A.CODIM1MECHANISM,A.HESSVANISH,restricts_scope,"the forcing is codimension-one, not dimension-spread"
+A.COMPACT,A.SHRINK,depends_on,uses the single globally-fixed shrunk representative
+A.COMPACT,A.UC.APPLY,discharges,hypothesis (ii) reduces to relative-FS continuity by compactness of a closed representative
+A.CONDITIONALTHM,A.GLOBALSIGNIF,depends_on,
+A.CONDITIONALTHM,A.STRUCTURALTHMNEW,depends_on,
+A.CONJUGATE,A.QUOTIENT,depends_on,the +- / Def(S-bar) question is the recorded fragment of the quotient problem
+A.CONJUGATERESOLVED,A.L6NAGYFREE,discharges,one of the two open leaves of the L6 graph
+A.CONJUGATERESOLVED,A.CONJUGATE,supersedes,the two-case resolution replaces the open framing question
+A.COSTINVERT,A.L6BASM,motivates,"justifies the assembled machinery against the apparently cheaper alternative, by an argument that could have gone the other way"
+A.DDCCOST,A.P6,restricts_scope,overturns step 3 of P6 as written; the conclusion survives via the Chern-connection repair
+A.DELIVERABLESOUND,A.THREEQUESTIONSUNIFIED,depends_on,
+A.DEPRECDIAGFALSE,A.BOCHNERHYP,retracts,"the diagnosis, not the reconciliation"
+A.DESINGULARIZE,A.UNIFNOMEN,motivates,the survey own neighbouring usage
+A.DIRECTIONSBACKWARDS,A.UNIQUEHOMEO,restricts_scope,the directions were assigned backwards
+A.DTKKAHLER,A.KAHLERFRAME,restricts_scope,the retraction stands as to mechanism but must not be read as delivering a fixed frame
+A.EBINBLOCKED,A.A19TYPE,restricts_scope,the cheaper of the two repairs is unavailable from this environment
+A.EBOUNDARY,A.CONDITIONALTHM,depends_on,
+A.ELLIPSWAP,A.STEP96,retracts,the two conditions were attached to the wrong sides
+A.EPRIMEFIX,A.STRADDLEAPPLIED,restricts_scope,"the substitution instruction, not the lemma"
+A.ESCAPEVIABRANCHIFT,A.FORWARDCOREISFSCONT,depends_on,
+A.ESCAPEVIABRANCHIFT,A.INFL6,depends_on,
+A.EXAMPLE42,A.L1STRONGER,discharges,the p=2 versus p=3 open point in that claim anti-overreach
+A.EXHAUSTINDEP,A.PRECONDS23,depends_on,
+A.EXHAUSTINDEP,A.HARMONIC,depends_on,
+A.EXHAUSTIONCLOSED,A.PRECONDS23,depends_on,
+A.EXHAUSTIONCLOSED,A.EXHAUSTVIACONNECTED,supersedes,
+A.EXHAUSTVIACONNECTED,A.PRECONDS23,depends_on,
+A.F02INTEG,A.CHERNEND,depends_on,"same construction, the type decomposition of the curvature it produces"
+A.FALSEACQUIT,A.A2CLOSED,restricts_scope,the cleared status was not earned; the less-than-or-equal half is unopened
+A.FALSEALARM11,A.OBSTRUCTIONTRANSFER,motivates,the alarm led to reading Nagy 1.2(b) at the object
+A.FALSECONVICTION,A.LEMMAACLOSED,restricts_scope,"provenance corrected, coordinates confirmed"
+A.FAMILYBOTH,A.WRONGFAMILY,discharges,the conclusions hold on Vakil own family under both readings
+A.FINITEQUOTIENTKEEPS,A.ACROSSBRANCHINJ,depends_on,
+A.FINITEQUOTIENTKEEPS,A.SLICEISDEBT,motivates,
+A.FORWARDCONTRACT,A.CALABIROUTE,motivates,"forward now closed, inverse is the remaining continuity"
+A.FORWARDCONTRACT,A.CHOICEBYUNIQUE,supersedes,contractibility replaces the retracted uniqueness-mod-sign mechanism
+A.FORWARDCONTRACT,A.CHRISTOFFELFREE,depends_on,the free compactness bound gives local continuity
+A.FORWARDCOREISFSCONT,A.SCHUREG,restricts_scope,
+A.FORWARDCOREISFSCONT,A.COMPACT,depends_on,
+A.FORWARDPROPERSUFFICES,A.CAYLEYNOTDOMINATED,motivates,
+A.FORWARDPROPERSUFFICES,A.SUBANALYTICINSUFFICIENT,depends_on,
+A.FORWARDVIABANACHIFT,A.SLICEISDEBT,motivates,
+A.FORWARDVIABANACHIFT,A.FORWARDCOREISFSCONT,depends_on,
+A.FORWARDVIABANACHIFT,A.A19TYPE,depends_on,
+A.FRAGMENT,A.ATTENTIONBIAS,motivates,"a fourth axis: not which link, not which direction, but whether the work is legible to a single reading"
+A.FRAMEDEGEN,A.CHERNAUDIT,restricts_scope,"the frame is local in J-space, an unstated fifth shrink radius"
+A.FSCONSTRUCT,A.L6BASM,restricts_scope,"the assembly has no construction of f_s, and the naive one reintroduces an operator inverse"
+A.FSONDISK,A.CHERNEND,supersedes,"the construction is published, 1990, over a reduced possibly singular base"
+A.FSPOINTER,A.L6B,motivates,"re-prices gate A17 from speculative to the highest-value open gate, because the co-author points at [F-S] for exactly the singular-base theory L6-B lacks"
+A.FULLVALCONTRA,A.SUPERSEDEONEWAY,motivates,"same shape, found in the same sweep"
+A.FULLVALCONTRA,A.BREDONPARA,motivates,first instance of the shape
+A.FULLVALREAL,A.FULLVALZERO,restricts_scope,"the attribution was wrong, the property is real"
+A.FULLVALZERO,A.FULLVALCONTRA,supersedes,"verified wrong at the object, and a third endorsement found"
+A.GATEFIVEVALUES,A.THMSTMTSTALE,motivates,"same drift, now measured across six files"
+A.GATESGENERATED,A.GATEFIVEVALUES,discharges,removes the structural cause rather than the instance
+A.GLOBALSIGNIF,A.EXHAUSTINDEP,depends_on,
+A.GLOBALSIGNIF,A.SUBANALYTICINSUFFICIENT,depends_on,
+A.GROUPFIXED,A.CHIBPLUS,restricts_scope,the b-plus conclusion now rests on the k=3 row alone
+A.GROUPFIXED,A.PARDINITEST,restricts_scope,the untested multi-character bookkeeping is now tested at k=3 only
+A.HARMFRAME,A.SCHUREG,restricts_scope,the frame gap sits underneath Schumacher's parenthetical assertion
+A.HARMONIC,A.NBHD,discharges,reverse-map continuity via harmonic representatives of a fixed class
+A.HESSVANISH,A.ZISCRITICAL,depends_on,the same derivation produces both
+A.HFINITEORDER,A.THREEQUESTIONSUNIFIED,motivates,"locates the shared crux H at FINITE order (obstruction map), not the tangent"
+A.HFINITEORDER,A.HISINTEGRABILITY,motivates,"all IED are complex (eps=H^1(Theta)) => H is PURELY the integrability question, no infinitesimal non-Kahler escape"
+A.HISHOLONOMYRIGIDITY,A.CONDITIONALTHM,depends_on,
+A.HISINTEGRABILITY,A.CONDITIONALTHM,depends_on,
+A.HISINTEGRABILITY,A.HISHOLONOMYRIGIDITY,depends_on,
+A.HOL,A.ORIENT,supersedes,adds the irreducibility hypothesis the retracted version lacked
+A.HOL,A.L4,restricts_scope,Lemma H says WHICH complex structures given Kaehlerness; Thm 6.13 supplies Kaehlerness.  They compose; neither replaces the other.
+A.HOLIRRED,A.HOL,discharges,supplies the irreducibility hypothesis from singularity of Def
+A.HOLTOP,A.HOL,discharges,"supplies irreducibility for g AND every nearby g' at once, since sigma is a diffeomorphism invariant"
+A.HOLTOP,A.HOLIRRED,supersedes,replaces the fabricated deformation-theoretic route with a topological one
+A.HTOWERMAP,A.OBSTRUCTIONGENERAL,depends_on,
+A.HTOWERMAP,A.HISINTEGRABILITY,depends_on,
+A.HUREWICZ1935,A.L7NOFREE,restricts_scope,"no citation-free route, but a second published one"
+A.HUREWICZ1935,A.FULLVALREAL,discharges,names the theorem the real property was gesturing at
+A.HYPGRAPH,A.SIGONEJOB,depends_on,the graph is the table-level expression of the one-fundamental-job finding
+A.HZERO,A.KURUNIV,depends_on,same hypothesis that gives universality in Thm 8 IV
+A.HZERO,A.SLICE,motivates,removes the only published mechanism for the Teichmueller map failing
+A.INFTRANSVERSE,A.INFL6,depends_on,
+A.INFTRANSVERSE,A.REVCONTFOLDS,motivates,
+A.INVERSECONTINUITY,A.L6NAGYFREE,discharges,"the second and last open leaf, modulo a located citation"
+A.INVERSECONTINUITY,A.FORWARDCONTRACT,depends_on,the class-fixing needs forward continuity first
+A.ISOMAUT,A.QUOTIENT,retracts,"the groups are the same, so there was never a mismatch"
+A.JOINTEXISTENCE,A.L2ZIG,depends_on,
+A.JOINTEXISTENCE,A.STILDEIRREDUCIBLE,depends_on,
+A.KAHLER3RD,A.CHRISTOFFELFREE,motivates,even full success here is dominated by the conjecture-free compactness route
+A.KAHLER3RD,A.OMEGA2NDCANCEL,supersedes,"both constraints, not just omega, and one order higher"
+A.KEREKCYCLIC,A.L1STRONGER,depends_on,"the closure hangs on the trivial-action derivation, unchecked at D6"
+A.KEREKCYCLIC,A.BREDONEX,restricts_scope,"the application needs only the cyclic case, so the exercise is not load-bearing here"
+A.KERNELTWO,A.THMSTMTSTALE,depends_on,second defect found in the canonical file today
+A.KOISO67,A.KOISOUNFETCHED,restricts_scope,"the target is located, the paper is still unopened"
+A.KOISOOBS,A.SCHUMACHER,motivates,"if Koiso needs unobstructedness, Schumacher is the source that does not"
+A.KOISOOBS,A.CHERNRICCI,restricts_scope,"the fallback construction may be needed after all, if Schumacher's regularity does not reach Ebin continuity"
+A.KOISOUNFETCHED,A.UNIFNOMEN,restricts_scope,one of four arguments rests on a second-hand attribution
+A.KURUNIV,A.TYPE,restricts_scope,sharpens the reduced-vs-nilpotent question: a nonzero Schouten bracket cuts the DIMENSION but need not make the reduced germ singular
+A.KURUNIV,A.COMPACT,discharges,"Thm 8(II) confirms Def(S) is a germ of analytic subspace of the finite-dimensional H^1(Y,Theta), which is the step the compactness argument needs"
+A.KURUNIV,A.R3,discharges,"H^0(Theta_S)=0 for S of general type, so by Thm 8(IV) the Kuranishi family is UNIVERSAL and the classifying map is unique -- the versal-not-universal sub-worry is closed"
+A.L4,A.CHAIN,depends_on,L4 supplies Kaehlerness of nearby Einstein metrics
+A.L5CORRECT,A.CALIBRATION,motivates,sixth instance of the pessimistic-about-past-work direction
+A.L6,A.ORIENT,depends_on,orientation gap closed by the su(2) centre argument
+A.L6B,A.SCHUREG,depends_on,"Schumacher's parenthesis is exactly this statement, asserted without proof"
+A.L6B,A.UC,depends_on,Lemma UC handles the singular base ONCE the coefficients are continuous
+A.L6BASM,A.SLICEPROJ,depends_on,step 11 of the assembly IS this citation
+A.L6BASM,A.L6B,depends_on,the assembly of the proposition stated in L6B_PROPOSITION.md
+A.L6BASM,A.P5,depends_on,"step 4, the only fully cited differential-geometry input"
+A.L6BASM,A.P6,depends_on,"step 6, mine and unchecked"
+A.L6BCLOSED,A.L6BPUB,depends_on,the citation; this is the assembled statement with every input named
+A.L6BPUB,A.L6B,supersedes,the proposition I stated as the single open difficulty is a published theorem
+A.L6BPUB,A.FSONDISK,depends_on,"same paper, read from the PDF pages"
+A.L6CAT,A.L6GRPD,supersedes,"the groupoid restructure now has a category, so it is a statement rather than a shape"
+A.L6CITESTATUS,A.CONJUGATERESOLVED,depends_on,leaf (ii) quotient covered by L8 homeomorphism framing
+A.L6CITESTATUS,A.INVERSECONTINUITY,depends_on,leaf (i) is the one unlocated citation
+A.L6DCONF,A.L6GRPD,discharges,"L6-D is confirmed, so the first version anti-overreach naming it the weakest point was a false self-retraction"
+A.L6GRPD,A.L6BASM,depends_on,L6-B is the assembled forward map
+A.L6NAGYFREE,A.OBSTRUCTIONTRANSFER,depends_on,singularity transfer
+A.L6NAGYFREE,A.FORWARDCONTRACT,depends_on,forward node
+A.L6NAGYFREE,A.CALABIROUTE,depends_on,inverse and mutual-inverse
+A.L6NAGYFREE,A.CONJUGATE,depends_on,one of the two open leaves
+A.L6NOTCLOSED,A.L6NAGYFREE,retracts,the closure claim; the binding gap is the category bridge where Nagy lived
+A.L6NOTCLOSED,A.INVERSECONTINUITY,restricts_scope,"inverse survives, forward landing is the gap"
+A.L7L8WORLDC,A.ATTENTIONBIAS,discharges,"the unexamined link is now examined, and it was worth doing"
+A.L7NOFREE,A.LEMMAACLOSED,restricts_scope,the escape that worked there does not generalise
+A.LEMMA64FIB,A.A19TYPE,motivates,the fibrewise-only reading confirms the needed repair is absent from the paper
+A.LEMMAACLOSED,A.PALAIS,depends_on,"corroboration of the objects, not a dependency"
+A.LEMMAACLOSED,A.A2CLOSED,supersedes,closes the bound in full generality rather than for the application only
+A.LOCCOMPACT,A.L6CAT,discharges,"the local compactness needed by the Morita reduction, without circularity"
+A.LOCSIMPLE,A.TRIVSOURCED,discharges,the locally-simple hypothesis of Manetti Thm 3.13
+A.MECHREDO12,A.CHOICEBYUNIQUE,retracts,"the mechanism, not the conclusion"
+A.MECHREDO13,A.GATESGENERATED,depends_on,I contradicted the store I declared authoritative
+A.MECHWRONG,A.ELLIPSWAP,depends_on,one of the three instances
+A.MINIMALFALSE,A.CALIBRATION,depends_on,tenth instance of the pessimistic direction
+A.MISQUOTE,A.L6BPUB,restricts_scope,the remark supports the KE conclusion only for gamma proportional to c_1
+A.MYDERIVCIRC,A.MECHWRONG,depends_on,seventh instance of conclusion-survives-mechanism-fails
+A.NAGYDIM4,A.ORIENT2,supersedes,"orientation follows from J_t homotopic to J, hence equal c_1 -- no Yamabe formula and no signature hypothesis needed"
+A.NAGYDIM4,A.L4,depends_on,uses exactly the supreme/Seiberg-Witten route of survey Thm 6.13
+A.NAMEAUDIT,A.VAKILNAME,depends_on,the audit was prompted by the naming trap
+A.NBHD,A.R3,supersedes,relocates the gap one stage upstream of the retracted step
+A.NEFORCESORDER,A.HESSVANISH,supersedes,"the operative property is dimension spread, not reducibility"
+A.NEINHERENTLYTOPOLOGICAL,A.L6NOTCLOSED,motivates,
+A.NEINHERENTLYTOPOLOGICAL,A.SUBANALYTICINSUFFICIENT,depends_on,
+A.NOMATCH,A.ORDERGAP,supersedes,upgrades the order gap from an observation to an impossibility result
+A.NOMATCH,A.L6,restricts_scope,forbids any order-by-order germ identification; only the topological route survives
+A.NOMOSER,A.A6MOSER,contradicts,claims the residue of gate A6 is not an obstruction because L6 never needs the step
+A.NONEQUIDIMESSENTIAL,A.ZISCRITICAL,depends_on,the plane-union-line germ
+A.NONEQUIDIMESSENTIAL,A.OBSTRUCTIONGENERAL,depends_on,the order-shift transports any germ; non-equidim is what makes the transported one non-orbifold
+A.NONRED,A.TYPE,discharges,confirms the reduced-vs-nilpotent worry is substantive: everywhere non-reduced Def has been exhibited
+A.NONRED2,A.NONRED,restricts_scope,the Burns-Wahl mechanism being absent buys nothing; Thm 34 puts non-reducedness in the hypothesis class by construction
+A.NORMMATCH,A.ORIENT4,discharges,closes the anti-overreach item that supreme<=>equality was unverified packaging
+A.NOUNIF,A.UNIFORM,contradicts,claims the uniformity gate is vacuous because local constancy on a connected germ leaves no radius to bound
+A.NOVELTYDELTA,A.NONEQUIDIMESSENTIAL,depends_on,
+A.NOVELTYDELTA,A.STRUCTURALTHMNEW,depends_on,
+A.OBSTRUCTIONGENERAL,A.OBSTRUCTIONTRANSFER,supersedes,"the transfer is the survey general principle, applied to Vakil"
+A.OFFBNONISSUE,A.CINFSINGULAR,discharges,the third and last residue of the singular-base worry
+A.OMEGA2NDCANCEL,A.OMEGASECONDORDER,supersedes,the second-order question is now decided: cancellable
+A.OMEGA2NDCANCEL,A.ORDERTOWER,depends_on,the second rung of the tower is pure gauge
+A.OMEGASECONDORDER,A.CAYLEYLOCALIZED,depends_on,the constraint that must supply the content is second order
+A.OMEGASECONDORDER,A.BASISONLYSAMPLE,depends_on,"a zero from a search, this time saved by a positive control"
+A.OPENNESSISEXHAUSTION,A.STILDEIRREDUCIBLE,depends_on,
+A.OPGAP,A.NOUNIF,restricts_scope,the operator named in that argument was not elliptic
+A.ORBIFOLDMOOT,A.LEMMAACLOSED,depends_on,mootness follows from the proof needing no smoothness
+A.ORDERBOUNDDIES,A.PSIVANISHES,retracts,the prediction rested on a bound that fails in higher dimension
+A.ORDERBOUNDDIES,A.NEFORCESORDER,restricts_scope,true in three variables only
+A.ORDERGAP,A.L6,motivates,"the filtrations differ, so L6 must be topological"
+A.ORDERMISMATCHFORCED,A.OBSTRUCTIONTRANSFER,depends_on,the shared class is what the topological framing preserves
+A.ORDERTOWER,A.CAYLEYDERIV,depends_on,first order is the clean derivative
+A.ORIENT2,A.L4,discharges,would supply the orientation that Thm 6.13 leaves open
+A.ORIENT3,A.ORIENT2,supersedes,"settles orientation by representation theory, retiring the LeBrun/Yamabe route and its unchecked b_+ hypothesis"
+A.ORIENT4,A.L4,depends_on,the primary source behind survey Thm 6.3
+A.ORIENT4,A.ORIENT2,contradicts,the retired Y(M)=Y(M-bar) bridge would have needed Witten vanishing on M-bar to resolve its own contradiction; retiring it for a different reason was luck
+A.ORIENT4,A.NAGYDIM4,discharges,"Nagy's ""J_t homotopic to J"" is a CONCLUSION of LeBrun's equality case, not an extra assumption"
+A.ORIENT4,A.ORIENT3,discharges,"supplies the missing half: J-prime is compatible with the GIVEN orientation of M, by hypothesis of the theorem that produces it"
+A.P2THRICE,A.EXAMPLE42,restricts_scope,three independent dependencies on the same choice of example
+A.P5,A.CHERNRICCI,depends_on,P5 is one of the two properties exp032 could not check
+A.P5,A.L6B,depends_on,the reference form is the single input L6-B reduces to
+A.P6,A.CHERNRICCI,discharges,"closes the second of the two properties exp032 could not check, modulo P5"
+A.P6,A.P5,depends_on,"positivity is only the right property if -rho_s is a closed (1,1)-form in the right class"
+A.P6,A.SHRINK,depends_on,contributes one more radius to the single globally-fixed shrink
+A.PALAIS,A.BOCHNERHYP,supersedes,a route needing no smoothness at all
+A.PRECONDS23,A.OPENNESSISEXHAUSTION,discharges,
+A.PRECONDS23,A.STILDEIRREDUCIBLE,depends_on,
+A.PROP15,A.THM45,supersedes,same conclusion with the hypothesis verified in Vakil's own paper rather than in a paraphrase
+A.PROPERNESSISSURJECTIVITY,A.FORWARDPROPERSUFFICES,depends_on,
+A.PSIREINSTATED,A.PSIVANISHES,supersedes,"the conclusion reinstated via Nagy-Semmelmann, the derivation stays retracted"
+A.PSIVANISHES,A.NEFORCESORDER,depends_on,order four kills the cubic term too
+A.PSIVANISHES,A.C2PREDICTED,motivates,"if the third variation must vanish, the fourth is where the obstruction lives"
+A.QUOTIENT,A.L6,restricts_scope,names the component of L6 that no work this week touched
+A.R3,A.NOMOSER,depends_on,the difficulty removing Moser exposes
+A.R5SWEEP,A.BASISONLYSAMPLE,discharges,"the bug class is localised, not pervasive"
+A.R5SWEEP,A.A5LOCALIZED,depends_on,exp031 feeds the live A5 step and is clean
+A.REDUCED,A.TYPE,discharges,"makes the type ambiguity vacuous for this chain, since the scheme and reduced germs coincide"
+A.REDUCED,A.PROP15,motivates,"Prop 15 gives a purely TOPOLOGICAL local homeomorphism, so it sees only Def(S)_red -- the reduced choice is what makes the passage lossless"
+A.RELEVANCERISK,A.WHICHORBIFOLD,supersedes,restates the surviving risk as relevance rather than mis-scoping
+A.REVCONTFOLDS,A.FORWARDCOREISFSCONT,depends_on,
+A.ROW2CITE,A.A2CLOSED,retracts,the citation closing row 2 is a = 0 only
+A.ROW2THRICE,A.LEMMAACLOSED,depends_on,the live route
+A.ROW2THRICE,A.ROW2CITE,supersedes,"third routing, after the disc theorem and the Bochner route"
+A.SAMEOBLIGATION,A.L6CAT,discharges,"the Aut-invariance citation debt, via the same averaging that makes the C-infinity structure equivariant"
+A.SCHUMACHER,A.CHERNRICCI,restricts_scope,family-KE theory over singular bases exists; the hand-built Chern-Ricci route may be unnecessary
+A.SCHUMACHERADV,A.UNIFNOMEN,restricts_scope,"an F-S author does use the word, adverbially"
+A.SCHUREG,A.KOISOOBS,depends_on,"Koiso is unobstructed-only, so Schumacher is the source that applies here"
+A.SCHUREG,A.CHERNRICCI,supersedes,the forward-map analysis exists in the family-KE literature; my construction was reinventing DeTurck-Kazdan plus IFT
+A.SCRIPTA,A.L6BPUB,discharges,the class script-A hypothesis of Theorem 6.3
+A.SEC0DIAGRAM,A.SEC0UNDEF,restricts_scope,"the defect is a mislabelled diagram, not a wrong composition order"
+A.SEC0UNDEF,A.L7L8WORLDC,depends_on,one of the mechanism defects found in the first external reading
+A.SEPMETRIC,A.WEDGEV2,discharges,the separable-metric hypothesis its own anti-overreach flags as missing
+A.SEPMETRIC,A.L7L8WORLDC,discharges,the metrizability-of-every-quotient item in the World C list
+A.SHRINK,A.NOUNIF,supersedes,"right conclusion, wrong reason: germs shrink and the epsilon was never a problem"
+A.SHRINKOK,A.SIXSHRINKS,retracts,"the register is a table of directions, not a count"
+A.SIGONEJOB,A.SIGTWOJOBS,retracts,the two jobs are not independent; the orientation job derives from the reducibility job
+A.SIGTWOJOBS,A.L6GRPD,motivates,the double role was only visible once L6-D was named as a separate sub-lemma
+A.SINGBASEEMBED,A.L6BASM,restricts_scope,Lemma UC and the germ-compactness argument may both be unnecessary
+A.SIXSHRINKS,A.L6BCLOSED,restricts_scope,the germ-shrink check is stale against the current radius list
+A.SLICE,A.NBHD,discharges,would supply neighbourhood continuity if verified
+A.SLICEISDEBT,A.A19TYPE,depends_on,
+A.SLOCCONSTMECHANISM,A.EXHAUSTVIACONNECTED,motivates,
+A.SLOCCONSTMECHANISM,A.PRECONDS23,depends_on,
+A.SPLITSPROPAGATED,A.ARTINDEF,depends_on,one of the four retractions propagated
+A.SPLITSPROPAGATED,A.FULLVALZERO,motivates,same sweep technique
+A.SSOTSTALE,A.GATESGENERATED,restricts_scope,declaring a store authoritative is not the same as writing to it
+A.STALEANTIOVER,A.ANTIOVERREACH2,restricts_scope,the sections also contain discharged items
+A.STALESWEEP2,A.SWEEPFOUND,depends_on,"same retraction-did-not-travel class, found by a verifier this time"
+A.STATEMENTSAFE,A.WHICHORBIFOLD,restricts_scope,the statement half of the worry is unfounded; only the relevance half survives
+A.STEP3CIRCULAR,A.STEP3WRONG,supersedes,"circular, not merely using the wrong set and group"
+A.STEP3WRONG,A.BOCHNERHYP,retracts,the written-out step 3
+A.STEP4BIJECTION,A.LEMMAACLOSED,restricts_scope,"a gap in the transcribed proof, since repaired"
+A.STEP7FRAME,A.L6BASM,discharges,step 7
+A.STEP7WRONG,A.L6BCLOSED,restricts_scope,the stated output regularity is wrong by two derivatives
+A.STEP96,A.STEP9MAX,depends_on,"the C^0 half is settled; this is the remaining C^{2,alpha} half"
+A.STEP9MAX,A.P6,depends_on,"the remaining C^{2,alpha} half needs inf_K lambda(s) > 0, which is P6 uniform positivity"
+A.STILDEIRREDUCIBLE,A.ESCAPEVIABRANCHIFT,motivates,
+A.STRADDLEAPP,A.SEC0UNDEF,restricts_scope,"the defect is in the application, not the lemma"
+A.STRADDLEAPPLIED,A.CALIBRATION,depends_on,a spec of mine wrong in the direction its own anti-overreach predicted
+A.STRATAMFLD,A.SEC0UNDEF,motivates,"the hypothesis is exposed by the repair, not by the original argument"
+A.STRUCTURALTHMNEW,A.EXHAUSTIONCLOSED,depends_on,
+A.STRUCTURALTHMNEW,A.GLOBALSIGNIF,depends_on,
+A.SUBANALYTICINSUFFICIENT,A.L6NOTCLOSED,motivates,
+A.SUBANALYTICINSUFFICIENT,A.CAYLEYNOTDOMINATED,motivates,
+A.SUPERSEDEONEWAY,A.CHAINXLINK,depends_on,same family as the cross-link contradictions consolidation was meant to prevent
+A.SURVEYTARGET,A.FINITEQUOTIENTKEEPS,depends_on,
+A.SURVEYTARGET,A.UNIFNOMEN,depends_on,
+A.SWEEPFOUND,A.BANNEROUTLIVED,discharges,sweeping replaces waiting to be told
+A.THM45,A.HZERO,supersedes,"gives the conclusion outright, so the F_n/h^0 non-sequitur is deleted rather than demoted"
+A.THM45,A.SLICE,discharges,supplies the Kuranishi-to-Teichmueller local homeomorphism for trivial Aut
+A.THMSTMTSTALE,A.LEMMAACLOSED,depends_on,L8 restored to D8 by the six-line proof
+A.THMSTMTSTALE,A.SUPERSEDEONEWAY,motivates,third instance of a file asserting what another retracts
+A.THREEQUESTIONSUNIFIED,A.CONDITIONALTHM,depends_on,
+A.THREEQUESTIONSUNIFIED,A.HISHOLONOMYRIGIDITY,depends_on,
+A.TRIANGULATE,A.L7L8WORLDC,discharges,"the L7 product-dimension mechanism, by a route that needs no dimension theory"
+A.TRIVSOURCED,A.KEREKCYCLIC,discharges,the unchecked step the row 2 closure hung on
+A.TRIVSOURCED,A.L1STRONGER,supersedes,sourced from Manetti directly rather than derived from Vakil sentence
+A.TWODEBTKINDS,A.L7NOFREE,motivates,the comparison that produced the distinction
+A.TYPE,A.L6,restricts_scope,L6 must be restated for the reduced germ
+A.TYPE,A.NOMATCH,restricts_scope,"A.NOMATCH is about nilpotent structure, which a homeomorphism discards"
+A.UC,A.L6,motivates,removes the non-manifold-base objection to the forward map
+A.UNIFDICHOTOMY,A.WHICHORBIFOLD,discharges,the probably in probably strong
+A.UNIFDICHOTOMY,A.UNIFSTRONG,supersedes,the dichotomy replaces the triviality argument and fixes its scope
+A.UNIFNOMEN,A.UNIFDICHOTOMY,supersedes,nomenclature and usage replace the typechecking horn
+A.UNIFORM,A.A6MOSER,supersedes,"the true content of ""the literature works along curves"" is uniformity from compactness of [0,1], not Moser"
+A.UNIFSTRONG,A.VNOTORBIFOLD,depends_on,the weak V-structure our germ does carry
+A.UNIFSTRONG,A.WHICHORBIFOLD,discharges,the probably in probably strong can now be discharged
+A.UNIFSTRONG,A.RELEVANCERISK,restricts_scope,"settles the survey question, not the fields usage elsewhere"
+A.UNIQUEHOMEO,A.CHOICEBYUNIQUE,depends_on,the forward half is the continuous choice
+A.UNIQUEHOMEO,A.KAHLER3RD,supersedes,"the whole Cayley line, both directions, is dominated by the uniqueness frame"
+A.VAKILNAME,A.L1STRONGER,supersedes,the naming had to be settled before the claim could be read at all
+A.VAKILSIG,A.HOLTOP,depends_on,the hypothesis sigma != 0 must actually hold for the target surface
+A.VERIFIER2FALSE,A.FALSECONVICTION,depends_on,second instance today
+A.VERIFIEROVERREAD,A.MECHWRONG,motivates,"the same checking discipline, applied to inherited claims rather than my own"
+A.VERIFIERSPLIT,A.CHAINXLINK,depends_on,the Gamma_chart / Gamma_app split made for an unrelated reason
+A.VERYAMPLE,A.NONRED2,supersedes,settles the last foothold from the primary source: very ampleness gives nothing
+A.VNOTORBIFOLD,A.L6BPUB,restricts_scope,what the cited paper does and does not establish about orbifold structure
+A.WEDGE,A.L8,depends_on,"uses Lemma A on each piece, hence inherits its unopened upper-bound half"
+A.WEDGE,A.L7L8WORLDC,discharges,"the missing proof of Step 3 row 3, the row carrying the dimension jump"
+A.WEDGEV2,A.WEDGE,supersedes,the row needs only a lower bound and the upper-bound machinery was dispensable
+A.WEYLPOINTWISE,A.HOLTOP,motivates,"a pointwise route replacing Hirzebruch proportionality, valid for locally product metrics without a covering argument"
+A.WHICHORBIFOLD,A.VNOTORBIFOLD,depends_on,the same F-S definition that permits a singular uniformizer
+A.WHICHORBIFOLD,A.L6CAT,restricts_scope,the refutes-both-readings claim covers the wrong axis
+A.WHIUNUSED,A.STRADDLEAPPLIED,restricts_scope,my anti-overreach 1 was false in the other direction
+A.WLOFREE,A.WHIUNUSED,supersedes,the debt is retired rather than merely relocated
+A.WRONGFAMILY,A.CHIBPLUS,restricts_scope,established on a family Vakil does not use
+A.WRONGHYP,A.WEDGE,restricts_scope,the flagged hypothesis was inert and the load-bearing one was absent
+B.CONE,B.CLOSED,supersedes,scope made explicit
+C.E6SIGN,C.LEMMA,depends_on,d_0 = 3 for e6 makes the correction vanish
+C.FLATFAIL,C.GRADCLAIM,retracts,measured failure of the flat identity
+C.KAPPA2ZERO,C.E6SIGN,depends_on,kappa_2 = 0 is why d_0 = 3 for E6/F4
+C.LEMMA,C.NOTGRAD,retracts,the flat identity fails; the variational structure does not
+C.NOFORMULA,C.E6SIGN,depends_on,the sign of c_3 cannot be obtained until the formula exists
+C.ONESCALAR,C.NOFORMULA,restricts_scope,"pins the derivation target to a single scalar, which is what makes it finite"
+C.ONESCALAR,C.KAPPA2ZERO,depends_on,the covariant version of the same vanishing
+C.ONESCALAR,C.E6SIGN,discharges,supplies the single-scalar structure the sign argument presupposed
+D.COKER,D.ISOLATED,restricts_scope,isolation needs the coker class on ALL of Q
+D.COKER,D.EDGE,restricts_scope,raw kappa_3 nonzero is not by itself an obstruction

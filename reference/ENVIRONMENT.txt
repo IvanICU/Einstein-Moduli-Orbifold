@@ -1,0 +1,4 @@
+python 3.12.13 numpy 2.5.1 scipy 1.18.0
+poppler pdftotext version 26.01.0
+baked_utc 2026-07-26T07:28:37Z
+uname Linux 7.0.0-28-generic x86_64

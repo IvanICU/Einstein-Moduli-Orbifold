@@ -1,0 +1,19 @@
+obstruction-atlas handle   loadavg 8.67   spanning mode
+
+[  ok  ] C1  running: python 3.12.13 numpy 2.5.1 scipy 1.18.0  (identical to the pinned environment)
+[  ok  ] C2  4 space(s) re-derived live in 0.1s and matched the published values and the baked reference
+[  ok  ] C3  Kostant degree table (31 algebras, 0 control failures) and the exact e6 plethysm dim Hom(S^3 e6, e6) = 1 both re-derived
+[  ok  ] C4  11 baked outputs still carry the verdicts the paper quotes
+[  ok  ] C5  every table and macro in the paper regenerates byte-identically from the ledger and the reference outputs
+[  ok  ] C6  ledger counts as asserted (281 claims; 22 retracted, 10 of them with no recorded reason; all 152 live high-confidence claims carry a passing positive control)
+[  ok  ] C7  20 quotations structurally consistent with the paper; not run (sources/pdf/ is empty -- run sources/fetch_sources.sh for the provenance half of this check)
+[  ok  ] C8  writing into reference/ raises, and a reader's run is redirected to out/ied_atlas_12.LOCAL.txt
+[  ok  ] C9  27 paths named in prose all exist; every shipped script is baked or a declared library; MANIFEST counts match
+[  ok  ] C10  null test passed: the multiplicity layer returns null on noise (End_H(p) >= 1 supplies it), and the four structural gates reject both noise and a near-miss.
+[  ok  ] C11  15 numbers stated in prose all match what they describe
+[  ok  ] C12  7 scripts re-executed in 11s, all exit 0 (each asserts its own closed forms internally)
+[  ok  ] C13  7 published targets recomputed from the closed forms and matched; the n = 2 cross-check holds; one definition of c.
+[  ok  ] C14  none of the 12 retired phrasings appears on any of the 8 reader-facing surfaces
+[  ok  ] C15  73 links resolve; 20 PDF anchors exist among 193 destinations the built PDF exposes
+
+15 passed, 0 failed, 0 skipped in 14.0s wall

@@ -1,0 +1,17 @@
+generators: [x*z, y*z] -- both degree 2: [2, 2]
+linear syzygy  y*(xz) - x*(yz) = 0  (=> Hilbert-Burch, PRIMARY level)
+I = (z) cap (x,y) ?  (z)cap(x,y) = z*(x,y) = (xz, yz): True
+
+ d : dim(R/I)_d : predicted (d+1)+1-[d==0]  (line = the +1 offset on the plane's d+1)
+ 0 :     1      :   1   OK
+ 1 :     3      :   3   OK
+ 2 :     4      :   4   OK
+ 3 :     5      :   5   OK
+ 4 :     6      :   6   OK
+ 5 :     7      :   7   OK
+ 6 :     8      :   8   OK
+
+components of V(I):
+  z=0  => plane {z=0}, dim_C = 2
+  z!=0 => x=0,y=0 => line {x=y=0} (z-axis), dim_C = 1
+  => NON-equidimensional, spread = 2-1 = 1 in complex dim (law 14)

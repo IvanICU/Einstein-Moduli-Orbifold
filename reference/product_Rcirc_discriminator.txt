@@ -1,0 +1,23 @@
+factor-1 sectional curvature (should be -1): -1
+mixed-plane R_{0202} (should be 0 for product): 0
+
+Rcirc(h_diag) =
+⎡1  0   0  0⎤
+⎢           ⎥
+⎢0  -1  0  0⎥
+⎢           ⎥
+⎢0  0   0  0⎥
+⎢           ⎥
+⎣0  0   0  0⎦
+Rcirc(h_diag) / h_diag entrywise (nonzero diag entries): 1 1
+
+Rcirc(h_mixed) =
+⎡0  0  0  0⎤
+⎢          ⎥
+⎢0  0  0  0⎥
+⎢          ⎥
+⎢0  0  0  0⎥
+⎢          ⎥
+⎣0  0  0  0⎦
+
+Rcirc(h_mixed) identically zero? True

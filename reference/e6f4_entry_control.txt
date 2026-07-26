@@ -1,0 +1,18 @@
+==========================================================================
+EXP-009: E₆/F₄ entry control
+==========================================================================
+  loaded 𝔢₆: dim 78, Killing eigenvalues in [-94.364, -1.636]
+  σ eigenspaces: 𝔥 = 52 (want 52), 𝔭 = 26 (want 26)
+
+  [𝔭,𝔭]⊂𝔥 residual = 5.09e-17   [𝔥,𝔭]⊂𝔭 residual = 3.47e-17
+  Einstein λ = +0.500000000 (want +0.5)  dev = 2.22e-16  ✓
+
+  dim S²₀(𝔭) = 350 (want 350 = 26·27/2 - 1)
+  m_adj(S²₀𝔭) = 1   (Hom_H(𝔭,·)=1 gap 2.3e+15, Hom_H(𝔥,·)=0 gap inf)
+  m_adj(Ω¹)   = 1   (End_H(𝔭)=1 gap 5.8e+16, Hom_H(𝔥,𝔭)=0 gap inf)
+  𝔭 is of REAL type  (want real — 𝔣₄ has no centre)
+  ⇒ mult(ε) = 1 - 1 + 1 = 1   dim K_g = 78×1 = 78
+
+==========================================================================
+  computed dim K_g = 78   published = 78 (= dim e6; survey sec 9.3: eps(g) = g as a G-module in all five families)  ✓ AGREE
+  ENTRY CONTROL PASSED — 𝔢₆ construction sound, κ₃ work may proceed

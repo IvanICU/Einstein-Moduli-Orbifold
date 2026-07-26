@@ -1,0 +1,31 @@
+==============================================================================
+EXP-062 -- does a finite quotient smooth plane-union-line into an orbifold?
+==============================================================================
+
+[E] sigma = +-1 preserves Z and each branch (no dim-swap possible)
+      sigma(Z) = Z (xz,yz invariant)        : True
+      plane {z=0} preserved                 : True
+      line  {x=y=0} preserved               : True
+      (branches have different dim 2 vs 1, and sigma is a homeo -> cannot swap)
+
+[R] dimension of each QUOTIENT branch via its invariant ring
+      plane/sigma  invariants {x^2,xy,y^2}  -> dim = 2   (A_1 orbifold, const)
+      line/sigma   invariant  {z^2}         -> dim = 1   (=~ C, const)
+
+[D] DECISION
+      Z/sigma = (plane/sigma) U (line/sigma), dims 2 and 1
+      NON-constant local dimension survives the finite quotient : True
+      => Z/Gamma is NOT an orbifold: an orbifold (manifold)/(finite group) has
+         CONSTANT local dimension, but Z/sigma has a dim-2 point (on the A_1 branch)
+         and a dim-1 point (on the line). Each branch quotient is INDIVIDUALLY an
+         orbifold; only the DIMENSION SPREAD of their union breaks it -- and a finite
+         quotient by homeomorphisms preserves local dimension, so it cannot remove the
+         spread. The finite isometry group Gamma cannot smooth Ẽ_g. Task (C) holds.
+
+  READING IT / LIMITS
+    This confirms the MECHANISM (finite quotient preserves the 2-vs-1 dimension spread) on
+    the concrete +-1 action. The general statement 'any finite Gamma preserves it' rests on
+    the topological fact that a finite-to-one closed quotient preserves local covering
+    dimension (Hurewicz/Engelking 1.12.4) plus that Gamma cannot swap dimension-distinct
+    branches -- both used here, neither Gamma-specific. It does NOT by itself verify the
+    slice local model IS (premoduli)/Gamma (that is A.SLICEISDEBT).

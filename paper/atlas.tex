@@ -1,0 +1,1880 @@
+% An obstruction atlas for Einstein moduli germs.
+% Every COUNT and every TABLE below is \input{} from paper/generated/, rendered by
+% checks/render_paper_data.py from the reference outputs, the exported ledger and the
+% citation fixture; check C5 fails if any of them drifts.
+%
+% NOT everything numeric: a handful of quantities are typed here because they are quoted
+% from the source repository's own runs and are not re-derived by anything shipped.  They
+% are marked in the text where they occur -- the su(3) model ratios 1.0000000000 and -3/7,
+% and the 27% off-gradient fraction of kappa_4.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\input{generated/numbers.tex}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gfrak}{\mathfrak{g}}
+\newcommand{\hfrak}{\mathfrak{h}}
+\newcommand{\pfrak}{\mathfrak{p}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Emod}{\widetilde{\mathcal E}}
+% \file{X} prints the path AND links to it, relative to this PDF's directory.
+% Everything \file names is shipped in the artifact, so every one of these resolves.
+% checks/check_links.py asserts that -- an unchecked link rots exactly like an unchecked
+% section number, and this paper has already been burned once by the latter.
+\newcommand{\file}[1]{\href{../#1}{\path{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Problem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Main results, lettered, stated in the introduction and proved later.
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+% A displayed quotation FROM A SOURCE, tagged with its id in sources/citations.json.
+% Check C7 requires every id here to exist in the fixture, every fixture entry to be
+% displayed or \qref'd, AND the displayed sentence to match the fixture's text.
+\newenvironment{sourcequote}[1]%
+  {\par\medskip\begin{quote}\itshape\def\qid{#1}}%
+  {\hfill\upshape\footnotesize[\texttt{\qid}]\end{quote}\par\medskip}
+\newcommand{\qref}[1]{\texttt{#1}}
+
+% A boxed block, built from primitives so the paper needs no package beyond the AMS set.
+\newenvironment{callout}%
+  {\par\medskip\noindent\begin{tabular}{@{}|@{\hspace{6pt}}p{0.955\textwidth}@{}}\hline\rule{0pt}{2.4ex}}%
+  {\\[1.2ex]\hline\end{tabular}\par\medskip}
+
+\title{An obstruction atlas for Einstein moduli germs}
+\date{2026-07-26}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mathcal E$ be the moduli space of Einstein metrics on a compact manifold. It is open
+whether $\mathcal E$ is always locally an orbifold; equivalently, whether every local
+singularity of $\mathcal E$ is forced by the finite isometry quotient that is present in any
+case. We assemble what is known into an atlas of regimes and add two things to it.
+
+First, a computation. For compact irreducible symmetric spaces with $\eps(g)\cong\gfrak$ we
+verify a multiplicity formula for infinitesimal Einstein deformations against the published
+values in $\IEDAgree$ of $\IEDCases$ cases, spanning both real and Hermitian isotropy type,
+and then use Kostant's structure theorem to determine the \emph{leading} obstruction cone in
+the algebras that occur, $\mathfrak{su}(m)$ and $\mathfrak e_6$: it is $\{0\}$ or a single
+Weyl orbit of rays, with every ray count asserted against a closed form. We are explicit that
+this settles the actual germ only in the $\{0\}$ case --- distinct branches can share a single
+tangent ray --- so outside that case the atlas records the germ as undecided rather than as an
+orbifold. We also show that the single-orbit count is not forced by equivariance: a
+non-realised probe algebra carrying a second degree-four invariant returns \emph{two} orbits,
+which is still a line, hence one short of a germ that would not be an orbifold at all. For
+$E_6/F_4$ we reduce the question to the sign of one real number and give the protocol, with
+exact second-order targets, that would decide it; that number is not computed here.
+
+Second, a candidate. In real dimension four we describe a compact negative K\"ahler--Einstein
+manifold whose Einstein premoduli germ is homeomorphic to a complex Kuranishi germ whose
+singularity type has branches of different dimension, hence has non-constant local covering
+dimension and is not locally an orbifold. Seven lemmas are given in full, each carrying its
+status. \textbf{One of them contains a gap rather than a sketch}: the ambient analytic operator
+that the forward-continuity implicit function theorem requires is not constructed. Nothing here
+has been refereed. Above dimension four the same argument runs conditional on a hypothesis
+implied by a conjecture published as open.
+
+We close with a programme --- what would take this from a candidate to a theorem, from
+dimension four to all dimensions, and from one counterexample towards a Murphy's law for
+Einstein moduli --- and we mark, inside it, the two places where an earlier version of this
+paper drew an inference that does not hold.
+\end{abstract}
+
+\maketitle
+
+{\small\tableofcontents}
+
+\section{Introduction}\label{sec:intro}\hypertarget{sec:intro}{}
+
+\subsection{The question}
+A compact Riemannian manifold $(M,g)$ is Einstein if $\mathrm{Ric}_g = Eg$. The set of such
+metrics modulo diffeomorphism and scaling is the Einstein moduli space $\mathcal E$, and near
+a given $g$ it is modelled on $\kappa_g^{-1}(0)/\Isom(g)$, the zero set of a finite-dimensional
+Kuranishi obstruction map on the space $\eps(g)$ of infinitesimal Einstein deformations,
+quotiented by a finite group. Since $\Isom(g)/\Isom_0(g)$ is finite and always acts, some
+finite quotient is unavoidable. The open question --- stated as such in the 2026 survey
+\cite{survey} --- is whether that unavoidable quotient is the \emph{only} source of
+singularity:
+\begin{sourcequote}{Q.OPEN}
+``Is the Einstein moduli space always (locally) an orbifold?''
+\end{sourcequote}
+\noindent
+(The bracketed tag is this paper's citation handle: every displayed quotation carries one, and
+Appendix \ref{app:prov} lists each with the SHA-256 of the PDF it came from and the line it sits
+on under both \texttt{pdftotext} extraction modes. Nothing else in the paper uses the notation.)
+\noindent
+Equivalently, and this is the reading \S\ref{sec:why} argues for: is the nonlinearity of
+$\mathrm{Ric}_g = Eg$ transparent, or does the Einstein condition manufacture pathology that
+its symmetry group did not put there? The survey records that the pathological case has never
+been exhibited:
+\begin{sourcequote}{Q.NOEXAMPLE}
+``currently no example is known where the moduli space has a \dots\ worse than orbifold
+singularity.''
+\end{sourcequote}
+\noindent
+(The phrase ``worse than orbifold singularity'' is the survey's own, \qref{Q.WORSE}.)
+
+\subsection{Results}
+
+\begin{mainthm}[the leading obstruction cone in the symmetric regime]\label{mthm:closure}
+Let $G/H$ be a compact irreducible symmetric space with $\eps(g)\cong\gfrak$ as a $G$-module.
+For $\gfrak = \mathfrak{su}(m)$ and $\gfrak = \mathfrak e_6$, the cone cut out by the first
+\emph{admissible} homogeneous piece of the Kuranishi map is $\{0\}$ or a single Weyl orbit of
+rays.
+\end{mainthm}
+
+\begin{callout}
+\noindent
+\textbf{What that does and does not give, because the difference is the whole content.}
+If the leading cone is $\{0\}$ then $\lvert\kappa_d\rvert \geq c\lvert x\rvert^d$ on the
+sphere, so $\kappa$ itself has no zero near the origin and \textbf{the actual germ is a point}:
+genuine rigidity. If the leading cone is a \emph{ray}, nothing of the kind follows. Several
+distinct branches of the actual zero set can share one tangent ray: the real-analytic germ
+$y(y-x^2)(y-2x^2)=0$ has leading part $y^3$, so its leading cone is a single line, while the
+actual germ is three curves through the origin --- a wedge, which is not locally
+$\mathbb R^m/\Gamma$. So Theorem \ref{mthm:closure} is a statement about the \emph{tangent
+cone at the leading order}, and outside the $\{0\}$ case it does \textbf{not} certify that the
+Einstein moduli germ is an orbifold. Earlier versions of this paper compressed the two, and
+labelled the corresponding atlas row ``orbifold, computed here''. That was a state
+compression, and the disclaimers elsewhere in the text did not repair the label.
+\end{callout}
+
+\begin{mainthm}[the one-orbit phenomenon is not forced by equivariance]\label{mthm:d4}
+The single-orbit conclusion of Theorem \ref{mthm:closure} is not a consequence of equivariance
+alone. For $\mathfrak{so}(8)$, which carries a second basic invariant of degree four and is
+\emph{not} one of the realised algebras, the same construction yields \emph{two} Weyl orbits
+of rays. Two orbits still give a line, hence a manifold; so this does \emph{not} show that
+equivariance fails to force orbifoldness --- only that it does not force the count to be one.
+\end{mainthm}
+
+\begin{mainthm}[candidate; dimension four]\label{mthm:A}
+Let $\widetilde S$ be Vakil's surface with $A$ sufficiently ample, and $g_0$ its
+K\"ahler--Einstein metric. Then the Einstein premoduli germ $\Emod_{g_0}$ is homeomorphic to
+the reduced complex Kuranishi germ $Z = \Def(\widetilde S)_{\mathrm{red}}$, whose singularity
+type is represented by a plane-union-line germ and therefore has non-constant local covering
+dimension. Passing to the moduli germ by the finite $\Isom(g_0)$-quotient preserves that, so
+the Einstein moduli space of $\widetilde S$ is not locally an orbifold at $[g_0]$.
+\emph{Several steps of the proof are sketches, and one is a gap; see \S\ref{sec:status} and
+\S\ref{sec:lemmas}.}
+\end{mainthm}
+
+\begin{remark}[a correction to an earlier version, and it makes the argument easier]\label{rmk:nopm}
+This paper previously asserted $\Emod_{g_0}\cong Z/\!\pm$, on the ground that a metric is
+K\"ahler--Einstein for both $J$ and $-J$. That was wrong, and wrong in a way worth recording.
+$Z$ is the Kuranishi germ \emph{based at $J_0$}, and $-J_0$ does not lie in any small
+neighbourhood of $J_0$; so $J\mapsto -J$ is not an involution of $Z$ at all --- it carries the
+germ at $J_0$ to the germ at $-J_0$. If $J_1,J_2\in Z$ are both near $J_0$ and induce the same
+metric, then $\{J_1,J_2\}\subset\{\pm J_1\}$ by holonomy, and $-J_1$ is near $-J_0$, hence
+far from $J_0$: so $J_1 = J_2$ outright. Local injectivity is therefore \emph{easier} than the
+earlier version claimed, not harder. The error was also internally visible: Lemma REV
+recovers $J$ as the harmonic representative of the \emph{fixed} class $-2\pi c_1(J_0)$, which
+already selects the $J_0$ side and is incompatible with quotienting by $\pm$. Where a residual
+$\pm$ can genuinely appear is in the final moduli quotient, through an antiholomorphic
+isometry $f$ acting as $J\mapsto -f^*J$ --- an element of the finite group $\Isom(g_0)$, not a
+symmetry of the premoduli germ.
+\end{remark}
+
+\begin{mainthm}[conditional; all dimensions]\label{mthm:B}
+Let $(M,J,g)$ be compact K\"ahler--Einstein with $E<0$ and irreducible holonomy $U(n)$. If
+\textup{(H)} every nearby Einstein metric is K\"ahler--Einstein, then the Einstein premoduli
+germ at $g$ is homeomorphic --- $\Isom(g)$-to-$\mathrm{Aut}^{\pm}(M,J)$ equivariantly --- to
+the reduced complex Kuranishi germ $\Def(M,J)_{\mathrm{red}}$. In dimension four, \textup{(H)}
+holds by \cite{survey}, Thm.~6.3. Conjecture 1.1 of \cite{nagy} implies \textup{(H)}; the
+converse is not established here.
+\end{mainthm}
+
+\subsection{Status of the results}\label{sec:status}
+
+Stated before the methods, because the rest is only worth reading with these in view.
+
+\begin{enumerate}
+\item \textbf{Theorem \ref{mthm:A} is not a theorem, and one step is a gap rather than a
+sketch.} The gap is Lemma FC's: the ambient real-analytic operator its implicit function theorem
+requires is not constructed (\S\ref{sec:lemmas}). Beyond it, the Ebin--Palais slice is invoked
+rather than built, and the claim that the finite quotient preserves the dimension strata is
+verified on one concrete action only. Nothing has been read by a referee. All seven lemmas are
+written out in \S\ref{sec:lemmas}, each carrying its status, and the table there is generated
+from the ledger so these counts cannot drift. \emph{Two items an earlier version of this list
+named --- across-branch injectivity and infinitesimal transversality --- are no longer here: the
+first dissolves once the spurious $\pm$ quotient is removed (Remark \ref{rmk:nopm}), and the
+second is not used by the proof at all.}
+
+\item \textbf{The decisive scalar is not computed.} \S\ref{sec:e6} reduces the most dangerous
+case, $E_6/F_4$, from a $78$-dimensional Kuranishi map to a dichotomy in a single real number
+$c$: either $c\neq 0$ and the germ is a point, or $c=0$ and all $78$ directions survive to
+fourth order. Which holds is unknown. The atlas does not decide its own most dangerous cell.
+
+\item \textbf{Theorem \ref{mthm:closure} is leading-order, and one orbit from failing.} It
+says nothing about which jets are realised, about orders above the first admissible one,
+about reducible or non-adjoint $K_g$, or about non-homogeneous deformations. Two of the five
+realised families are not computed here at all. An earlier and stronger version of the claim
+was retracted for exactly that over-reach (\texttt{B.CLOSED} in \S\ref{sec:ledger}).
+
+\item \textbf{Theorem \ref{mthm:B} is conditional} on a hypothesis implied by an open
+conjecture, possibly strictly weaker than it. Only real dimension four is unconditional, and
+only because Seiberg--Witten theory supplies \textup{(H)} there.
+
+\item \textbf{Nothing here has been refereed by a human mathematician.} Every adversarial
+check was run by the author or by independent language-model agents given no shared context.
+That is a useful discipline and it is not peer review.
+\end{enumerate}
+
+\noindent
+If you find a limitation that is not in this list or in \file{LIMITS.md}, it is one the author
+missed rather than one he hid.
+
+\subsection{Organisation}
+\S\ref{sec:why} is the reasoning --- why these metrics, why their moduli space, why the local
+question, and why the work took this shape, wrong turns included. \S\ref{sec:atlas} is the
+atlas on one page; read its last column, which says of every regime whether the result was
+computed here or is being repeated from the literature. \S\ref{sec:instrument} is the
+deformation instrument and the control set that had to be repaired,
+\S\ref{sec:closure} proves Theorems \ref{mthm:closure} and \ref{mthm:d4}, and \S\ref{sec:e6}
+is $E_6/F_4$ together with the protocol that would settle $c$. \S\ref{sec:dim4} states
+Theorems \ref{mthm:A} and \ref{mthm:B} in context and \S\ref{sec:lemmas} proves them lemma by
+lemma, with each lemma's status attached and one marked as a gap. \S\ref{sec:next} is the
+priority ordering. \S\ref{sec:ledger} is the ledger of what was
+asserted and what was withdrawn, and \S\ref{sec:programme} is the programme: what would take
+this to the end of the problem. Verification, reproduction and citation provenance are
+appendices, because they are apparatus and not mathematics.
+
+\section{The problem, and why it was attacked this way}\label{sec:why}\hypertarget{sec:why}{}
+
+This section is the chain of reasoning, from why anyone cares about Einstein metrics down to
+why the work took the shape it did. It is reconstructed from the project's own recorded
+decision tree and experiment log rather than written backwards from the results, which is why
+it includes the moves that turned out to be wrong.
+
+\subsection{Why these metrics}
+
+\paragraph{1. ``Which metric is the best one?''}
+Give a smooth manifold and no further structure: is there a canonical Riemannian metric on it?
+Constant sectional curvature is too strong --- it forces $M$ to be a quotient of a round
+sphere, Euclidean space or hyperbolic space, and the question dies. Constant scalar curvature
+is too weak --- since the resolution of the Yamabe problem, \emph{every} metric is conformal to
+one. The Einstein condition $\mathrm{Ric}_g = Eg$ sits between them, and the survey calls it
+exactly that: the constancy of the Ricci curvature ``seems to be a sweet spot between the
+stronger'' and the weaker conditions (\qref{Q.SWEETSPOT}). Independently: the Einstein--Hilbert
+action
+$S(g)=\int_M \mathrm{scal}_g\,\mathrm{vol}_g$ is the simplest curvature functional one can
+write on a general Riemannian manifold, and Hilbert showed in 1915 that restricting it to
+metrics of fixed total volume makes its critical points \emph{precisely} the metrics with
+$\mathrm{Ric}_g = Eg$. So Einstein metrics are not a convenient class someone chose. They are
+what the simplest question produces.
+
+\paragraph{2. Two identities, and the second is the reason this matters beyond moduli theory.}
+An Einstein metric is a critical point of $S$; it is also, up to rescaling, a \emph{fixed point
+of the Ricci flow}, and $S$-stability is closely tied to the dynamical behaviour of the flow
+near it. So ``the space of all Einstein metrics on $M$'' is not only a moduli space --- it is
+the fixed-point set of a flow. Asking what it looks like locally is asking what the flow looks
+like near its fixed points, and a moduli space with a bad singularity is a flow with a bad
+fixed-point structure.
+
+\paragraph{3. Globally the question is hopeless; locally it is not.}
+``The solution space of the Einstein equation is generally not well understood''
+(\qref{Q.NOTUNDERSTOOD}) --- existence on a given manifold is itself open. What can be asked is the local question: near a
+metric already known to be Einstein, what does the solution set look like? That is the question
+this atlas is about, and its tractability is the whole reason for choosing it.
+
+\subsection{What shape the local question has}
+
+\paragraph{4. The precedents set the expectation.}
+For surfaces, the constant-curvature metrics modulo diffeomorphisms \emph{isotopic to the
+identity} form Teichm\"uller space --- a smooth ball, and the most useful object in the subject.
+The further quotient, by the mapping class group, is the moduli space; that one is an orbifold
+rather than a ball, which is worth noticing here because it is the same two-step structure ---
+premoduli, then a finite or discrete quotient --- that the whole of this paper turns on. For Calabi--Yau manifolds the deformations of the \emph{complex structure} are unobstructed
+(Bogomolov--Tian--Todorov), and that unobstructedness is precisely what makes mirror symmetry
+usable. The corresponding statement about \emph{Einstein} moduli is a different theorem, and it
+is the special-holonomy row of \S\ref{sec:atlas}: it holds, via Goto and Nordstr\"om, and this
+paper does not reprove it. Conflating the two would be the same error \S\ref{sec:closure}
+warns about in another form --- a statement about one deformation problem read as a statement
+about another. In both cases a moduli space being \emph{nice} is what turned a
+definition into a theory. The question is whether that niceness survives into the general
+Einstein case, where there is no complex structure and no special holonomy to lean on.
+
+\paragraph{5. Kuranishi, and what ``orbifold'' is really asking.}
+Locally the infinite-dimensional problem collapses: the moduli germ is
+$\kappa_g^{-1}(0)/\Isom(g)$, with $\kappa_g$ a finite-dimensional obstruction map on the space
+$\eps(g)$ of infinitesimal Einstein deformations. Now $\Isom(g)/\Isom_0(g)$ is finite and
+\emph{always} acts, so a finite-group quotient is unavoidable --- and a quotient of a manifold
+by a finite group is an orbifold. The orbifold conjecture therefore says: \textbf{that
+unavoidable quotient is the only source of singularity there is}. Stated as a question about
+the equation rather than about the space:
+\begin{callout}
+\noindent
+\textbf{Is the nonlinearity of $\mathrm{Ric}_g = Eg$ transparent?} Does the Einstein condition
+manufacture pathology of its own, or does it only ever inherit what the symmetry group puts
+there?
+\end{callout}
+
+\subsection{How it was attacked, including the wrong turns}
+
+\paragraph{6. The conjecture is a ladder, and the rungs are mechanisms.}
+The project's decision tree opens with three nested statements, not one.
+\textbf{L1}: the moduli space is locally an orbifold. \textbf{L2}: all local singularities
+arise from finite isometry group actions. \textbf{L3}: every Einstein Kuranishi map admits a
+moment-map or finite-group normal form. L3 is a \emph{mechanism}, L2 its geometric content, L1
+the observable consequence. Attacking the ladder rather than the top rung is what makes the
+question decomposable: one can go after the mechanism where it is computable, and after the
+consequence where it is falsifiable.
+
+\paragraph{7. Proving and breaking cost different amounts, and that fixes the shape of the work.}
+To prove L1 you must cover every regime. To break it you need one germ. So the strategy is not
+symmetric and should not be: \textbf{close the tame regimes cheaply, to find out where a
+counterexample would have to live, and then go there}. The atlas is not a collection. It is an
+elimination, and its value is in the cell it leaves standing.
+
+\paragraph{8. Symmetric spaces first, because they are the only place $\kappa$ can be computed.}
+On a compact symmetric space with $\eps(g)\cong\gfrak$, equivariance plus Kostant's theorem
+hands over the whole Kuranishi map's shape for free: $\kappa_d = \sum_i f_i(p)\nabla p_i$.
+Nowhere else is $\kappa$ accessible at all. And if L1 were going to fail somewhere structured,
+this is where one would expect it. Two of the recorded decisions are exactly this: is the IED
+condition a pure Casimir degeneracy, and is $\kappa$ the gradient of an invariant?
+
+\paragraph{9. Three collisions, which belong in the chain rather than in a footnote.}
+The recorded answer to ``is the IED criterion exactly Casimir degeneracy?'' was \textbf{no} ---
+and that \emph{no} is where the transverse-traceless correction in \eqref{eq:tt} comes from.
+A literature pass then found that \textbf{three results from a single working session were
+already published}, and two planned experiments were retired as solved decades ago. And the
+instrument's first control set reported \emph{5/5 passed} while omitting the one type on which
+the method could fail. None of these is incidental: the first produced the instrument, the
+second right-sized the contribution, and the third is why every control set in this artifact is
+now checked for whether it spans the axis of failure rather than for how many rows it has.
+
+\paragraph{10. What the elimination left, and the crack in it.}
+Special holonomy is tame because infinitesimal deformations of a torsion-free $G$-structure are
+always integrable. Quaternion-K\"ahler with $E<0$ is tame vacuously --- strictly stable, so
+$\eps(g)=0$ and there is nothing to obstruct. The symmetric and homogeneous case is tame at its
+first admissible order, for the reason in \S\ref{sec:closure} --- and \emph{not} at the
+first realised order, which is a different index (Definition \ref{def:orders}). $E>0$ homogeneous is
+conjectured rigid. \textbf{That leaves negative K\"ahler--Einstein, and nothing else.} But the
+tameness of the symmetric case is narrower than it looked: the $D_4$ probe returns two Weyl
+orbits, one short of a germ that is not an orbifold, so what closes that regime is which
+algebras happen to occur --- not a theorem about equivariance.
+
+\paragraph{11. Why the remaining door is the right one: import the pathology, do not build it.}
+On a negative K\"ahler--Einstein manifold, Koiso's identification makes the Einstein
+deformation space \emph{equal} to the complex one, $\eps(g)\cong H^1(\Theta)$. And complex
+deformation theory has something Riemannian geometry does not: \textbf{Murphy's law} --- a
+theorem that arbitrary singularities are realised. So one does not have to construct a bad
+Einstein germ. One constructs a bad \emph{complex} germ, which somebody already did, and
+transports it. The survey even supplies the transport, in its Theorem 6.13, and applies it
+itself --- to Horikawa's example, whose obstruction is a single second-order equation and hence
+a hypersurface: equidimensional, and perfectly orbifold-compatible. \textbf{The entire
+contribution is to put a non-equidimensional germ through the survey's own mechanism}, because
+non-equidimensionality is topological and therefore survives both the homeomorphism and the
+finite quotient. What blocks it is $H$, and $H$ is where \S\ref{sec:dim4} stops.
+
+\medskip
+\noindent
+\S\ref{sec:next} says what would move any of this. The rest of the paper is the detail.
+
+\section{The question, and what ``orbifold'' means here}\label{sec:question}\hypertarget{sec:question}{}
+
+Let $M$ be compact and $g$ Einstein. The moduli space $\mathcal E$ of Einstein metrics is
+locally modelled on the zero set of a Kuranishi map $\kappa_g$ on the space $\eps(g)$ of
+infinitesimal Einstein deformations, quotiented by $\Isom(g)$. The question this atlas is
+organised around is stated open in the survey \cite{survey}:
+\begin{sourcequote}{Q.OPEN}
+``Is the Einstein moduli space always (locally) an orbifold?''
+\end{sourcequote}
+\noindent
+(The bracketed tag is this paper's citation handle: every displayed quotation carries one, and
+Appendix \ref{app:prov} lists each with the SHA-256 of the PDF it came from and the line it sits
+on under both \texttt{pdftotext} extraction modes. Nothing else in the paper uses the notation.)
+and the sense of ``orbifold'' is the survey's own, from its Theorem 3.5: if the
+\emph{premoduli} germ is a manifold, then
+\begin{sourcequote}{Q.ORBDEF}
+``a manifold, the moduli space will be an orbifold with local group $\Isom(g)/\Isom_0(g)$''
+\end{sourcequote}
+so the target to be refuted is a germ homeomorphic to $\mathbb R^m/\Gamma$ with $\Gamma$
+finite. That is a \emph{topological} statement, and this matters twice below: it is why a
+merely singular germ is not enough (\S\ref{sec:dim4}), and it is why a dimension spread ---
+which no homeomorphism can remove --- is the right certificate.
+
+\emph{A scope warning about that theorem.} Survey Thm 3.5 is hypothesised on
+\textbf{nonpositive} scalar curvature: that is what makes $\Isom_0(g)$ act trivially and
+lets ``premoduli is a manifold'' be promoted to ``moduli is an orbifold''. The
+dimension-four material of \S\ref{sec:dim4} has $E<0$ and is covered. The symmetric spaces
+of \S\ref{sec:closure} have $E=+\tfrac12$ and are \emph{not}: there the results below are
+statements about the \emph{premoduli} germ, and the further quotient by
+$\Isom(g)/\Isom_0(g)$ is not licensed by 3.5. Everywhere in this paper, ``orbifold'' means
+the topological condition --- locally $\mathbb R^m/\Gamma$, $\Gamma$ finite --- and the
+survey's theorem is quoted for the definition, not as a bridge that holds in both regimes.
+
+The survey also records, verbatim, that the pathological case has never been exhibited:
+\begin{sourcequote}{Q.NOEXAMPLE}
+``currently no example is known where the moduli space has a \dots\ worse than orbifold
+singularity.''
+\end{sourcequote}
+\noindent
+(The phrase ``worse than orbifold singularity'' is the survey's own, \qref{Q.WORSE}.)
+That sentence is the reason \S\ref{sec:dim4} exists, and the reason its status must be stated as
+carefully as it is.
+
+\section{The atlas, on one page}\label{sec:atlas}\hypertarget{sec:atlas}{}
+
+Every regime in which the question has been settled, what settles it, and who established
+it. The last column is the one that matters: whether this artifact computed the result or is
+repeating someone else. \RegimesComputedHere{} of \RegimeRows{} rows are ours.
+
+\begin{center}
+\input{generated/regime_table.tex}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\textwidth]{generated/atlas_map.pdf}
+\end{center}
+
+\medskip
+\noindent
+\textsc{Figure 1.} The same seven regimes, and the four shapes a leading-order germ can
+take. Generated from \file{checks/regimes.py}, the same file the table above comes from, so
+the picture cannot say anything the table does not.
+
+\noindent
+Read down that column. Two rows are this artifact's own computation, two are published
+results repeated here without independent check, one is a conjecture, one is a candidate, and
+one is open. The atlas is mostly other people's work, and the part that is not is \S\ref{sec:closure} and
+\S\ref{sec:e6}.
+
+\section{The instrument, and the control set that had to be repaired}\label{sec:instrument}\hypertarget{sec:instrument}{}
+
+\subsection{What is computed}
+
+For a compact irreducible symmetric space $G/H$ with $\gfrak=\hfrak\oplus\pfrak$, the
+infinitesimal Einstein deformations are the transverse-traceless kernel of
+$\Delta_L-2E$. Where $\eps(g)$ is a multiple of the adjoint representation, its
+multiplicity is
+\begin{equation}
+\operatorname{mult}_{\mathrm{adj}}\eps
+   \;=\; m_{\mathrm{adj}}\!\left(S^2_0\pfrak\right)
+   \;-\; m_{\mathrm{adj}}\!\left(\Omega^1\right) \;+\; 1 ,
+\label{eq:tt}
+\end{equation}
+which is read off the exact sequence of \cite[Cor.~2.22]{survey} (\qref{Q.COR222})
+\[
+0 \longrightarrow \ker \delta^{*}
+  \longrightarrow \ker(\Delta-2E)|_{\Omega^1}
+  \longrightarrow \ker(\Delta_L-2E)|_{S^2_0}
+  \longrightarrow \eps \longrightarrow 0 .
+\]
+The $+1$ counts Killing fields; $m_{\mathrm{adj}}(\Omega^1)=\dim\operatorname{End}_H(\pfrak)$
+is $1$ when $\pfrak$ is of real type and $2$ when it is of complex type, i.e.\ exactly when
+$\hfrak$ has a centre, i.e.\ exactly when $G/H$ is Hermitian symmetric. The multiplicities
+are computed by Casimir eigenvalue matching with a spectral-gap criterion rather than an
+absolute threshold. \emph{Caveat inherited from the source:} Cor.~2.22 requires $G/H$ not
+isometric to the standard sphere.
+
+\subsection{Why the middle term is the whole story}
+
+Without the $-m_{\mathrm{adj}}(\Omega^1)$ term the instrument returns $\dim\gfrak$ on every
+$\mathbb{CP}^n$ --- where the truth is $0$ --- and exactly twice the truth on every complex
+Grassmannian. An earlier version of this instrument omitted it, reported that its five
+controls passed, and was believed. Its control set consisted only of spaces of types AI and
+AII, in which $\pfrak$ is of real type; the Hermitian type AIII, the one class where the
+uncorrected formula fails, had been dropped from the runner with the note that such spaces
+are ``all realisable inside $\mathfrak{su}(n)$'' --- which is true, and is precisely why
+their omission was a choice rather than an obstacle.
+
+\begin{callout}
+\noindent A control set that does not span the axis on which the method can fail returns a
+\emph{false acquittal}, and a false acquittal is permanent, because nobody re-examines a
+cleared claim. The repair was not a better threshold. It was adding the axis.
+\end{callout}
+
+The superseded runner is deliberately \emph{not} shipped in this artifact; the reasons are
+recorded in \texttt{MANIFEST.json}, and a warning banner was pushed back into the file in
+the source repository so that its output can never again be read as an acquittal.
+
+\subsection{The atlas: agreement with published values}
+
+Every row below is parsed from \file{reference/ied_atlas_12.txt}, the output of
+\file{scripts/run_ied_full.py} as baked by the pinned environment. $\IEDZero$ rows are zero
+cases and $\IEDHermitian$ are Hermitian, so both the vanishing and the complex-type axes
+carry a positive control.
+
+\begin{center}\small
+\input{generated/atlas_table.tex}
+\end{center}
+
+\noindent
+Agreement with the published values of $\dim K_g$: $\IEDAgree/\IEDCases$.
+
+\textbf{What that agreement is, exactly.} The computed column is
+$\dim K_g = \dim\gfrak\cdot\operatorname{mult}$, and $\operatorname{mult}\in\{0,1\}$ in
+every row. So each row is a \emph{one-bit} agreement: the four vanishing rows check
+$0=0$ regardless of $\dim\gfrak$, and the eight others check
+$\dim\gfrak\cdot 1 = \dim\gfrak$. The numbers $8,15,24,35$ are forced arithmetic once the
+bit is right; they are not independently matched predictions. What the table tests is the
+multiplicity formula \eqref{eq:tt}, twelve times, in the $\NumCells$ mechanism cells set out
+below --- and that is worth testing, because the previous version of the formula got the bit
+wrong on every Hermitian space. It is not twelve independent numerical agreements, and
+reading it as such overstates it.
+
+\textbf{Where the published values come from.} Thm 9.8(i) of \cite{survey}
+(\qref{Q.FIVEFAM}) lists the five families and states \emph{no} dimension at all. The values
+follow from the survey's \S9.3, which says in prose that ``$\varepsilon(g)\cong\gfrak$ as a
+$G$-module'' in each of cases (1)--(5) (\qref{Q.EPSISG}, attributed there to four earlier
+papers), together with $\dim\gfrak$. An earlier version of this artifact credited the
+numbers to Thm 9.8; that theorem does not contain them. The four-family list often
+attributed to Koiso is obsolete either way, the Grassmannian family being the fifth.
+
+\subsection{The right sampling unit: $\IEDAgree/\IEDCases$ is $\NumCells$ cells, not
+$\IEDCases$ independent tests}
+
+``$\IEDAgree/\IEDCases$'' invites the reading that twelve independent things were checked.
+The unit that matters is not a space but a \emph{mechanism} --- the pair (type of
+$\pfrak$, whether $K_g$ vanishes) --- and the twelve rows fall into only
+$\NumCells$ such cells out of $\NumCellsPossible$ possible, $\NumCellsSingleton$ of them
+resting on a single space:
+
+\begin{center}\small
+\input{generated/cells_table.tex}
+\end{center}
+
+\noindent
+The empty cell is \MissingCells: the instrument has never been shown to return zero on a
+real-type, non-Hermitian space. And the one row that does supply a real-type zero is
+$SU(4)/Sp(2)\cong S^5$ --- which is the standard sphere, precisely the case
+\cite[Cor.~2.22]{survey} excludes by hypothesis. Its value ($0$) is correct, because $S^5$
+is rigid; but it is not licensed by the corollary quoted for it. So the instrument's ability
+to return zero is genuinely established in the Hermitian class (three non-sphere controls)
+and \emph{not} in the real-type class. Both observations point at the same single gap, and
+it is a gap in the control set rather than in the arithmetic.
+
+\noindent
+A measurement from a device never shown to return zero is not a measurement; Appendix A reports what the instrument does on structureless noise, and how that test refuted the prediction written into it.
+
+\subsection{The entry control on $E_6$}
+
+$E_6/F_4$ is the case \S\ref{sec:e6} turns on, so the compact form is built and checked before any
+obstruction is computed: $\dim\gfrak=78$, $72$ roots, the involution's eigenspaces split
+$52+26$, the Killing form is negative definite (the Weyl unitary trick --- a Chevalley
+basis over $\mathbb R$ gives the \emph{split} form $\mathfrak e_{6(6)}$, on which Jacobi,
+the dimension count, the root count and the $52/26$ split all pass happily), and the
+Einstein constant comes out $+\tfrac12$ to $2\cdot 10^{-16}$. The instrument then returns
+$\dim K_g(E_6/F_4)=78$, matching the published value. Reference output:
+\file{reference/e6f4_entry_control.txt}.
+
+\section{The leading obstruction cone in the symmetric regime}\label{sec:closure}\hypertarget{sec:closure}{}
+
+\subsection{Two orders, and the difference between them}\label{sub:twoorders}
+
+Two indices are easy to conflate and the rest of this section depends on keeping them apart.
+
+\begin{definition}[admissible and realised order]\label{def:orders}
+Write $\kappa = \sum_{d\geq2}\kappa_d$ for the homogeneous expansion of the Kuranishi map. The
+\emph{first admissible order} is the least $d$ for which the space of $G$-equivariant homogeneous
+maps of degree $d$ is nonzero --- a statement about invariant degrees, decided by
+representation theory alone. The \emph{first realised order} is the least $d$ with
+$\kappa_d\neq 0$ for the geometry at hand. Always
+$\text{admissible}\leq\text{realised}$, and the inequality can be strict: for $E_6/F_4$ the
+first admissible order is $3$, and whether it is realised is exactly the question of whether
+$c\neq0$ --- which is not known (\S\ref{sec:e6}).
+\end{definition}
+
+\noindent
+Theorem \ref{mthm:closure} is about the first \emph{admissible} order: it says which cones are
+\emph{available} at that order. Statements about the actual germ need the first \emph{realised}
+order, and the two coincide only when the leading coefficient is known to be nonzero. Where this
+paper says ``leading'' without qualification it means admissible, and every claim about an actual
+germ says so explicitly.
+
+\subsection{Equivariance does the work}
+
+By Kostant's theorem (1963), $\operatorname{Mor}_G(\gfrak,\gfrak)$ is a free
+$\mathbb{C}[\gfrak]^G$-module of rank $r=\operatorname{rank}\gfrak$ with basis
+$\nabla p_1,\dots,\nabla p_r$ built from the basic invariants. Hence for any
+$G$-equivariant polynomial map, and in particular for each homogeneous piece of the
+Kuranishi map on $\eps(g)\cong\gfrak$,
+\begin{equation}
+\kappa_d(X) \;=\; \sum_i f_i\bigl(p(X)\bigr)\,\nabla p_i(X),
+\label{eq:kostant}
+\end{equation}
+with the $f_i$ invariant. This is a consequence of equivariance alone --- no geometry
+enters --- and it collapses ``compute a Kuranishi map on a $\dim\gfrak$-dimensional
+space'' into ``determine finitely many invariant scalar functions''.
+
+The degrees decide which $d$ can carry the first obstruction: $\kappa_d$ is spanned by the
+$\nabla p_i$ with $\deg p_i=d+1$. Table \file{reference/kostant_orders_31.txt} tabulates
+$\dim\Hom_G(\mathrm{Sym}^d\gfrak,\gfrak)$ for $d=2,\dots,7$ across all $31$ simple algebras
+(controls on the degree tables: $31$ checked, $0$ failures). For every algebra outside type
+$A$ the $d=2$ column is $0$: no invariant cubic exists, so $\kappa_2\equiv 0$
+identically --- which is Koiso's result, not a new one. Second-order integrability itself is
+settled for all irreducible symmetric spaces by \cite{hss}, whose integrable locus
+$Q=\{X\in\mathfrak{su}(m) : X^2 = \operatorname{tr}(X^2)/m\cdot\mathrm{Id}\}$ is why
+$m$ odd forces rigidity; the present section is about what happens \emph{above} second
+order, which is where that result stops.
+
+\subsection{The leading-order lemma}
+
+The third variation of the Einstein--Hilbert functional is the object behind all of
+this (\cite[Thm.~3.14]{survey}, \qref{Q.THIRDVAR}). Write $F$ for its volume-normalised
+form. On a homogeneous space
+the scalar curvature is constant, so one sits inside the locus where the survey's
+correction term $\tfrac12(\mathrm{scal}-S)g$ vanishes identically. In the induced metric
+one then has, exactly,
+\[
+\tilde\kappa \;=\; \nabla_{\mathrm{flat}}\Phi,
+\qquad
+\tilde\kappa \;=\; -\kappa + O(|x|)\cdot O(\kappa),
+\]
+so that
+\begin{callout}
+\noindent\textbf{Leading-order lemma} (this artifact, not a citation).
+The leading non-vanishing Kuranishi coefficient is exactly the flat gradient of the
+leading potential coefficient; the corrections bite only strictly \emph{above} the
+leading order.
+\end{callout}
+In the $\mathfrak{su}(3)$ model, where the reduced potential is exactly rational, the
+leading ratio is $1.0000000000$ and order $3$ is corrected by $-3/7$ --- so the lemma is
+sharp in both directions. The survey's Cor.~3.15 is the $d_0=2$ instance.
+
+\begin{remark}[a retraction, and the over-correction that followed it]
+The stronger claim ``$\kappa$ is the gradient of an invariant function'' was asserted with
+a fabricated citation, and retracted (\texttt{C.GRADCLAIM}: \emph{``I manufactured a
+source, not a claim''}). The immediate replacement, ``$\kappa$ is not a gradient, so the
+variational language is illegitimate beyond second order'', was \emph{also} retracted
+(\texttt{C.NOTGRAD}, reason: over-correction). The measurement behind it was correct and
+had been under-reported --- up to $27\%$ of $\kappa_4$ lies off the gradient line, not the
+$1$--$4\%$ first stated --- but the inference from ``the flat identity fails'' to ``no
+potential exists'' was a fresh unforced claim. A retraction is not a licence to assert its
+opposite.
+\end{remark}
+
+\subsection{What this closes, how far, and how close it comes to failing}
+
+\paragraph{The certificate is the shape of the quotient, and it is one orbit wide.}
+The germ is the zero cone of the leading obstruction, quotiented by the Weyl group. So
+what matters is not that the cone is small but what the quotient looks like:
+\begin{center}
+\begin{tabular}{@{}llp{7.4cm}@{}}
+$0$ orbits & a point & trivially an orbifold \\
+$1$ orbit & a ray & a half-line, $\mathbb R/\!\pm$; an orbifold \\
+$2$ orbits & a line & $\mathbb R$; a manifold, so also an orbifold \\
+$\geq 3$ orbits & a wedge & $\geq 3$ half-lines glued at a point: \emph{not} homeomorphic
+to any $\mathbb R^m/\Gamma$ with $\Gamma$ finite \\
+\end{tabular}
+\end{center}
+So the orbifold conclusion needs at most \emph{two} orbits --- not exactly one --- and the
+margin between the computed cases and a genuine counterexample is one orbit.
+
+\paragraph{What is computed.} For $\mathfrak{su}(m)$ with $\kappa_2=\nabla p_3$, the critical
+set is $\{x_i = \pm t$ in equal numbers$\}$, nonempty exactly when $m$ is even, giving
+$\binom{m}{m/2}$ rays in a single orbit; for the even-degree family
+$\Phi = a\,p_2^2 + b\,p_4$ on $\mathbb R^r$ the cone is nonempty exactly when $-b/a$ is an
+integer $k\in[1,r]$, giving $2^k\binom{r}{k}$ rays, again one orbit; and for $\mathfrak e_6$
+the leading map is $\lVert X\rVert^2X$, whose zero set on a compact real form is
+$\{0\}$ --- an identity, no numerics. \emph{Every ray count is asserted against its closed
+form}, because the solver is random multistart least-squares and a ``not found'' from such
+a solver is not a proof of emptiness. At the multistart budget this file originally used it
+returned $69$ rays where $\binom{8}{4}=70$, $79$ where $2^3\binom{5}{3}=80$, and $30$ where
+$2^5=32$ --- and printed \texttt{ok} on all three, because the flag never looked at the ray
+count. It does now (\file{reference/leading_cone.txt}).
+
+\paragraph{The escape hatch fires, and here is the algebra rather than the solver.}
+The $D_4$ probe --- $\mathfrak{so}(8)$, which has a second degree-four basic invariant, the
+Pfaffian, and is \emph{not} one of the realised algebras --- was built to ask whether the
+single-orbit phenomenon is structural or an accident of which algebras occur. Its own words:
+\emph{several orbits there would mean the class is tame only because of which algebras happen
+to be realised.} It gives \textbf{two} orbits, and the reason is exact, not numerical.
+
+Take $\Phi = a\,p_2^2 + b\,p_4 + c\,\mathrm{Pf}$ on the Cartan
+$\mathbb R^4$, with $p_2 = \sum x_i^2$, $p_4 = \sum x_i^4$, $\mathrm{Pf} = \prod x_i$. The Weyl
+group $W(D_4)$ acts by permutations together with sign changes \emph{in even number}; it has
+index two in $W(B_4)$, which allows all sign changes. Now $\mathrm{Pf}$ is $W(D_4)$-invariant
+and is \emph{negated} by an odd sign change, so
+\[
+\operatorname{sign}\Bigl(\prod_i x_i\Bigr)
+\]
+is a genuine $W(D_4)$-invariant of any point with all $x_i\neq0$, and it is \emph{not} a
+$W(B_4)$-invariant. Consequently two rays with the same multiset $\{\lvert x_i\rvert\}$ but
+opposite sign of the product lie in the \emph{same} $W(B_4)$-orbit and in \emph{different}
+$W(D_4)$-orbits. The critical rays of $\Phi$ come in exactly such pairs --- $\nabla\Phi$ is
+odd-degree in a way that pairs $x$ with any odd sign change of $x$ --- so each $W(B_4)$-orbit
+of rays splits into two $W(D_4)$-orbits, and the count is two wherever it is nonzero.
+
+The earlier reading of this file reported one orbit. The key used was
+$\operatorname{sort}\lvert x_i\rvert$, the $W(B_4)$ invariant, which cannot see the sign of the
+product: the hatch had fired and the counter could not distinguish the two halves.
+\file{reference/leading_cone.txt} now prints both counts side by side.
+
+\paragraph{Therefore, stated at its true size.} In the algebras this artifact computes, the
+leading cone gives a point or a single orbit, and the local-dimension certificate can never
+fire there. That is a statement about \textbf{allowed} cones in a \textbf{tested finite set}
+of algebras, at the \textbf{first admissible order} only (Definition \ref{def:orders}),
+and it is \textbf{not} a
+consequence of equivariance in general --- one algebra away, with one more invariant, the
+count doubles. It says nothing about which jets are realised, about higher orders, about
+reducible or non-adjoint $K_g$, or about non-homogeneous deformations.
+
+\paragraph{Two of the five families are not computed here.} Of the five families of
+Theorem 9.8(i), case (2) --- $SU(n)$ as a group, $\gfrak = \mathfrak{su}(n)\oplus
+\mathfrak{su}(n)$ --- is \emph{not} of the one-dimensional form this section handles: there
+$Q = V\times V$ and the leading coefficient is a \emph{pair}, so the argument above does not
+apply to it and no computation here covers it. Case (5), the Grassmannians, is covered only
+through $\mathfrak{su}(m)$. A previous version of this section listed
+$\mathfrak{su}(n)\oplus\mathfrak{su}(n)$ among the algebras across which the cone had been
+computed. It had not been.
+
+\paragraph{And ``31 simple algebras'' is a truncation.} The degree table covers the
+classical families up to rank $8$ plus the five exceptionals. It is a finite sample chosen
+for its span, not an exhaustive statement about simple Lie algebras.
+
+\section{$E_6/F_4$: an entire case, one real number wide}\label{sec:e6}\hypertarget{sec:e6}{}
+
+For $\mathfrak e_6$ the invariant degrees are $2,5,6,8,9,12$. Consequently:
+
+\begin{itemize}
+\item there is no invariant of degree $3$, so $\kappa_2\equiv 0$ identically (Koiso);
+\item the only invariant of degree $4$ is $p_2^2$, so the space available to $\kappa_3$ is
+one-dimensional. Independently, an exact plethysm computation by Brauer's formula in Dynkin
+coordinates --- integer arithmetic, no sampling --- gives
+$\dim\Hom_{E_6}(\mathrm{Sym}^3\mathfrak e_6,\mathfrak e_6)=1$, with structural controls
+($72$ roots, $\dim 78$, $|W|=51840$) and representation controls ($\Lambda^2\to 1$,
+$\mathrm{Sym}^2\to 0$) passing first.
+\end{itemize}
+By Schur, therefore,
+\[
+\kappa_3(X) \;=\; c\cdot p_2(X)\cdot X \;=\; -\,c\,\lVert X\rVert^2 X
+\qquad\text{for a single real }c .
+\]
+On the compact real form $\lVert X\rVert^2>0$ for every $X\neq 0$. Hence the case is a
+\emph{dichotomy with no intermediate possibility}:
+\begin{center}
+\begin{tabular}{@{}lp{0.78\textwidth}@{}}
+$c\neq 0$ & $\kappa_3$ vanishes nowhere; the germ is a point; $E_6/F_4$ is rigid.\\[2pt]
+$c = 0$ & all $78$ directions survive to fourth order, where the allowed space is spanned
+by $\nabla p_5$, whose zero cone is nontrivial.
+\end{tabular}
+\end{center}
+
+\noindent
+\textbf{$c$ is not computed.} The same reduction applies to the other four families, giving
+five scalars in place of five varieties; none of the five is computed. The survey's remark
+that integrability to third order on all five families ``is currently unclear'' \cite{survey} is
+therefore, after this reduction, the question of whether five specific real numbers vanish.
+
+\begin{remark}[what the missing ingredient actually is]
+The structure of the fourth-order potential is the standard Lyapunov--Schmidt
+$\Psi_4(h)=\tfrac1{4!}S''''(h^4)-\tfrac12\langle P^2(h,h),(E'_g)^{-1}P^2(h,h)\rangle$ with
+$\kappa_3=\nabla\Psi_4$; what is missing is the explicit $P^3$ formula, which does not
+appear in the literature. The solve is well posed: $S^2(\mathfrak e_6)=1\oplus 650\oplus
+2430$ contains the adjoint with multiplicity $0$, so $(\Delta_L-2E)$ is invertible on
+everything $P^2(h,h)$ can reach. The same absence of a cubic invariant that makes
+$\kappa_2$ vanish is what makes $\kappa_3$ well posed.
+\end{remark}
+
+\subsection{What has to pass before anyone reports a value of $c$}
+
+This is the part of the gap that can be handed over. It is stated here rather than left in
+a side file, because a reduction to one number is only useful to the next person if the
+number is unambiguously defined and the acceptance conditions are written down.
+
+\paragraph{One operational definition, not several.}
+\[
+c \;:=\; \frac{\langle\, \kappa_3(h,h,h),\, h \,\rangle}{\lVert h\rVert^4}
+\qquad\text{for any } h\in\eps(g),\ h\neq 0 .
+\]
+Equivariance makes this independent of $h$; \emph{that independence is a required check,
+not an assumption}. $\lVert\cdot\rVert$ is the $L^2$ norm induced by $g$ on
+$\Gamma(\mathrm{Sym}^2TM)$, and $\eps(g)\cong\mathfrak e_6$ is normalised so the Killing
+form gives $C_2(\mathrm{adjoint}) = 1$ (verified to $2.7\cdot 10^{-16}$ in
+\file{scripts/e6_compact.py}). The variational route --- $c$ from the quartic coefficient
+of the reduced Einstein--Hilbert functional --- and the operator route must be shown to
+agree \emph{symbolically}, with every factor of $-1$, $3$, $6$, volume or Killing
+normalisation written out. A discrepancy is not ``just a convention'' until the
+transformation is exhibited.
+
+\paragraph{The positive control one order down, with exact targets.}
+Before the third-order machinery is trusted, the \emph{same} operator must reproduce
+Koiso's $\Psi$ at second order, and \cite{hss} gives that in closed form as a rational
+function of $n$:
+\[
+SU(n)/SO(n):\ \ \frac{-(n+4)(7n^2+4n+24)}{8(n+1)},
+\qquad
+SU(2n)/Sp(n):\ \ \frac{-(n-2)(7n^2-2n+6)}{2n-1}.
+\]
+\begin{center}\small
+\input{generated/psi_targets.tex}
+\end{center}
+\noindent
+Every row is computed from those two formulas by
+\file{checks/render_paper_data.py}, and recomputed again from \file{COMPUTING_C.md} by
+\file{checks/check_c_protocol.py}. \textbf{Matching a rational function of $n$ across
+several $n$ is essentially impossible by accident}; agreeing with a single number is weak
+evidence, agreeing with a family is not.
+
+There is a free cross-check inside that table. The $\mathfrak{sp}(n)$ coefficient carries a
+factor $(n-2)$, so it vanishes exactly at $n=2$ --- which is $SU(4)/Sp(2)\cong S^5$, the row
+where this artifact's own instrument independently returns $K_g = 0$. A published
+coefficient formula and a representation-theoretic computation agree by entirely different
+routes. (With the caveat of \S\ref{sec:instrument}: $S^5$ is the standard sphere, outside
+the hypothesis of the corollary the instrument's formula comes from. The agreement is real;
+the licence for that particular row is not.)
+
+\paragraph{The remaining seven conditions.}
+\begin{enumerate}\itemsep1pt
+\item \emph{Synthetic Lyapunov--Schmidt}: a finite-dimensional model with a hand-computable
+reduced quartic; the code must recover the Schur-complement term \emph{and} its coefficient.
+\item \emph{Geometric zero control}: on a genuine Einstein family the obstruction must
+vanish. This tests that the machinery does not \emph{manufacture} obstructions.
+\item \emph{Equivariance}: $\langle \kappa_3(\mathrm{Ad}_g h), \mathrm{Ad}_g h\rangle
+= \langle \kappa_3(h),h\rangle$ for random $g\in E_6$.
+\item \emph{$h$-independence}: $c$ constant over many random nonzero $h$.
+\item \emph{Basis independence}: $c$ unchanged under a random change of basis of
+$\mathfrak e_6$.
+\item \emph{Channel decomposition}: report
+$c = c_{\mathrm{direct}} + c_1 + c_{650} + c_{2430}$ using the isotypic split of
+$S^2(\mathfrak e_6)$. If $c=0$, this says \emph{which} mechanism produced the zero, and a
+zero whose mechanism is unknown is not a result.
+\item \emph{Certification}: high precision $\to$ interval arithmetic excluding $0$ $\to$
+rational or algebraic reconstruction. \textbf{A float is not a theorem.}
+\end{enumerate}
+
+\paragraph{Four scalars and one pair --- not five scalars.}
+The same reduction applies to the other families, but case (2) --- $SU(n)$ as a group,
+$\gfrak = \mathfrak{su}(n)\oplus\mathfrak{su}(n)$ --- does not reduce to a scalar. The cubic
+invariants are $p_3(X)$ and $p_3(Y)$, the inversion isometry forces equal coefficients, and
+$Q = V\times V$ with $V = \{X : X^2 \propto \mathrm{Id}\}$: a two-parameter family, so the
+third-order obstruction carries a \emph{pair} $(a,b)$ and isolation turns on whether
+$b=-a$. Only $a$ has ever been measured here, and that measurement is the retracted one
+below.
+
+\textbf{This disagrees with a published statement.} Survey Thm 9.11(i) describes case (2)'s
+$Q$ as ``isomorphic to its diagonal image in $\gfrak = \mathfrak{su}(m)\oplus
+\mathfrak{su}(m)$''. The diagonal is not $G$-invariant, so it cannot be the zero set of an
+equivariant map; the computation in \file{reference/case2_pair_not_scalar.txt} gives
+$V\times V$ and agrees with BHMW Lemma 3.3 \cite{bhmw}. A disagreement with a published
+survey is exactly the kind of claim that needs a referee rather than a reader, and it is
+recorded here as unresolved, not as a correction.
+
+\subsection{Convention traps, recorded because each one cost real time}
+
+\begin{itemize}\itemsep1pt
+\item $\mathrm{tr}(X^3)$ is \emph{purely imaginary} for skew-Hermitian $X$. The real cubic
+invariant is $q_3 = \mathrm{Im}\,\mathrm{tr}(X^3)$ and
+$\nabla q_3 \propto \mathrm{traceless}(iX^2)$ --- \emph{not} $\mathrm{traceless}(X^2)$,
+which is Hermitian and therefore not in $\mathfrak{su}(n)$ at all.
+\item A Chevalley basis over $\mathbb R$ gives the \emph{split} form. The compact form needs
+Weyl's unitary trick, and \textbf{only the Killing-definiteness check catches the error}:
+Jacobi, the dimension count, the root count and the $52/26$ splitting all pass happily on
+$\mathfrak e_{6(6)}$. Using the split form would falsify the whole $\kappa_3$ dichotomy,
+because a null cone exists there and $\lVert X\rVert^2>0$ is precisely what the argument
+turns on.
+\item \verb|np.einsum| with five indices and no \verb|optimize=True| is evaluated naively at
+$\dim^5$ and hangs.
+\item Verify $\dim\Hom$ with a spectral \emph{gap}, not an absolute threshold: the gaps here
+are $10^{14}$--$10^{15}$, at which scale a fixed tolerance means nothing.
+\end{itemize}
+
+\begin{remark}[a number that was retracted]
+An early run reported $\kappa_3/\lVert h\rVert^2=-3.895\cdot 10^{-2}$ for an $\mathfrak{su}(4)$
+case. It is retracted: about $97\%$ of the error was a path coefficient of $1$ where the
+correct value is $\tfrac12$. The corrected value $-1/48$ was confirmed to twelve digits by
+a Cauchy integral and by a Newton solve sharing no code path --- and is \emph{still} not a
+finding, because $-1/48$ is not an invariant (the invariant is $a/\lambda=-2/9$), the
+computation lives entirely in the left-invariant sector, which is Derdzi\'nski--Gal 2014
+quoted in \cite{bhmw}, and it measures one edge of a product
+$Q=V\times V$. Two independent confirmations of a quantity that settles nothing.
+\end{remark}
+
+\section{The route that stays open: negative K\"ahler--Einstein in dimension four}\label{sec:dim4}\hypertarget{sec:dim4}{}
+
+\subsection{Statement}
+
+\begin{theorem}[candidate, dimension four]
+\label{thm:A}
+For Vakil's surface $\widetilde S$ with $A$ sufficiently ample, the Einstein premoduli germ
+$\Emod_{g_0}$ at its K\"ahler--Einstein metric is not locally an orbifold: the Einstein
+moduli space of $\widetilde S$ has a worse-than-orbifold singularity at $[g_0]$.
+\end{theorem}
+
+\begin{theorem}[structural equivalence, conditional]
+\label{thm:B}
+Let $(M,J,g)$ be compact K\"ahler--Einstein with $E<0$ and irreducible holonomy $U(n)$. If
+$(H)$ every nearby Einstein metric is K\"ahler--Einstein, then the Einstein premoduli germ
+at $g$ is homeomorphic --- $\Isom(g)$-to-$\mathrm{Aut}^{\pm}(M,J)$ equivariantly --- to the
+reduced complex Kuranishi germ $\Def(M,J)_{\mathrm{red}}$. In particular the
+Einstein-moduli singularity type equals the complex-deformation singularity type.
+\end{theorem}
+
+\subsection{The two inputs, both published}
+
+\emph{Vakil.} Murphy's law for deformation spaces \cite{vakil} supplies a minimal surface of
+general type $\widetilde S$ with $K$ very ample whose reduced Kuranishi germ is, up to
+smooth factor, $Z=\{xz=yz=0\}\times\mathbb C^k$: a plane union a line, two branches of
+complex dimensions $k{+}2$ and $k{+}1$. The relevant quotation is
+\begin{sourcequote}{Q.M2A}
+``M2a. the versal deformation spaces of smooth surfaces (with very ample canonical
+bundle)''
+\end{sourcequote}
+and very ample $K$ gives $K$ ample, hence minimal general type, hence an Aubin--Yau
+K\"ahler--Einstein metric with $E<0$. Vakil's singularity-type equivalence is generated by
+smooth morphisms, and non-equidimensionality is a smooth-morphism invariant, which is what
+carries the branch structure along the transfer chain.
+
+\emph{The survey.} Lemma EXH --- every Einstein metric near $g_0$ is K\"ahler--Einstein for
+some $J\in Z$ --- \emph{is} the survey's own Theorem 6.13,
+\begin{sourcequote}{Q.THM613}
+``6.13 Theorem. If $\dim M=4$, any K\"ahler--Einstein metric (with $E\neq 0$) on $M$ is
+holonomy rigid.''
+\end{sourcequote}
+unconditionally --- and the survey's own commentary records that holonomy rigidity
+``is true in dimension four, but in contrast \dots\ remains unanswered in general''
+(\qref{Q.HOLRIGID}) --- and the survey already applies that theorem in exactly this way:
+\begin{sourcequote}{Q.613APPLIED}
+``\dots consequence of Theorem 6.13, the corresponding IED are also \dots''
+\end{sourcequote}
+So the mechanism ``obstructed complex deformations $\Rightarrow$ obstructed Einstein
+deformations'' is the survey's, not this artifact's.
+
+\subsection{The delta, right-sized}
+
+The survey has the mechanism, has an obstructed example (Horikawa), has the phrase
+``worse than orbifold'', and states that no example is known. The entire contribution is to
+replace the Horikawa example --- whose obstruction is a single second-order equation, hence
+a hypersurface, hence \emph{equidimensional} and perfectly orbifold-compatible --- with
+Vakil's \emph{non-equidimensional} germ, and to run it through the survey's own Theorem
+6.13. This is a specific novel construction on established machinery. It is clever
+assembly, not a deep new theory, and it is stated that way here because the difference
+matters to a referee.
+
+The certificate is non-equidimensionality and not mere singularity. Vakil's law realises
+arbitrary analytic singularities, but many are topologically tame --- the cuspidal cubic
+$t\mapsto(t^2,t^3)$ is a homeomorphism onto its image --- and ``orbifold'' is a topological
+notion. Local covering dimension is a homeomorphism invariant, a connected orbifold has
+constant local dimension, and the finite quotient by $\pm$ retains the spread
+(\file{reference/finite_quotient_nonequidim.txt}). Obstructedness alone would prove
+nothing.
+
+\subsection{What is unproven}
+
+The germ homeomorphism $\varphi : Z\to\Emod_{g_0}$ is assembled from a bijection
+(exhaustion and local injectivity), bicontinuity (a forward real-analytic construction and an
+independent reverse map through the harmonic representative of the fixed class
+$-2\pi c_1(J_0)$), and an Ebin--Palais slice with a DeTurck gauge. The details are in
+\S\ref{sec:lemmas}: several steps are sketches, and the ambient operator Lemma FC needs is not
+yet constructed. Along the way one earlier proof of
+irreducibility was retracted for a fabricated theorem --- ``reducible holonomy $\Rightarrow$
+$S$ is isogenous to a product of curves'', which does not exist; de Rham splits the
+universal cover only, and irreducible cocompact lattices in $\mathrm{PSL}(2,\mathbb R)^2$
+are bidisk quotients that are not virtually products. The replacement uses the signature:
+for $A$ sufficiently ample $\sigma(\widetilde S)\neq 0$, while a reducible $E<0$
+K\"ahler--Einstein surface is a bidisk quotient with $\sigma=0$
+(\file{reference/vakil_signature.txt}). That step's own caveats --- Pardini's cover
+formulae are quoted, not verified, and only the $p=2$ example is covered --- are printed by
+the script itself.
+
+\subsection{$H$, and why three open questions are one}
+
+$H$ is not a new hypothesis, but its relation to the published conjecture needs stating
+carefully, because an earlier version of this paragraph got it wrong. Conjecture 1.1 of
+\cite{nagy} (\qref{Q.NAGYCONJ}) is a three-part statement --- a gauge normalisation of the
+Cayley transform, a divergence and Maurer--Cartan equation, and integrability of the
+resulting $J_t$ --- and its part (iii) says precisely that $(g_t, J_t)$ is a family of
+K\"ahler--Einstein structures. So \textbf{Conjecture 1.1 $\Rightarrow H$}. The converse
+would require producing that gauge and that normalised Cayley transform from
+K\"ahler-ness alone, and no argument for it is given here or, as far as I can tell, in
+\cite{nagy}. This paper previously said the two were \emph{equivalent}; they are not known
+to be, and $H$ may be strictly weaker --- which is good for Theorem \ref{mthm:B}, whose hypothesis is
+then the easier one, and bad for the unification below, which is correspondingly weaker
+than it was stated to be. Conjecture 1.1 is proved to order three (\qref{Q.NAGY12}) and
+open beyond it; and $H$ is also what the survey's Theorem 6.13 open question and the
+Dai--Wang--Wei question
+\begin{sourcequote}{Q.DWW}
+``\dots admitting nonintegrable ICD or IED?''
+\end{sourcequote}
+both turn on. In dimension four all three resolve, by Seiberg--Witten; above it, all three are open, and
+each of them is settled by $H$. That is a \emph{shared hypothesis}, which is weaker than
+the ``three open questions are one question'' this programme recorded earlier: showing that
+they are the same question needs implications in both directions for each pair, and those
+are not established here. Vakil's germ, moreover, is primary-level (\qref{Q.M3} extends the construction to
+every complex dimension $d>2$): the quadratic cone $\{xz=yz=0\}$ has a linear syzygy and its complex obstruction terminates at order two
+--- exactly the order to which \cite{nagy} proves the shift --- so the first unmatched
+Einstein obstruction sits at order four (\file{reference/vakil_primary_level.txt}).
+
+\begin{remark}[a self-correction that survived]
+An exploration held that holomorphic sections of $\mathrm{Sym}^2\Omega^1$ would give
+non-K\"ahler infinitesimal Einstein deformations, cracking Theorem \ref{thm:B}. They do
+not. Such a section is transverse-traceless and satisfies $\Delta_L\sigma=-2R^{\circ}\sigma$,
+while an Einstein deformation needs $\Delta_L\sigma=2E\sigma$; the extra condition
+$R^{\circ}\sigma=-E\sigma$ is not implied by holomorphicity. On a product of hyperbolic
+planes the mixed section has $R^{\circ}\sigma=0$ identically and is therefore not Einstein,
+while the diagonal one has $R^{\circ}\sigma=+h$ and reproduces the classical Teichm\"uller
+deformation --- so the measured zero is admissible, because the same instrument returned
+non-zero on the other arm (\file{reference/product_Rcirc_discriminator.txt}).
+\end{remark}
+
+\section{The dimension-four construction, in full}\label{sec:lemmas}\hypertarget{sec:lemmas}{}
+
+\S\ref{sec:dim4} states Theorem \ref{thm:A} and names its inputs. This section gives the
+argument: seven lemmas, each at the level of detail it has actually reached, with its status
+attached rather than buried. Nothing here is compressed to make it look finished.
+
+\begin{center}\footnotesize
+\input{generated/pillars_table.tex}
+\end{center}
+
+\noindent
+Of the $\NumPillars$ entries, one is a \textbf{gap} --- Lemma FC's ambient operator, which does
+not yet exist --- and $\NumSketchPillars$ counting it are not written to referee standard. That
+count has moved twice, downward in confidence each time. The paper first said ``two links are
+sketches''; the ledger recorded four; and an adversarial reading then showed that one of the
+four (infinitesimal transversality) is not used by the proof at all, that another
+(across-branch injectivity) was misdescribed and is easier than stated, and that the step
+listed as merely standard --- forward continuity --- is the one with no construction behind it.
+The table is generated from the ledger so the count cannot drift again, but the lesson is that
+a self-reported count of one's own gaps drifts in the flattering direction until somebody
+outside checks it.
+
+\subsection{Setup}
+
+$(M,J_0,g_0)$ is a compact K\"ahler--Einstein complex surface with $\mathrm{Ric}(g_0)=-g_0$,
+so $E=-1<0$ and $K$ is ample. $\Theta = T^{1,0}M$; $H^1(M,\Theta)\cong\mathbb C^N$;
+$\Phi : B \to H^2(M,\Theta)$ is Kuranishi's holomorphic map on an open ball $B$ about $0$, and
+$Z := \Phi^{-1}(0)$ the reduced Kuranishi germ. The Kuranishi family gives, for every $s\in B$,
+an almost-complex tensor $J_s$ on the \emph{fixed} smooth $M$, integrable exactly for $s\in Z$.
+Fix $k\geq 4$ and $\alpha\in(0,1)$ and work in $C^{k,\alpha}(M)$. Write
+$\varphi(J) = g_J$ for the K\"ahler--Einstein correspondence and $\Emod_{g_0}$ for the Einstein
+premoduli germ inside an Ebin slice.
+
+\subsection{Lemma VAKIL (input, published)}
+
+\begin{lemma}[Vakil]
+There is a minimal surface of general type $\widetilde S$ with $K$ very ample and
+$\mathrm{Aut}(\widetilde S) = G = (\mathbb Z/p)^3$ with $p\in\{2,3\}$, acting
+\emph{trivially} on $\Def(\widetilde S)$, and whose reduced Kuranishi germ has the singularity
+type of $\{xz = yz = 0\}$ --- a plane union a line --- so that up to a smooth factor of some
+dimension $N$ its branches have complex dimensions $N{+}2$ and $N{+}1$.
+\end{lemma}
+
+This is \cite{vakil}, quoted in \S\ref{sec:dim4}. Two things about the way it is used.
+Murphy's law delivers a singularity type only \emph{up to smooth equivalence} --- a zigzag of
+smooth morphisms, never a literal product splitting of $\Def$ --- so what must survive the
+transfer is a property invariant under smooth morphisms. Non-equidimensionality is one: a
+smooth morphism is locally a product with an affine space and shifts every branch dimension by
+the same relative dimension, so it can neither create nor collapse a spread. That is why the
+certificate is non-equidimensionality and not, say, the isomorphism type of the germ.
+
+\subsection{Lemma IRR (computed here)}
+
+\begin{lemma}
+For $A$ sufficiently ample, $\sigma(\widetilde S)\neq 0$; hence $\widetilde S$ has irreducible
+holonomy $U(2)$.
+\end{lemma}
+
+\begin{proof}
+A reducible $E<0$ K\"ahler--Einstein surface is a bidisk quotient, and those have signature
+zero. The signature of Vakil's $\widetilde S$ is computed in
+\file{reference/vakil_signature.txt} as a polynomial in the intersection numbers, whose
+leading $m^2$ coefficient is a nonzero multiple of $A^2 > 0$ for ample $A$; ``$A$ sufficiently
+ample'' is exactly the hypothesis Vakil's Thms 4.4 and 4.5 already require, so the extra
+hypothesis costs nothing.
+\end{proof}
+
+\emph{What that computation does not show}, in the script's own words: it does not verify
+Pardini's cover formulae, which are quoted; a sign error in $K_{\widetilde S}$ would change the
+polynomial. It covers Vakil's Example 4.2 ($p=2$) only. This lemma replaced an earlier
+argument that was \textbf{retracted for a fabricated theorem} --- ``reducible holonomy
+$\Rightarrow$ $S$ is isogenous to a product of curves'', which does not exist: de Rham splits
+the universal cover only, and irreducible cocompact lattices in
+$\mathrm{PSL}(2,\mathbb R)^2$ are bidisk quotients that are not virtually products. The
+retraction is \texttt{A.HOLIRRED} in \S\ref{sec:ledger}.
+
+\subsection{Lemma SLICE (sketch: the slice is standard, and is not built here)}
+
+\begin{lemma}
+There is an Ebin--Palais slice $\mathcal S_{g_0}$ through $g_0$ in unit-volume
+$C^{k,\alpha}$ metrics, transverse to the $\mathrm{Diff}(M)$-orbit and invariant under
+$\Isom(g_0)$; $\Isom(g_0)$ is finite with $\Isom_0(g_0)=\{1\}$; and the forward map of
+Lemma FC can be gauged into $\mathcal S_{g_0}$ real-analytically in $s$.
+\end{lemma}
+
+\begin{proof}[Proof, in outline]
+\emph{(1)} Ebin's slice theorem applied to the $\mathrm{Diff}(M)$-action gives
+$\mathcal S_{g_0} = g_0 + \{h : \delta_{g_0}h = 0,\ \int \mathrm{tr}_{g_0}h = 0\}$ near $g_0$,
+in the divergence-free gauge. \emph{(2)} Since $\mathrm{Ric}(g_0) = -g_0 < 0$, Bochner gives
+$0 = \int(\lvert\nabla\xi\rvert^2 - \mathrm{Ric}(\xi,\xi)) \geq \lVert\xi\rVert^2_{L^2}$ for a
+Killing field $\xi$, so $\xi = 0$: $\Isom_0(g_0)=\{1\}$, and compact plus discrete gives
+$\Isom(g_0)$ finite. \emph{(3)} For the gauge, seek $\psi_s = \exp_{g_0}(X_s)$ with
+$\delta_{g_0}(\psi_s^*g_s - g_0)=0$. The linearization in $X$ at $(0,g_0)$ is
+$X\mapsto \delta_{g_0}(2\,\mathrm{sym}\,\nabla X)$, elliptic with Laplacian symbol, whose
+kernel is the Killing fields, which vanish by \emph{(2)}. So it is an isomorphism
+$C^{k,\alpha}(TM)\to C^{k-2,\alpha}(TM)$ and the analytic implicit function theorem gives
+$X_s$, hence $\psi_s$, real-analytic in $s$.
+\end{proof}
+
+\textbf{Why this is marked a sketch.} Every ingredient is standard and none of it is written
+out at the level a referee would want: the slice is invoked, not constructed. The ledger
+records this as the genuine remaining analytic debt (\texttt{A.SLICEISDEBT}), and it is the
+step on which the orbifold verdict is \emph{read}, so its being a debt matters more than its
+being easy. Note also the sign structure: what removes the kernel here is
+$\mathrm{Ric}<0$, exactly as $E<0$ removes the kernel of $\Delta_\omega - E$ in Lemma FC.
+Neither step is about dimension four.
+
+\subsection{Lemma FC (written out here)}
+
+\begin{lemma}[forward continuity]
+There is $r>0$ such that, with $K := Z\cap\overline{B(0,r)}$, the assignment
+$s\mapsto g_s$ --- the unique KE metric with $\mathrm{Ric}(g_s)=-g_s$, K\"ahler for $J_s$ ---
+is real-analytic from $K$ into $C^{k,\alpha}(M,S^2T^*M)$.
+\end{lemma}
+
+\begin{proof}
+The implicit function theorem is run \emph{in the coefficient Banach space}, so the singular
+base never appears as a domain of differentiation.
+
+\emph{Step 1.} $\Phi$ is holomorphic on the \emph{open} ball $B$, and $s\mapsto J_s$ is
+real-analytic $B\to C^{k,\alpha}(M,\operatorname{End}TM)$, with $0$ an interior point of $B$
+--- not of $Z$. So restricting an analytic map on $B$ to the subset $Z\subset B$ is
+automatically real-analytic on $Z$, at every point including the singular origin. \emph{This
+is the step that dissolves the singular-base difficulty}: no analytic structure of $Z$ is used
+beyond $Z\subset B$.
+
+\emph{Step 2.} For $J$ near $J_0$ set
+$F(u,J) := \mathrm{Ric}(g_{u,J}) + g_{u,J}$ with
+$g_{u,J} := \omega_{u,J}(\cdot,J\cdot)$ and
+$\omega_{u,J} := \omega^{\mathrm{ref}}_J + i\,\partial_J\bar\partial_J u$, the reference form
+depending real-analytically on $J$. Then
+$F : C^{k,\alpha}(M)\times\mathcal U_{J_0}\to C^{k-2,\alpha}$ is real-analytic in $(u,J)$ ---
+these are Nemytskii operators of analytic nonlinearities between H\"older spaces, and
+$C^{k,\alpha}$ is a Banach algebra --- and for \emph{integrable} $J$ the equation $F(u,J)=0$ is
+the complex Monge--Amp\`ere equation whose solution is $g_{u,J}$. $F(0,J_0)=0$.
+
+\emph{Step 3, and this is where $E<0$ enters.}
+$D_uF(0,J_0) = \Delta_{\omega_0} - 1 : C^{k,\alpha}\to C^{k-2,\alpha}$, the zeroth-order term
+being the Einstein constant. Its spectrum is $\leq -1 < 0$, so the kernel is trivial and, with
+the two-derivative Schauder gain, it is an isomorphism. \emph{No eigenvalue gap is needed and
+no derivatives are lost, so the plain analytic implicit function theorem applies --- there is
+no Nash--Moser here.} For $E>0$ this step fails outright: $\Delta_\omega - E$ can have kernel
+(Matsushima, Futaki). \textbf{The sign of $E$, not the dimension, is what makes it work.}
+
+\emph{Steps 4--5.} The analytic IFT gives a real-analytic solution operator
+$U : \mathcal W\to C^{k,\alpha}$ with $F(U(J),J)=0$, $U(J_0)=0$. Shrink $r$ so $J_s\in\mathcal W$
+for $s\in B(0,r)$; then $s\mapsto g_s = g_{U(J_s),J_s}$ is a composition of real-analytic maps,
+hence real-analytic on $B(0,r)$, and its restriction to $K$ is real-analytic. $K$ is compact
+because $Z$ is a closed analytic subset of the ball.
+\end{proof}
+
+\emph{Honest division of credit.} Steps 2--4 are classical Aubin--Yau/DeTurck--Kazdan theory
+for $c_1<0$. The contribution is Steps 1 and 5 --- running the IFT upstairs on
+$\mathcal W\subset C^{k,\alpha}(\operatorname{End}TM)$ and \emph{then} restricting to the
+singular $Z$.
+
+\begin{callout}
+\noindent
+\textbf{And here is a gap, not a sketch.} Step 2 is stated as though the ambient operator
+$F(u,J)$ existed for non-integrable $J$, and it has not been constructed. For $J$ not
+integrable, $d$ does not split as $\partial_J+\bar\partial_J$: it acquires Nijenhuis
+components, so $i\,\partial_J\bar\partial_J u$ need be neither closed nor of type $(1,1)$, and
+$\omega_{u,J}(\cdot,J\cdot)$ need not be a symmetric $2$-tensor at all. The argument
+``we only ever restrict to $Z$'' does \emph{not} repair this: the implicit function theorem
+requires a real-analytic map on an \emph{open} neighbourhood before any restriction is taken,
+and that map is exactly what is missing. Three routes are available --- construct an explicit
+real-analytic extension of the complex Monge--Amp\`ere operator; invoke a parametrised
+Aubin--Yau/Koiso deformation theorem; or work relatively over the analytic germ --- and none
+is carried out here. This was found by an adversarial reading, after the paper had already
+been through two rounds of self-audit that did not catch it, and it is the most serious defect
+in \S\ref{sec:lemmas}.
+\end{callout}
+
+\subsection{Lemma EXH (the survey's Theorem 6.13, assembled)}
+
+\begin{lemma}[exhaustion]
+There is a neighbourhood $V$ of $g_0$ in $\Emod_{g_0}$ every element of which is
+K\"ahler--Einstein; consequently $\Emod_{g_0} = \varphi(Z)$ as germs at $g_0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} By Koiso, applying the implicit function theorem to the Einstein operator
+composed with the projection onto $\operatorname{im}E'_{g_0}$ produces a real-analytic
+submanifold $Z'\subset\mathcal S_{g_0}$ with $T_{g_0}Z' = \eps(g_0)$ containing $\Emod_{g_0}$
+as a real-analytic subset. So $\Emod_{g_0}$ is a finite-dimensional real-analytic set germ.
+
+\emph{Step 2.} By {\L}ojasiewicz's local conic structure theorem a real-analytic set germ is
+homeomorphic to the cone over its link, and a cone is contractible, hence \textbf{connected}.
+No decomposition of the germ into pieces is used.
+
+\emph{Step 3.} The survey's Thm 3.6(2) says the Yamabe functional $S$ is locally constant on
+the Einstein moduli --- a topological statement valid \emph{at} $g_0$ regardless of any
+singularity there, its mechanism being that $\mathrm{grad}\,S = 0$ at a critical metric. A
+locally constant function on a connected germ is constant, so $S\equiv S(g_0)$. By the survey's
+Thm 6.3 ($E<0$, $\dim M = 4$, via LeBrun--Seiberg--Witten) $g_0$ is supreme, so every $g$ in the
+germ is supreme.
+
+\emph{Step 4.} By the converse in Thm 6.3, every supreme Einstein metric is K\"ahler--Einstein.
+The complex structure lies in $Z$ by Lemma REV, which is proved independently of the forward
+map, so $g = \varphi(J)\in\varphi(Z)$. The reverse inclusion is trivial.
+\end{proof}
+
+\emph{Where the load actually sits.} Local constancy \emph{at} $g_0$ is what carries the
+argument; connectedness only converts ``locally constant'' into ``constant on the germ''. An
+earlier version had these the other way round, and the correction is recorded with the claim.
+\emph{Non-circularity}: the proof uses only that $\Emod_{g_0}$ is a real-analytic set and
+therefore connected. It never invokes the homeomorphism it is helping to build, and never names
+a branch. \emph{What is dimension-four specific}: only Thm 6.3. Steps 1--3 are dimension-free,
+which is precisely why the whole equivalence reduces to $H$ (\S\ref{sec:dim4}).
+
+\subsection{Lemma REV (written out here, and independent by construction)}
+
+\begin{lemma}[reverse continuity]
+$g\mapsto J_g$, sending a K\"ahler--Einstein metric near $g_0$ to its $g$-parallel compatible
+complex structure, is continuous from $\Emod_{g_0}$ into $Z$. Its proof uses no
+Seiberg--Witten input and does not reference the forward map.
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} For K\"ahler--Einstein $g$, $\nabla^g J = 0$, so $\omega = g(J\cdot,\cdot)$ is
+parallel, hence harmonic. \emph{(ii)} $\mathrm{Ric} = -g$ gives Ricci form $\rho = -\omega$ and
+$[\rho] = 2\pi c_1(J)$, so $[\omega] = -2\pi c_1(J)$; and $c_1(J)$ is integral and a
+deformation invariant, hence locally constant along the connected germ $Z$, so
+$c_1(J) = c_1(J_0)$. \textbf{The class is the same one for every nearby $g$.} \emph{(iii)} By
+Hodge theory the $g$-harmonic representative $\omega = H_g(-2\pi c_1(J_0))$ of that fixed class
+depends real-analytically on $g$. \emph{(iv)} $J = g^{-1}\omega$ depends continuously on
+$(g,\omega)$, and its image lies in $Z$ by Kuranishi completeness.
+\end{proof}
+
+\emph{Why independence matters here and not elsewhere.} Deriving reverse continuity from
+forward continuity would make the germ homeomorphism circular with Lemma FC. Steps (i)--(iv)
+use only K\"ahler--Einstein parallelism, deformation invariance of $c_1$, and Hodge theory.
+
+\subsection{Lemma INJ (local injectivity; corrected)}
+
+\begin{lemma}[local injectivity]
+Shrinking $Z$ if necessary, $\varphi$ is injective: if $J_1,J_2\in Z$ and
+$\varphi(J_1)=\varphi(J_2)=g$, then $J_1=J_2$.
+\end{lemma}
+
+\begin{proof}
+Both $J_1$ and $J_2$ are $g$-parallel compatible complex structures. Since $g_0$ has
+irreducible holonomy $U(2)$ (Lemma IRR) and irreducibility is an open condition, $g$ is
+irreducible too for $g$ near $g_0$; hence the $g$-parallel $(1,1)$-forms are spanned by
+$\omega$ and the compatible $g$-parallel complex structures are exactly $\pm J_1$. So
+$J_2 = \pm J_1$. But every point of $Z$ lies in a small neighbourhood of $J_0$, and $-J_1$
+lies near $-J_0$, at distance bounded below by $\lVert 2J_0\rVert$ from that neighbourhood.
+Shrinking $Z$ so that its diameter is smaller than that bound rules out $J_2=-J_1$. Hence
+$J_2=J_1$.
+\end{proof}
+
+\begin{remark}[what happened to the $\pm$, and to ``across-branch injectivity'']
+The $\pm$ does not disappear; it moves. A metric $g$ near $g_0$ is K\"ahler--Einstein for
+both $J$ and $-J$, but only one of the two is near $J_0$, so only one of them is a point of
+$Z$. The genuine $\pm$-type identification appears one level up, in the moduli germ, if $g_0$
+admits an antiholomorphic isometry $f$: then $J\mapsto -f^*J$ can be an honest finite symmetry,
+and it is an element of $\Isom(g_0)$, handled by Lemma SLICE(2) with the rest of that group.
+
+This also dissolves what an earlier version listed as a separate open step, ``across-branch
+injectivity''. A metric does not carry a label saying which branch of $Z$ it came from; the
+holonomy commutant settles the question without ever distinguishing branches. What genuinely
+has to be proved --- and what \S\ref{sec:programme} now asks for instead --- is that
+$s\mapsto J_s$ is a local embedding in the chosen gauge, that gauging into the Ebin slice does
+not identify points through different diffeomorphisms, and that the residual identification is
+exactly the finite $\Isom(g_0)$. That is a statement about the slice and Kuranishi
+universality, not about branch geometry.
+\end{remark}
+
+\noindent
+One further point, which was itself once an open worry and closed with no external input:
+$\mathfrak u(2)$ contains all of $\mathfrak{su}(2)_-$, whose centre is trivial, so $g$ has no
+reverse-orientation parallel complex structure; and in real dimension four an antiholomorphic
+map preserves orientation ($\det = (-1)^2 = +1$).
+
+\subsection{Assembling Theorem \ref{mthm:A}}
+
+\begin{proof}[Proof of Theorem \ref{mthm:A}]
+By Lemma EXH every Einstein metric near $g_0$ is $\varphi(J)$ for some $J\in Z$, and by
+Lemma INJ $\varphi$ is injective there, so $\varphi : Z\to\Emod_{g_0}$ is a bijection of germs.
+It is continuous by Lemma FC, gauged into the slice by Lemma SLICE(3), and its inverse is
+continuous by Lemma REV, which is proved independently of FC. A continuous bijection of germs
+with continuous inverse is a homeomorphism, so $\Emod_{g_0}\cong Z$.
+
+Local covering dimension is a homeomorphism invariant. By Lemma VAKIL the singularity type of
+$Z$ is represented by a plane-union-line germ, and non-equidimensionality is invariant under
+the smooth morphisms that generate that equivalence, so $Z$ has points of two different local
+dimensions arbitrarily close to the origin. Passing to the moduli germ means quotienting by
+the finite group $\Isom(g_0)$ (Lemma SLICE(2)); granting that this preserves the local
+dimension strata --- Problem \ref{pr:quot} --- the moduli germ has non-constant local covering
+dimension. A connected orbifold $\mathbb R^m/\Gamma$ with $\Gamma$ finite has constant local
+covering dimension $m$. Hence the moduli germ is not homeomorphic to any such quotient.
+\end{proof}
+
+\noindent
+Read that proof against the table at the head of this section before believing it. It is valid
+\emph{if} the sketched entries hold and the gap in Lemma FC is filled, and the honest
+description is: a complete argument whose analytic scaffolding is standard, several of whose
+steps are not written to the standard a referee applies, one of which is not yet constructed
+at all, resting on inputs that are themselves published.
+
+\section{Priorities}\label{sec:next}\hypertarget{sec:next}{}
+
+\S\ref{sec:programme} is the full list. This section is the ordering, because a programme
+without one is a menu.
+
+\begin{callout}
+\noindent
+\[
+\text{finish the dimension-four theorem}
+\;\gg\;
+\text{compute } c
+\;>\;
+\text{the actual higher-order germs}
+\;\ggg\;
+\text{the higher-dimensional Murphy's law}
+\]
+\end{callout}
+
+\noindent
+\textbf{First, and it is not close: close the dimension-four chain.} Construct the ambient
+operator (Problem \ref{pr:ambient}), build the slice (Problem \ref{pr:slice}), prove the local
+embedding (Problem \ref{pr:inj}) and the finite-quotient step (Problem \ref{pr:quot}). That is
+six or seven steps, all with defined targets, and at the end of it there is a theorem where
+there is now a candidate. Everything else in this paper is worth less than that.
+
+\textbf{Second: compute $c$} (Problem \ref{pr:c}). It settles one cell of the atlas outright,
+its acceptance conditions are written down, and its second-order control has exact rational
+targets. But it is a research project and not a bounded calculation: a single real number can
+package a great deal of proof, and the $c=0$ branch is much harder to certify than $c\neq0$ ---
+a numerical zero is not a proof, and a rational reconstruction returning zero is not either.
+
+\textbf{Third: the actual germs above leading order} (Problem \ref{pr:higher}). Until that is
+done, Theorem \ref{mthm:closure} is a statement about tangent cones and the atlas's symmetric
+rows say ``undecided''.
+
+\textbf{Last, and deliberately last: the higher-dimensional programme.} Stage \textsc{ii} has a
+broken inference and Stage \textsc{iii} has two mismatches (\S\ref{sec:programme}); expanding in
+that direction before the dimension-four chain is closed would be building on the part of this
+work that an adversarial reading has already shown to be weakest.
+
+\medskip
+\noindent
+The temptation this paper has repeatedly given in to is to widen the atlas instead. The right
+next action is narrow: get the six-step dimension-four chain exactly right, remove the
+$\pm$ that was wrong, close the analytic dependence, and put it in front of someone who knows
+both Einstein deformation theory and complex moduli, line by line.
+
+\section{The programme}\label{sec:programme}\hypertarget{sec:programme}{}
+
+What follows is \emph{not} ``the rest of the proof'', which is how an earlier version opened
+this section: it contains problems for which nobody knows a route, and a section cannot be both
+the remainder of a proof and a list of open problems. It is a programme in the weaker and more
+useful sense --- statements to be proved rather than things to try, ordered by dependency. Each is labelled with what it needs, what it gives, and --- the column that
+matters --- whether it is a \emph{finite task} (bounded work, no new idea required), a
+\emph{project} (a real piece of research, but with a defined target), or an \emph{open
+problem} (nobody knows a route). The distinction is the whole value of the list: a programme
+that does not say which of its steps are hard is a wish.
+
+Stages \textsc{i}--\textsc{iii} are the negative direction, and they end at a statement much
+stronger than the one this paper attempts. Stage \textsc{iv} is the positive direction. Stage
+\textsc{v} is the question that replaces the orbifold conjecture once it is settled either
+way, and it is where the subject actually goes.
+
+\subsection{Stage \textsc{i}: make Theorem \ref{mthm:A} a theorem}
+
+Four statements. Three are \emph{finite tasks}; the first is a genuine gap, and it is the one
+that has to be closed before the others are worth writing. This list has been corrected twice
+--- once when the ledger showed four sketched steps where the paper claimed two, and once when
+an adversarial reading showed that one of the four was not needed at all and another was
+misdescribed.
+
+\begin{problem}[the ambient analytic operator --- a gap, not a task]\label{pr:ambient}
+Construct a real-analytic map $F(u,J)$ on an \emph{open} neighbourhood in
+$C^{k,\alpha}(M)\times C^{k,\alpha}(\operatorname{End}TM)$, agreeing with the complex
+Monge--Amp\`ere operator for integrable $J$, so that the implicit function theorem of Lemma FC
+has a domain. Equivalently, invoke a parametrised Aubin--Yau/Koiso deformation theorem, or work
+relatively over the analytic germ. \emph{Why it is first:} without it Lemma FC has no proof,
+and forward continuity is the hinge of the whole homeomorphism. \emph{Class:} project.
+\end{problem}
+
+\begin{problem}[the slice, explicitly]\label{pr:slice}
+Construct the Ebin--Palais slice at $g_0$ and verify the DeTurck gauge lands in it
+real-analytically in $s$. This is a finite task, but not a formatting exercise: it requires
+choosing the function-space category ($C^{k,\alpha}$, Sobolev, or ILH) and staying in it,
+saying how the volume normalisation and the fixed Einstein constant are handled, writing the
+gauge operator's linearisation, and saying which Fredholm or index-zero statement upgrades
+``trivial kernel by Bochner'' to surjectivity. \emph{Class:} finite task.
+\end{problem}
+
+\begin{problem}[local embedding and the residual identification]\label{pr:inj}
+Show that $s\mapsto J_s$ is a local embedding in the chosen gauge, that gauging into the slice
+does not identify distinct points through different diffeomorphisms, and that the residual
+identification is exactly the finite group $\Isom(g_0)$. \emph{Note:} this replaces what an
+earlier version called ``across-branch injectivity''. A metric carries no branch label, and the
+holonomy commutant settles injectivity without distinguishing branches --- see the remark after
+Lemma INJ. The real content is slice-and-universality, not branch geometry. \emph{Class:}
+finite task.
+\end{problem}
+
+\begin{problem}[the finite quotient in general]\label{pr:quot}
+Show that a finite group acting by homeomorphisms on a germ with non-constant local covering
+dimension cannot make it constant. \emph{Needs:} Bredon (a compact group action cannot raise
+covering dimension) and Newman (the free locus is open and dense). Verified here on one concrete
+action only. \emph{Class:} finite task.
+\end{problem}
+
+\noindent
+\textbf{Not on this list, deliberately.} An earlier version required that
+$d\varphi_0 : H^1(M,\Theta)\to\eps(g)$ be an isomorphism. Reading the assembly in
+\S\ref{sec:lemmas} shows it is never used: the proof needs exhaustion, injectivity, forward and
+reverse continuity, the slice, and the finite quotient, and nothing else. The statement may well
+be true and worth knowing --- it is the differentiated form of Koiso's identification --- but it
+is not a logical dependency of Theorem \ref{mthm:A}, and listing it as one was a failure to
+clean the dependency graph.
+
+\noindent
+\textbf{Stage \textsc{i} yields:} \emph{L1 is false} --- the first example of an Einstein moduli
+space with a worse-than-orbifold singularity.
+
+\subsection{Stage \textsc{ii}: remove the dimension restriction}
+
+Exactly one input to Theorem \ref{mthm:A} uses dimension four: Lemma EXH, through
+Seiberg--Witten. Everything else is dimension-free. So the whole of the general case is one
+hypothesis, and there are two routes to it.
+
+\begin{problem}[the next order of the formal comparison]\label{pr:order4}
+Extend the order-shift of \cite{nagy} by one order: identify the fourth-order Einstein
+obstruction with the corresponding complex one.
+\emph{Needs:} the explicit fourth-order Lyapunov--Schmidt term --- the same $P^3$ formula
+\S\ref{sec:e6} needs and the literature does not contain. \emph{Gives:} one more order of a
+formal comparison. \emph{Class:} project.
+\end{problem}
+
+\begin{callout}
+\noindent
+\textbf{An earlier version of this paper claimed that Problem \ref{pr:order4} yields $H$, and
+that inference is false.} It was stated as: Nagy proves the shift to order three, Vakil's germ
+is primary-level so its complex obstruction terminates at order two, hence proving order four
+closes the gap. Three things are wrong with it.
+
+\emph{Finite jets do not determine an analytic germ.} For any $N$, two analytic maps can agree
+to order $N$ and have non-homeomorphic zero germs: $y^2$ and $y^2-x^m$ with $m>N$ agree to
+order $N$, and one has a line for its reduced zero set while the other does not. So agreement
+of $\kappa_E$ with $\kappa_{\mathbb C}$ through \emph{any} finite order does not give
+$\kappa_E^{-1}(0)\cong\kappa_{\mathbb C}^{-1}(0)$. Closing that requires a finite-determinacy
+theorem, a normal form, or all-orders formal equivalence together with convergence --- none of
+which is offered here.
+
+\emph{A quadratic representative is not a terminating Taylor series.} Vakil supplies a
+singularity type up to smooth equivalence. That some representative of the type is cut out by
+quadratic equations does not mean the geometric Kuranishi map of the actual surface, in Nagy's
+gauge and coordinates, has vanishing higher terms.
+
+\emph{And the order arithmetic was wrong in our favour.} \cite{nagy} states that the
+order-three integrability condition for $J_t$ ``is expected to appear only after
+differentiating the Einstein to order 5'' --- not four --- and separately notes that the
+convergence of the formal normalisation is an independent question. So even the jet-level
+target is one order further away than this paper claimed.
+
+The honest classification of Problem \ref{pr:order4} is therefore: the next step of a
+higher-order formal comparison programme, which even if completed gives a jet-level theorem
+and not the neighbourhood-level statement $H$. This is the single largest break in the
+dependency graph below, and it is why \S\ref{sec:programme} cannot be called ``the rest of the
+proof''.
+\end{callout}
+
+\begin{problem}[$H$ by holonomy rigidity]\label{pr:holrigid}
+Prove that a compact K\"ahler--Einstein manifold with $E\neq 0$ is holonomy rigid in every
+dimension. \emph{Needs:} a mechanism replacing Seiberg--Witten, which has no higher-dimensional
+analogue. \emph{Status:} this is the survey's own open question, stated at
+\qref{Q.HOLRIGID}. \emph{Class:} open problem.
+\end{problem}
+
+\noindent
+\textbf{Stage \textsc{ii} yields:} Theorem \ref{mthm:B} unconditional --- for every compact
+K\"ahler--Einstein manifold with $E<0$ and irreducible holonomy, \emph{the Einstein-moduli
+singularity type equals the complex-deformation singularity type}. That is a structural
+theorem about the Einstein equation, not a counterexample: it says the equation is transparent
+in this regime, and it is the honest general form of what \S\ref{sec:dim4} does in one case.
+
+\subsection{Stage \textsc{iii}: towards a Murphy's law --- and two obstructions to it}
+
+The attractive statement here would be: every finite-type singularity appears as an Einstein
+moduli germ, in every even real dimension $\geq 4$. An earlier version of this paper called
+that a \emph{corollary} of Stage \textsc{ii} plus two published inputs. It is not, and the two
+reasons are of different kinds.
+
+\begin{callout}
+\noindent
+\textbf{Obstruction 1: a category mismatch.} Theorem \ref{mthm:B} delivers a
+\emph{homeomorphism of reduced germs}. Vakil's Murphy's law is a statement about
+\emph{pointed schemes} up to smooth morphisms, and its content includes nilpotents, embedded
+components and non-reduced structure. A homeomorphism of reduced underlying spaces cannot see
+any of that. So even with Stage \textsc{ii} unconditional, what follows is a
+\emph{reduced/topological} universality statement, not Murphy's law in Vakil's sense. Getting
+the latter requires upgrading the conclusion to an isomorphism of analytic germs, or an
+equivalence of deformation functors --- a strictly stronger theorem than anything attempted
+here.
+
+\medskip
+\noindent
+\textbf{Obstruction 2: a holonomy mismatch, and this one is fatal as stated.} Theorem
+\ref{mthm:B} assumes \emph{irreducible} holonomy $U(n)$. Vakil's higher-dimensional
+construction --- his \S5, titled ``Deformations of products'' --- is
+$\widetilde S\times C_1\times\cdots\times C_{d-2}$ with $C_i$ general curves of genus three.
+Its natural negative K\"ahler--Einstein metric is a product metric, whose holonomy is
+\emph{reducible}. So the objects Vakil's M3 supplies in dimensions above four lie outside the
+hypothesis of the theorem that was supposed to transport them.
+\end{callout}
+
+\noindent
+Both are repairable, and the repairs are the actual content of this stage.
+
+\begin{problem}[reducible holonomy]\label{pr:reducible}
+Extend Theorem \ref{mthm:B} to reducible holonomy: handle the several parallel complex
+structures a product carries, the permutations of isometric factors, and the relative scalings
+of the factors, which are extra Einstein directions the irreducible argument never sees.
+\emph{Class:} project. \emph{Gives:} access to Vakil's higher-dimensional examples.
+\end{problem}
+
+\begin{problem}[or: irreducible examples in higher dimension]\label{pr:irredhigh}
+Find canonically polarised varieties of dimension $>2$ that carry Murphy's law behaviour
+\emph{and} have full holonomy $U(n)$ --- so that Theorem \ref{mthm:B} applies directly and
+Problem \ref{pr:reducible} can be bypassed. \emph{Class:} project, and possibly the cleaner
+route.
+\end{problem}
+
+\begin{problem}[scheme-level equivalence]\label{pr:scheme}
+Upgrade the germ equivalence from a homeomorphism of reduced spaces to an isomorphism of
+analytic germs, or an equivalence of deformation functors.
+\emph{Gives:} Murphy's law in Vakil's sense, rather than its reduced shadow.
+\emph{Class:} project, and the one that decides how strong the final statement can be.
+\end{problem}
+
+\noindent
+With those, the endpoint of the negative direction is a genuine Murphy's law for Einstein
+moduli, and it is a much better target than Theorem \ref{mthm:A}: a single counterexample
+answers a yes/no question, whereas Murphy's law would say the question had the wrong shape ---
+there is no local structure theory to be had, and the right questions are about which
+\emph{mechanism} produces a given germ, which is Stage \textsc{v}.
+
+\subsection{Stage \textsc{iv}: finish the positive side}
+
+\begin{problem}[the decisive scalar]\label{pr:c}
+Compute $c$ for $E_6/F_4$, subject to the eight conditions of \S\ref{sec:e6}.
+\emph{Class:} project, fully specified --- the definition, the acceptance conditions and the
+exact second-order targets are all written down. \emph{Gives:} one cell of the atlas settled
+outright, either way.
+\end{problem}
+
+\begin{problem}[case (2), and a published statement in dispute]\label{pr:case2}
+Compute the pair $(a,b)$ for $\gfrak = \mathfrak{su}(n)\oplus\mathfrak{su}(n)$ and decide
+whether $b=-a$. Separately, adjudicate the disagreement recorded in \S\ref{sec:e6}: the
+survey's Thm 9.11(i) describes that case's $Q$ as a diagonal image, and the computation here
+gives $V\times V$. \emph{Class:} finite task, and it needs a referee more than it needs work.
+\end{problem}
+
+\begin{problem}[the remaining coefficients, specified]\label{pr:scalars}
+For each of the five families separately: name the order, the $\Hom$-space the coefficient
+lives in, the normalisation, and the geometric implication of its non-vanishing; then say which
+of them already follow from the published second-order results and which do not. As stated in an
+earlier version --- ``compute the remaining scalars'' --- this was not a well-posed task, and it
+also presupposed the higher-order operator that Problem \ref{pr:ambient} and \S\ref{sec:e6}
+both need and neither has. \emph{Class:} project.
+\end{problem}
+
+\begin{problem}[widen the probe --- and it is not a finite task]\label{pr:probe}
+Decide whether three or more ray-orbits is achievable, and achievable in an algebra realised as
+$\eps(g)$ for a compact symmetric space. \emph{Why this is not a search:} the survey's
+classification leaves exactly five families, so inside the hypothesis $\eps(g)\cong\gfrak$ the
+algebras are $\mathfrak{su}(m)$, $\mathfrak{su}(n)\oplus\mathfrak{su}(n)$ and $\mathfrak e_6$ ---
+there is no unexamined zoo of Lie algebras waiting to contain a realised $D_4$. Making the
+probe bite therefore means leaving the hypothesis: reducible or non-adjoint $\eps(g)$,
+reducible symmetric spaces, or general homogeneous spaces. That needs a realizability theory,
+not more runs. \emph{Class:} project, reclassified from ``finite task''.
+\end{problem}
+
+\begin{callout}
+\noindent
+\textbf{And the falsifier has to be counted with the right group.} The moduli quotient is by the
+whole of $\Isom(g)$, not by $\Isom_0(g)$. On the Cartan subalgebra the identity component gives
+the Weyl group, but the disconnected part can act through diagram or outer automorphisms and
+\emph{merge} Weyl orbits. So ``three Weyl orbits'' is not the falsifier. The correct statement
+is: at least three ray-orbits that remain distinct under the full finite group
+$\Isom(g)/\Isom_0(g)$, \emph{and} that belong to the first realised non-zero obstruction cone
+rather than the first admissible one. Both qualifications were missing from an earlier version.
+\end{callout}
+
+\begin{problem}[beyond the leading order]\label{pr:higher}
+Theorem \ref{mthm:closure} controls the first \emph{admissible} order only. Determine
+whether the
+germ is determined by its leading cone in this class, or exhibit a case where higher-order
+terms change the topological type. \emph{Class:} project. \emph{Gives:} the difference between
+``tame at leading order'' and ``tame''.
+\end{problem}
+
+\subsection{Stage \textsc{v}: the question that replaces the conjecture}
+
+Suppose Stages \textsc{i}--\textsc{iv} are done. Then the orbifold conjecture is settled --- 
+false, maximally --- and the interesting question is the one underneath it, which the original
+ladder already named: $L2$ says every singularity comes from a finite isometry action, $L3$
+says every Einstein Kuranishi map has a normal form. Both are now known to be false as stated.
+What replaces them is a classification of \emph{mechanisms}.
+
+\begin{problem}[how many mechanisms are there?]\label{pr:mech}
+Two sources of local singularity are known: the finite isometry quotient, which is always
+present, and complex-deformation obstruction, which Stage \textsc{ii} shows accounts for the
+whole of the $E<0$ K\"ahler case. \textbf{Is there a third?} Equivalently: is every Einstein
+Kuranishi germ, up to equivalence, either the quotient of a smooth germ by a finite group, or
+the germ of a complex deformation problem? \emph{Class:} open problem. \emph{Gives:} the
+structure theory that the orbifold conjecture was a first guess at.
+\end{problem}
+
+\begin{problem}[the untouched regime]\label{pr:generic}
+Compute an obstruction, at any order, for a compact Einstein metric that is neither
+K\"ahler nor homogeneous --- the generic-holonomy Ricci-flat case is the sharpest version.
+\emph{Status:} nothing in this atlas touches it; no row of \S\ref{sec:atlas} covers it, and
+that is the largest hole in the elimination on which the whole strategy rests.
+\emph{Class:} open problem, and the one that decides whether Problem \ref{pr:mech} has a clean
+answer.
+\end{problem}
+
+\subsection{Named, and out of scope}
+Existence of Einstein metrics on a given compact manifold; the global topology of $\mathcal E$;
+compactness and the boundary --- Einstein orbifolds, bubble trees, and which of them are
+desingularisable. None of these is touched here, and no result in this paper bears on them.
+
+\subsection{What would falsify the programme}
+Three or more ray-orbits surviving the full $\Isom(g)$-action, in a realised algebra and in
+the first realised non-zero cone, kills the single-orbit conclusion of Theorem
+\ref{mthm:closure} (Problem \ref{pr:probe}). A failure of the germ equivalence --- most plausibly at Problem \ref{pr:ambient}, which is
+the one place where no construction currently exists --- kills Theorem \ref{mthm:A}. A proof that $H$ fails in some dimension
+$\neq 4$ would not merely block Stage \textsc{ii}: it would exhibit a non-K\"ahler Einstein
+deformation of a K\"ahler--Einstein metric, which is itself a more interesting object than
+anything this paper constructs, and Problem \ref{pr:generic} is where one would look for it.
+
+
+\appendix
+\section{Can the instrument return null?}\label{app:null}\hypertarget{app:null}{}
+
+A measurement from a device never shown to return zero is not a measurement, so
+\file{checks/null_test.py} feeds the instrument structureless noise. The prediction
+written into that file was that the $+1$ in \eqref{eq:tt} floors the output above zero, so
+that noise would yield $\dim K_g=\dim\gfrak$ and no reported zero would be admissible. The
+file ran and refuted its own prediction: across four seeds,
+\[
+m_{\mathrm{adj}}(S^2_0\pfrak)=0,\qquad
+\operatorname{End}_H(\pfrak)=1,\qquad
+\text{mult}=0-1+1=0,\qquad \dim K_g=0 .
+\]
+$\operatorname{End}_H(\pfrak)$ always contains the identity, so the \emph{subtracted} term
+is what supplies the null response. Half the original worry survives, and is recorded in
+\texttt{LIMITS.md}: the residuals \texttt{analyse\_space} prints are diagnostics, not gates,
+and nothing inside the instrument refuses a non-symmetric input. The four structural
+conditions that do the discriminating --- $[\hfrak,\pfrak]\subset\pfrak$,
+$[\pfrak,\pfrak]\subset\hfrak$, $\mathrm{ad}(\hfrak)|_{\pfrak}$ skew, and the Einstein
+constant $+\tfrac12$ --- are therefore enforced explicitly there, and they reject both noise
+and an involution perturbed by $10^{-4}$, which a plain noise test would not have caught.
+
+\section{Reproducing this}\label{app:repro}\hypertarget{app:repro}{}
+
+\subsection{The handle}
+
+\file{./verify.sh} runs from inputs committed to this artifact. It needs Python with
+NumPy and SciPy and nothing else --- no network, no GPU, no PostgreSQL, no credentials.
+It:
+\begin{enumerate}
+\item re-derives the instrument on a spanning subset of the atlas live, and asserts every
+value against the baked reference (\texttt{--full} re-derives all $\IEDCases$);
+\item re-runs the representation-theoretic computations of \S\ref{sec:closure} and \S\ref{sec:e6};
+\item regenerates every table in this paper from the CSVs in \file{ledger} and fails if a
+committed table differs;
+\item re-checks all $\NumCitations$ quotations against \file{sources/citations.json}, and
+against the primary PDFs if the reader has fetched them;
+\item asserts that every artifact-relative path named in prose exists, that every shipped
+script is either baked or a declared library, and that the counts stated in
+\file{README.md} and \file{LIMITS.md} match what they describe (there is no file-size
+check; an earlier version of this list claimed one);
+\item proves that the reference cannot be overwritten;
+\item and, \emph{when invoked as} \verb|./verify.sh --falsify|, runs
+\file{checks/falsify.py}, which plants a violation of each check and reports which ones
+fired. It is not run by the default invocation, and it is a report rather than a guarantee:
+a mutation that has itself gone stale shows up as \texttt{MISS}. One had, and did.
+\end{enumerate}
+
+\subsection{Cost of the full reference bake}
+
+\input{generated/reproduction_table.tex}
+
+\noindent
+Wall-clock, CPU and the machine's one-minute load average are reported separately for each
+job, because on this hardware they carry different information and quoting only one is how a
+cost claim becomes unreproducible. The atlas sweep is $\IEDCPUSeconds$\,CPU-seconds of work
+--- summed over threads, since NumPy's BLAS parallelises it --- which took
+$\IEDWallSeconds$\,s of wall time at load $\IEDLoad$ on 24 hardware threads. During preparation the same script was timed at $404$\,s wall on the same machine while it
+was loaded to $\approx 14$ --- a factor of four in wall time with the CPU cost unchanged.
+That measurement is \emph{not} in the shipped record; it is stated here as an anecdote and
+should be read as one. \emph{(A previous version of this paragraph attached the $404$ to
+the entry in \file{reference/TIMINGS.json} that reads $403.69$\,s --- which belongs to the
+$E_6/F_4$ entry control, a different script. In the section arguing that a wall-clock
+without a load average is not a measurement.)} CPU-seconds is the figure that transfers.
+Total for the reference set: $\RefCPUSeconds$\,CPU-seconds across $\RefJobs$ jobs.
+
+\subsection{What the handle cannot check}
+
+It cannot check the mathematics of \S\ref{sec:dim4} or \S\ref{sec:lemmas}. Lemmas about Banach implicit function theorems,
+Ebin--Palais slices and germ homeomorphisms are not machine-verifiable by anything in this
+artifact; they are written out in prose in the source repository and are exactly what a
+referee is for. The handle checks the computations, the bookkeeping, the provenance and its
+own honesty. It does not check the theorem.
+
+\section{The ledger: what is asserted, what was withdrawn}
+
+\begin{callout}
+\noindent
+\textbf{What this appendix is not.} The counts below are a \emph{provenance} record, not
+evidence. That a claim carries a passing positive control does not mean its hypotheses are
+covered, that the control is independent of the conclusion, or that any infinite-dimensional
+step was verified. \S\ref{sec:ledger} deliberately reports that the ledger's weight sits on the
+germ layers, which are exactly the layers no machine here checks. A large audit apparatus makes
+it easy for a reader --- and for the author --- to overestimate how much has been proved, and
+the correct use of this appendix is to see which claims were \emph{withdrawn}, not to count the
+ones that were not.
+\end{callout}
+\label{sec:ledger}
+
+Every claim in the programme carries a status, a confidence level, its controls, its
+falsifier, and --- where applicable --- its retraction. The tables below are rendered from
+the CSVs in \file{ledger}, exported from the PostgreSQL database that is the programme's source
+of record and shipped with this artifact.
+
+\begin{center}\small
+\input{generated/ledger_table.tex}
+\end{center}
+
+\noindent
+$\NumControls$ controls are recorded, in full:
+
+\begin{center}\small
+\input{generated/controls_table.tex}
+\end{center}
+
+\noindent
+A measured zero from an instrument that has never returned non-zero is not a measurement, so
+the $\NumInadmissible$ inadmissible and $\NumUnrun$ unrun rows are carried as defects and
+never folded into the pass count. All $\LiveHighConf$ live claims at the two highest
+confidence levels do carry at least one passing positive control --- checked, not assumed,
+and checked because the opposite was expected. Of $\NumGates$ gates, $\NumGatesPassed$ are
+passed and $\NumGatesOpen$ are open or not started.
+
+\subsection{Disaggregated, the ledger's weight sits on the unproven half}
+
+\begin{center}\small
+\input{generated/ledger_category.tex}
+\hfill
+\input{generated/ledger_layer.tex}
+\end{center}
+
+\noindent
+Two things fall out of the strata that the pooled count hides. First, retractions
+concentrate in \emph{framing} ($\FramingRetracted$ of $\NumRetracted$) and almost never
+touch \emph{arithmetic} ($\ArithmeticRetracted$ of $\ArithmeticClaims$): what kept being
+wrong was how the problem was set up, not what was computed. Second,
+$\GermLayerClaims$ of $\NumClaims$ claims live on the two germ layers --- the
+dimension-four material of \S\ref{sec:dim4}, the part that is \emph{not} machine-checked --- while
+\texttt{allowed\_jet}, the layer carrying the leading-order closure of \S\ref{sec:closure} that \emph{is}
+machine-checked, holds $\AllowedJetClaims$. So ``$\NumClaims$ claims'' describes the
+unproven half of this artifact far more than the proven one, and a reader who takes the
+pooled number as a measure of the verified content will be misled by a factor of about
+thirty.
+
+\subsection{The largest table in the ledger records what each claim does \emph{not} imply}
+
+$\NumAntiOverreach$ rows --- more than the claims themselves --- each attaching to a claim
+an explicit statement of something it must not be read as establishing. It is the ledger's
+biggest table and, until an adversarial reader pointed out that nothing in this artifact
+mentioned it, it was shipped and documented nowhere. A sample, verbatim:
+
+\begin{center}\small
+\input{generated/anti_overreach_table.tex}
+\end{center}
+
+\noindent
+The reason to keep such a table is that a claim's failure mode is almost never that it is
+false; it is that it is read one step wider than it was established. Every retraction in
+this programme except the fabricated-citation one was of that kind --- a true measurement
+carried past its scope.
+
+\subsection{$\NumRetracted$ retractions}
+
+\begin{center}\small
+\input{generated/retraction_reasons.tex}
+\end{center}
+
+\begin{center}\small
+\input{generated/retractions_table.tex}
+\end{center}
+
+\noindent
+\textbf{A defect in the ledger itself.} There are $\NumRetracted$ claims with status
+\emph{retracted} but only $\NumRetractionRecords$ retraction records;
+$\NumRetractedNoRecord$ retracted claims carry no record of why, and
+$\NumRecordNotRetracted$ retraction records point at claims whose status is something other
+than \emph{retracted}. This is disclosed rather than repaired: inventing a reason for a
+withdrawal whose reason was not written down would fabricate provenance. \texttt{verify.sh}
+asserts these two counts, so if either changes the check fails.
+
+\section{Provenance of the quotations}\label{app:prov}\hypertarget{app:prov}{}
+
+Every quotation above is reproduced in the table below with the identifier of its source,
+whose SHA-256 is recorded in the bibliography. The two line numbers are the line on which
+the quote appears under \texttt{pdftotext} and under \texttt{pdftotext -layout}
+respectively.
+
+\begin{center}\footnotesize
+\input{generated/quotes.tex}
+\end{center}
+
+\noindent
+\textbf{Why two columns and no single line number.} The source repository cited its sources
+by line number into text extractions --- for instance ``\texttt{survey.txt l.1479}'' for
+Theorem 6.13 --- and shipped one extraction while citing the other. Under
+\texttt{pdftotext} that theorem is at line $1400$; line $1479$ is a Lichnerowicz eigenvalue
+statement. Under \texttt{pdftotext -layout} it is at line $1479$, exactly as cited. Every
+quotation was verbatim correct; every pointer was unusable, and the mismatch was invisible
+because the shipped file had a line $1479$ that read plausibly. So this artifact cites
+quotes, records both line numbers as outputs of a script, and never cites a line number as
+an input. The PDFs themselves are not redistributed --- see \texttt{THIRD\_PARTY.md} --- and
+\file{sources/fetch_sources.sh} retrieves them, after which the handle verifies each
+SHA-256 and re-locates every quote.
+
+\input{generated/bibliography.tex}
+
+\subsection*{Primary sources relied on but not independently consulted}
+The five items above are the sources this paper quotes directly, with their hashes verified.
+The arguments also rely, \emph{through} those five, on the following, and it is a defect of the
+present version that they are not cited to their originals with page and hypothesis:
+Ebin and Palais (the slice theorem), Koiso (the identification $\eps(g)\cong H^1(\Theta)$ and
+the real-analytic structure of the premoduli), Aubin and Yau (existence of the negative
+K\"ahler--Einstein metric), LeBrun (the Seiberg--Witten input to holonomy rigidity),
+{\L}ojasiewicz (local conic structure), Kostant (freeness of $\operatorname{Mor}_G(\gfrak,
+\gfrak)$), Kuranishi (the deformation family and its completeness), Pardini and
+Fantechi--Pardini (the cover formulae behind the signature computation), Bredon and Newman
+(covering dimension under compact group actions), and DeTurck--Kazdan (regularity and the
+gauge). A paper claiming a first example must cite each of these to a primary statement with
+its function spaces and hypotheses written out; that is Problem \ref{pr:slice}'s neighbour and
+is not done here.
+
+\end{document}

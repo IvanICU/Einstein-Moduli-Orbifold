@@ -1,0 +1,4 @@
+id,manifold_id,name,lambda_sign,lambda_value,isometry_group,isometry_dim,is_kahler,is_symmetric,is_homogeneous,source,d_level,notes,created_at
+1,13,bi-invariant,positive,,SU(4)×SU(4),30,f,t,t,arXiv:2102.07168,D8,,2026-07-20 10:07:47.805062-07
+2,14,standard,positive,,SU(3),8,f,t,t,Koiso,D7,,2026-07-20 10:07:47.805062-07
+3,17,standard,positive,,E_6,78,f,t,t,"Koiso, arXiv:2102.07168",D8,,2026-07-20 10:07:47.805062-07
